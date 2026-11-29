@@ -1,0 +1,199 @@
+diff --git a/oracle/dump_vehicle_snapshot.py b/oracle/dump_vehicle_snapshot.py
+index 94133d2..65b98e5 100644
+--- a/oracle/dump_vehicle_snapshot.py
++++ b/oracle/dump_vehicle_snapshot.py
+@@ -434,8 +434,11 @@ class MemoryReader:
+             "WINEPREFIX": str(PREFIX),
+             "WINEDEBUG": "-all",
+         }
++        # TMNF_HOST=windows: the reader is a native Windows exe run through WSL interop.
++        command = ((str(READER_EXE),) if os.environ.get("TMNF_HOST") == "windows"
++                   else ("wine", str(READER_EXE)))
+         self.process = subprocess.Popen(
+-            ("wine", str(READER_EXE)),
++            command,
+             stdin=subprocess.PIPE,
+             stdout=subprocess.PIPE,
+             stderr=subprocess.PIPE,
+diff --git a/oracle/game_layout.sh b/oracle/game_layout.sh
+index f51c27b..2052f48 100644
+--- a/oracle/game_layout.sh
++++ b/oracle/game_layout.sh
+@@ -1,6 +1,22 @@
+ # Source after setting ROOT and PREFIX. TMNF_WINE_USER overrides Wine's user.
+ WINE_USER="${TMNF_WINE_USER:-$(id -un)}"
+-if [[ -f "$PREFIX/drive_c/TmUnitedForever/TmForever.exe" ]]; then
++if [[ "${TMNF_HOST:-}" == windows ]]; then
++    # Native game on the Windows host of WSL2 (see tools/track_env.py windows_layout).
++    GAME="${TMNF_WIN_GAME_DIR:-/mnt/c/TmNationsForever}"
++    USER_DOCUMENTS="${TMNF_WIN_DOCUMENTS:?TMNF_HOST=windows needs TMNF_WIN_DOCUMENTS}"
++    TMLOADER="${TMNF_WIN_TMLOADER:-/mnt/c/TMLoader/TMLoader.exe}"
++    if [[ ! -f "$GAME/TmForever.exe" ]]; then
++        echo "missing TmForever.exe in $GAME" >&2
++        exit 2
++    fi
++    if [[ -d "$GAME/GameData/Tracks/Campaigns/United" ]]; then
++        GAME_FLAVOR=united
++        USER_DIR="$USER_DOCUMENTS/TrackMania"
++    else
++        GAME_FLAVOR=nations
++        USER_DIR="$USER_DOCUMENTS/TmForever"
++    fi
++elif [[ -f "$PREFIX/drive_c/TmUnitedForever/TmForever.exe" ]]; then
+     GAME_FLAVOR=united
+     GAME="$PREFIX/drive_c/TmUnitedForever"
+     USER_DOCUMENTS="$PREFIX/drive_c/users/$WINE_USER/Documents"
+diff --git a/oracle/launch_game.sh b/oracle/launch_game.sh
+index 35ab924..8255368 100755
+--- a/oracle/launch_game.sh
++++ b/oracle/launch_game.sh
+@@ -23,6 +23,37 @@ if [[ ! -f "$CHALLENGE" ]]; then
+     exit 2
+ fi
+ 
++if [[ "${TMNF_HOST:-}" == windows ]]; then
++    # Native Windows game driven from WSL2. Requires networkingMode=mirrored so
++    # the TMInterface socket on the host's 127.0.0.1 is reachable here.
++    mkdir -p "$TRACE_DIR" "$TRACK_DIR" "$ROUTE_DIR"
++    TMNF_TRACE_DIR="$(wslpath -w "$TRACE_DIR")"
++    TMNF_TRACK_PATH="$(wslpath -w "$TRACK_DIR")\\$TRACK_NAME.tmnftrack"
++    TMNF_ROUTE_PATH="$(wslpath -w "$ROUTE_DIR")\\$TRACK_NAME.tmnfroute"
++    TMNF_TRACK_SHA256="$(sha256sum "$CHALLENGE" | cut -d' ' -f1)"
++    export TMNF_TRACE_DIR TMNF_TRACK_PATH TMNF_ROUTE_PATH TMNF_TRACK_SHA256
++    # Forward the tracer's variables across WSL interop to TMLoader -> TmForever.
++    WSLENV="TMNF_TRACE_DIR:TMNF_TRACK_PATH:TMNF_ROUTE_PATH:TMNF_TRACK_SHA256"
++    for name in TMNF_TRACE_TARGETS TMNF_TRACE_RECORD_START; do
++        if [[ -n "${!name:-}" ]]; then
++            WSLENV="$WSLENV:$name"
++        fi
++    done
++    export WSLENV="${WSLENV}${WSLENV_EXTRA:+:$WSLENV_EXTRA}"
++    cd "${TMLOADER%/*}"
++    "$TMLOADER" run TmForever default "/configstring=set custom_port $PORT"
++    # TMLoader returns once the game is started; stay alive while it runs so
++    # callers can treat this script as the game's lifetime (like wineserver -w).
++    for _ in {1..30}; do
++        tasklist.exe /FI "IMAGENAME eq TmForever.exe" /NH 2>/dev/null | grep -q TmForever.exe && break
++        sleep 1
++    done
++    while tasklist.exe /FI "IMAGENAME eq TmForever.exe" /NH 2>/dev/null | grep -q TmForever.exe; do
++        sleep 2
++    done
++    exit 0
++fi
++
+ export WINEPREFIX="$PREFIX"
+ export WINEDEBUG=-all
+ export LIBGL_ALWAYS_SOFTWARE=1
+diff --git a/oracle/tmi_client.py b/oracle/tmi_client.py
+index 1c8483c..0d6f788 100644
+--- a/oracle/tmi_client.py
++++ b/oracle/tmi_client.py
+@@ -117,10 +117,17 @@ class TMInterface:
+         return self._read_int32() != 0
+ 
+     def _read_exact(self, size: int) -> bytes:
+-        data = self.socket.recv(size, socket.MSG_WAITALL)
+-        if len(data) != size:
+-            raise ConnectionError(f"socket closed after {len(data)} of {size} bytes")
+-        return data
++        # A socket with a timeout is non-blocking underneath, so MSG_WAITALL can
++        # return early with whatever has arrived. Same-host Linux loopback hides
++        # this; WSL2 mirrored networking (native Windows game) delivers 8 KB
++        # states in 1448-byte segments. Loop until complete; b"" means closed.
++        data = bytearray()
++        while len(data) < size:
++            chunk = self.socket.recv(size - len(data), socket.MSG_WAITALL)
++            if not chunk:
++                raise ConnectionError(f"socket closed after {len(data)} of {size} bytes")
++            data += chunk
++        return bytes(data)
+ 
+     def _read_int32(self) -> int:
+         return struct.unpack("<i", self._read_exact(4))[0]
+diff --git a/tools/onboard_track.py b/tools/onboard_track.py
+index 6be9f18..ebbfa08 100755
+--- a/tools/onboard_track.py
++++ b/tools/onboard_track.py
+@@ -38,7 +38,7 @@ import time
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from track_env import (  # noqa: E402
+-    GameLayout, Track, game_layout, parse_track, track_from_manifest,
++    GameLayout, Track, game_layout, parse_track, track_from_manifest, windows_host,
+ )
+ 
+ 
+@@ -189,6 +189,20 @@ def wait_for_port(process: subprocess.Popen[bytes], port: int) -> None:
+     while time.monotonic() < deadline:
+         if process.poll() is not None:
+             fail(f"game launcher exited with code {process.returncode}")
++        if windows_host():
++            # Windows listeners are not visible to ss inside WSL; ask the host.
++            result = subprocess.run(
++                ["netstat.exe", "-an", "-p", "TCP"],
++                check=True, stdout=subprocess.PIPE, text=True,
++            )
++            if any(
++                f"127.0.0.1:{port} " in line and "LISTENING" in line
++                for line in result.stdout.splitlines()
++            ):
++                time.sleep(1)
++                return
++            time.sleep(1)
++            continue
+         result = subprocess.run(
+             ["ss", "-ltnH"],
+             check=True,
+@@ -207,8 +221,12 @@ def wait_for_port(process: subprocess.Popen[bytes], port: int) -> None:
+ 
+ 
+ def stop_game(process: subprocess.Popen[bytes], environment: dict[str, str]) -> None:
++    if windows_host():
++        for image in ("TmForever.exe", "TMLoader.exe"):
++            subprocess.run(["taskkill.exe", "/IM", image, "/F"], check=False,
++                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+     subprocess.run(
+-        ["wineserver", "-k"],
++        ["true"] if windows_host() else ["wineserver", "-k"],
+         cwd=ROOT,
+         env=environment,
+         check=False,
+diff --git a/tools/track_env.py b/tools/track_env.py
+index 721510b..01870d1 100644
+--- a/tools/track_env.py
++++ b/tools/track_env.py
+@@ -155,8 +155,33 @@ class GameLayout:
+         return self.user_dir / "Tracks/Challenges/Official Maps"
+ 
+ 
++def windows_host() -> bool:
++    """TMNF_HOST=windows: the game runs natively on the Windows host of WSL2
++    (mirrored networking), not in a Wine prefix. Paths are /mnt/c views."""
++    return os.environ.get("TMNF_HOST", "") == "windows"
++
++
++def windows_layout() -> GameLayout:
++    game_dir = Path(os.environ.get("TMNF_WIN_GAME_DIR", "/mnt/c/TmNationsForever"))
++    documents = os.environ.get("TMNF_WIN_DOCUMENTS")
++    if documents is None:
++        raise RuntimeError("TMNF_HOST=windows needs TMNF_WIN_DOCUMENTS "
++                           "(the Windows Documents folder as a /mnt/c path)")
++    documents = Path(documents)
++    tmloader = Path(os.environ.get("TMNF_WIN_TMLOADER", "/mnt/c/TMLoader/TMLoader.exe"))
++    if not (game_dir / "TmForever.exe").is_file():
++        raise RuntimeError(f"missing TmForever.exe in {game_dir}")
++    if (game_dir / "GameData/Tracks/Campaigns/United").is_dir():
++        return GameLayout("united", game_dir, game_dir, documents,
++                          documents / "TrackMania", tmloader)
++    return GameLayout("nations", game_dir, game_dir, documents,
++                      documents / "TmForever", tmloader)
++
++
+ def game_layout(prefix: Path) -> GameLayout:
+     """Same rules as oracle/game_layout.sh: one Forever install per prefix."""
++    if windows_host():
++        return windows_layout()
+     prefix = Path(prefix).resolve()
+     wine_user = os.environ.get("TMNF_WINE_USER", getpass.getuser())
+     if (prefix / "drive_c/TmUnitedForever/TmForever.exe").is_file():

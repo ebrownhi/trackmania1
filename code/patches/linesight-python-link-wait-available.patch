@@ -1,0 +1,34 @@
+--- a/trackmania_rl/tmi_interaction/Python_Link.as
++++ b/trackmania_rl/tmi_interaction/Python_Link.as
+@@ -73,6 +73,15 @@
+     }
+ }
+ 
++// Variable-length payloads can arrive in several TCP segments (e.g. WSL2 mirrored
++// networking delivers 1448-byte segments); Read* returns only what is buffered.
++// Wait (bounded by RESPONSE_TIMEOUT) until the whole payload is available.
++void WaitAvailable(int count){
++    auto start = Time::Now;
++    while (int(clientSock.Available) < count && Time::Now - start <= RESPONSE_TIMEOUT) {
++    }
++}
++
+ int HandleMessage()
+ {
+     if (clientSock.Available == 0) {
+@@ -131,6 +140,7 @@
+ 
+         case MessageType::CRewindToState: {
+             const int32 stateLength = clientSock.ReadInt32();
++            WaitAvailable(stateLength);
+             const auto stateData = clientSock.ReadBytes(stateLength);
+             if(debug){
+                 print("Server: rewind message");
+@@ -192,6 +202,7 @@
+ 
+         case MessageType::CExecuteCommand: {
+             const int32 bytes_to_read = clientSock.ReadInt32();
++            WaitAvailable(bytes_to_read);
+             const string command = clientSock.ReadString(bytes_to_read);
+             if(debug){
+                 print("Server: command "+command+" received");
