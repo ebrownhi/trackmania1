@@ -277,6 +277,7 @@ def calibrate_racing_target(
     target_delay: int,
     pnp_bias_scale: float,
     seed: int,
+    archive_dir=None,
 ):
     """
     Collect 1 Step-0 scripted multi-sine flight (3.5 s) + 3 base-policy racing rollouts (~12.5 s, ~1,600 samples):
@@ -288,20 +289,29 @@ def calibrate_racing_target(
     from sklearn.gaussian_process.kernels import RBF, WhiteKernel
 
     rng = np.random.default_rng(seed + 700)
+    if archive_dir is not None:
+        from pathlib import Path
+        from provenance import archive_flight, save_gp, atomic_json
+        archive_dir = Path(archive_dir)
+        archive_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Step-0 scripted multi-sine flight from safe altitude
     with contextlib.redirect_stdout(io.StringIO()):
         cal_drone = make_target(tau_m=0.03, iface=InterfaceConfig(action_delay=target_delay), seed=seed + 701)
     cal_drone.backend.env.KF *= kf_scale
     s0 = cal_drone.reset(DroneState.hover(p=(0.0, 0.0, 2.0)))
-    S_id, A_id = [s0], []
+    S_id, A_id, U_id = [s0], [], []
     phase = float(rng.uniform(0, 2 * np.pi))
     for k in range(350):
         a = scripted_sysid_action(k, RL_DT, cal_drone.hover_action, phase)
         cal_drone.step(a)
         S_id.append(cal_drone.true_state())
         A_id.append(a)
+        U_id.append(cal_drone.applied.copy())
     sysid_flights = [(S_id, np.array(A_id))]
+    if archive_dir is not None:
+        archive_flight(archive_dir/'scripted.npz', S_id, A_id, U_id)
+    cal_drone.backend.env.close()
 
     # 2. 3 target racing rollouts (~1,250 steps) for on-track state-action k-NN & ground-truth-pose GP fitting
     env = GateRacingEnv(
@@ -322,7 +332,7 @@ def calibrate_racing_target(
     zero_v_pol = ZeroVelPaddedPPO(base_model)
     for ep in range(3):
         obs, _ = env.reset(seed=25_000 + 100 * seed + ep)
-        S_ep, A_ep = [env.drone.true_state()], []
+        S_ep, A_ep, U_ep, O_ep = [env.drone.true_state()], [], [], []
         step_k = 0
         while True:
             st_true = env.drone.true_state()
@@ -336,14 +346,20 @@ def calibrate_racing_target(
 
             a = zero_v_pol(obs, env, step_k)
             a = np.clip(a + 0.08 * rng.standard_normal(4), -1.0, 1.0)
+            O_ep.append(obs.copy())
             obs, _, term, trunc, info = env.step(a)
             S_ep.append(info["state"])
             A_ep.append(np.asarray(info["a"]))
+            U_ep.append(env.drone.applied.copy())
             step_k += 1
             if term or trunc:
                 break
         if len(A_ep) >= 20:
             flights.append((S_ep, np.array(A_ep)))
+        if archive_dir is not None:
+            archive_flight(archive_dir/f'racing_{ep}.npz', S_ep, A_ep, U_ep, O_ep,
+                           reset_seed=25_000 + 100 * seed + ep)
+    env.close()
 
     best_id = None
     for tname, tau in TAUS.items():
@@ -370,6 +386,13 @@ def calibrate_racing_target(
     held = np.setdiff1d(np.arange(len(X_gp_arr)), sub)
     eval_pts = X_gp_arr[held[:150]] if len(held) >= 20 else X_gp_arr[:100]
     gp_mean_abs = float(np.mean(np.linalg.norm(gp.predict(eval_pts), axis=1)))
+    if archive_dir is not None:
+        np.savez_compressed(archive_dir/'knn.npz', features=feats(X_all, "body10"), residuals=r_all,
+                            mean=knn.mu, std=knn.sd, support_radius=knn.h, neighbors=knn.k)
+        save_gp(archive_dir/'gp.npz', gp, X_gp_arr, Y_gp_arr, sub)
+        atomic_json(archive_dir/'identification.json', {'d_hat': int(d_hat), 'tau_hat': tau_hat,
+                    'rms': best_id[0], 'scripted_seconds': 3.5, 'racing_flights': 3,
+                    'simulator_ground_truth': True, 'synthetic_sensor_bias_scale': pnp_bias_scale})
 
     return {
         "knn": knn,

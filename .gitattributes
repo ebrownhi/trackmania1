@@ -1,0 +1,2 @@
+# Normalize generated CSV evidence without changing CSV values.
+results/report_evidence/*.csv text eol=lf

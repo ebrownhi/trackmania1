@@ -1,0 +1,1195 @@
+{
+  "summary_checks": 924,
+  "failures": [],
+  "clean_completion_bootstrap": {
+    "nominal": {
+      "source_l2f": [
+        0.6466666666666667,
+        0.26,
+        0.9866666666666667
+      ],
+      "target_nominal": [
+        0.4866666666666667,
+        0.09999999999999999,
+        0.8733333333333334
+      ],
+      "target_perturbed": [
+        0.37333333333333335,
+        0.14666666666666667,
+        0.68
+      ]
+    },
+    "latency_dr": {
+      "source_l2f": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "target_nominal": [
+        0.8,
+        0.4,
+        1.0
+      ],
+      "target_perturbed": [
+        0.4,
+        0.0,
+        0.8
+      ]
+    },
+    "full_dr": {
+      "source_l2f": [
+        0.19333333333333333,
+        0.0,
+        0.58
+      ],
+      "target_nominal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_perturbed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hn_thrust_lat": {
+      "source_l2f": [
+        0.4,
+        0.0,
+        0.8
+      ],
+      "target_nominal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_perturbed": [
+        0.58,
+        0.18,
+        0.9800000000000001
+      ]
+    },
+    "motor_sysid": {
+      "source_l2f": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_nominal": [
+        0.8,
+        0.4,
+        1.0
+      ],
+      "target_perturbed": [
+        0.2,
+        0.0,
+        0.6
+      ]
+    },
+    "residual_ft": {
+      "source_l2f": [
+        0.82,
+        0.5133333333333334,
+        1.0
+      ],
+      "target_nominal": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "target_perturbed": [
+        0.6,
+        0.2,
+        1.0
+      ]
+    },
+    "oracle": {
+      "source_l2f": [
+        0.2,
+        0.0,
+        0.6
+      ],
+      "target_nominal": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "target_perturbed": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "student_clean": {
+      "source_l2f": [
+        0.31333333333333335,
+        0.0,
+        0.7133333333333333
+      ],
+      "target_nominal": [
+        0.3466666666666667,
+        0.12666666666666665,
+        0.6266666666666667
+      ],
+      "target_perturbed": [
+        0.12666666666666665,
+        0.006666666666666666,
+        0.26666666666666666
+      ]
+    },
+    "student_mid": {
+      "source_l2f": [
+        0.22000000000000003,
+        0.0,
+        0.62
+      ],
+      "target_nominal": [
+        0.12666666666666665,
+        0.013333333333333332,
+        0.24
+      ],
+      "target_perturbed": [
+        0.17333333333333334,
+        0.0,
+        0.37333333333333335
+      ]
+    },
+    "student_hard": {
+      "source_l2f": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_nominal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_perturbed": [
+        0.006666666666666666,
+        0.0,
+        0.02
+      ]
+    },
+    "student_f3_clean": {
+      "source_l2f": [
+        0.2,
+        0.0,
+        0.6
+      ],
+      "target_nominal": [
+        0.44000000000000006,
+        0.08,
+        0.8133333333333332
+      ],
+      "target_perturbed": [
+        0.2866666666666667,
+        0.11333333333333333,
+        0.44666666666666666
+      ]
+    },
+    "student_f3_mid": {
+      "source_l2f": [
+        0.11333333333333333,
+        0.0,
+        0.33999999999999997
+      ],
+      "target_nominal": [
+        0.37333333333333335,
+        0.10666666666666666,
+        0.64
+      ],
+      "target_perturbed": [
+        0.24666666666666667,
+        0.04666666666666667,
+        0.5333333333333334
+      ]
+    },
+    "student_f3_hard": {
+      "source_l2f": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_nominal": [
+        0.38666666666666666,
+        0.06,
+        0.7133333333333333
+      ],
+      "target_perturbed": [
+        0.12666666666666665,
+        0.03333333333333333,
+        0.2533333333333333
+      ]
+    },
+    "classical_expert": {
+      "source_l2f": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_nominal": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "target_perturbed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "report_table_cells_checked": 22,
+  "latency_minus_nominal_paired_bootstrap": [
+    0.31333333333333335,
+    -0.14666666666666667,
+    0.7866666666666667
+  ],
+  "checkpoint_metadata": {
+    "exp30_full_dr_base_s0.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_full_dr_base_s1.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_full_dr_base_s2.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_full_dr_base_s3.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_full_dr_base_s4.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_full_dr_s0.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_full_dr_s1.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_full_dr_s2.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_full_dr_s3.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_full_dr_s4.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_hn_thrust_lat_base_s0.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_hn_thrust_lat_base_s1.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_hn_thrust_lat_base_s2.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_hn_thrust_lat_base_s3.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_hn_thrust_lat_base_s4.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_hn_thrust_lat_s0.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_hn_thrust_lat_s1.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_hn_thrust_lat_s2.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_hn_thrust_lat_s3.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_hn_thrust_lat_s4.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_latency_dr_base_s0.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_latency_dr_base_s1.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_latency_dr_base_s2.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_latency_dr_base_s3.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_latency_dr_base_s4.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_latency_dr_s0.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_latency_dr_s1.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_latency_dr_s2.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_latency_dr_s3.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_latency_dr_s4.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_motor_sysid_base_s0.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_motor_sysid_base_s1.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_motor_sysid_base_s2.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_motor_sysid_base_s3.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_motor_sysid_base_s4.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_motor_sysid_s0.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_motor_sysid_s1.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_motor_sysid_s2.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_motor_sysid_s3.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_motor_sysid_s4.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_nominal_base_s0.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_nominal_base_s1.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_nominal_base_s2.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_nominal_base_s3.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_nominal_base_s4.zip": {
+      "num_timesteps": 450560,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_nominal_s0.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_nominal_s1.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_nominal_s2.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_nominal_s3.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_nominal_s4.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_oracle_target_nominal_s0.zip": {
+      "num_timesteps": 550912,
+      "n_envs": 4,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_oracle_target_nominal_s1.zip": {
+      "num_timesteps": 550912,
+      "n_envs": 4,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_oracle_target_nominal_s2.zip": {
+      "num_timesteps": 550912,
+      "n_envs": 4,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_oracle_target_nominal_s3.zip": {
+      "num_timesteps": 550912,
+      "n_envs": 4,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_oracle_target_nominal_s4.zip": {
+      "num_timesteps": 550912,
+      "n_envs": 4,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_oracle_target_perturbed_s0.zip": {
+      "num_timesteps": 550912,
+      "n_envs": 4,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_oracle_target_perturbed_s1.zip": {
+      "num_timesteps": 550912,
+      "n_envs": 4,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_oracle_target_perturbed_s2.zip": {
+      "num_timesteps": 550912,
+      "n_envs": 4,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_oracle_target_perturbed_s3.zip": {
+      "num_timesteps": 550912,
+      "n_envs": 4,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_oracle_target_perturbed_s4.zip": {
+      "num_timesteps": 550912,
+      "n_envs": 4,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_residual_ft_target_nominal_s0.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_residual_ft_target_nominal_s1.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_residual_ft_target_nominal_s2.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_residual_ft_target_nominal_s3.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_residual_ft_target_nominal_s4.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_residual_ft_target_perturbed_s0.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 0,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_residual_ft_target_perturbed_s1.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 1,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_residual_ft_target_perturbed_s2.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 2,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_residual_ft_target_perturbed_s3.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 3,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    },
+    "exp30_residual_ft_target_perturbed_s4.zip": {
+      "num_timesteps": 552960,
+      "n_envs": 8,
+      "n_steps": 512,
+      "seed": 4,
+      "obs_dim": [
+        56
+      ],
+      "sb3_version": "2.9.2"
+    }
+  },
+  "attribution": {
+    "pos_m@10_all": {
+      "motor_share_of_removable_gap": 0.051678592899414066,
+      "motor_share_of_total_error": 0.0400008329197003,
+      "sum_shapley_minus_gap": 0.0
+    },
+    "pos_m@10_figure8": {
+      "motor_share_of_removable_gap": 0.0364426855686013,
+      "motor_share_of_total_error": 0.028151353845889186,
+      "sum_shapley_minus_gap": 0.0
+    },
+    "pos_m@10_ellipse3d": {
+      "motor_share_of_removable_gap": 0.0679323450063387,
+      "motor_share_of_total_error": 0.052694393484797084,
+      "sum_shapley_minus_gap": 0.0
+    },
+    "vel_mps@10_all": {
+      "motor_share_of_removable_gap": 0.2102043283566623,
+      "motor_share_of_total_error": 0.16830619345506703,
+      "sum_shapley_minus_gap": -1.3877787807814457e-17
+    },
+    "vel_mps@10_figure8": {
+      "motor_share_of_removable_gap": 0.1971222821924095,
+      "motor_share_of_total_error": 0.15789718983012785,
+      "sum_shapley_minus_gap": 0.0
+    },
+    "vel_mps@10_ellipse3d": {
+      "motor_share_of_removable_gap": 0.22395245876820816,
+      "motor_share_of_total_error": 0.179235876087739,
+      "sum_shapley_minus_gap": 0.0
+    },
+    "att_deg@10_all": {
+      "motor_share_of_removable_gap": 0.7682734264473348,
+      "motor_share_of_total_error": 0.7542192906712009,
+      "sum_shapley_minus_gap": 1.7763568394002505e-15
+    },
+    "att_deg@10_figure8": {
+      "motor_share_of_removable_gap": 0.767096013297692,
+      "motor_share_of_total_error": 0.7535241672491825,
+      "sum_shapley_minus_gap": 0.0
+    },
+    "att_deg@10_ellipse3d": {
+      "motor_share_of_removable_gap": 0.7695943376604506,
+      "motor_share_of_total_error": 0.7549981216446414,
+      "sum_shapley_minus_gap": -2.6645352591003757e-15
+    },
+    "pos_m@50_all": {
+      "motor_share_of_removable_gap": 0.5631656760127408,
+      "motor_share_of_total_error": 0.47745179936270277,
+      "sum_shapley_minus_gap": 0.0
+    },
+    "pos_m@50_figure8": {
+      "motor_share_of_removable_gap": 0.5612058017391817,
+      "motor_share_of_total_error": 0.4735495270610736,
+      "sum_shapley_minus_gap": -2.7755575615628914e-17
+    },
+    "pos_m@50_ellipse3d": {
+      "motor_share_of_removable_gap": 0.5650800311069885,
+      "motor_share_of_total_error": 0.48129925687954694,
+      "sum_shapley_minus_gap": 0.0
+    },
+    "vel_mps@50_all": {
+      "motor_share_of_removable_gap": 0.6756689834149069,
+      "motor_share_of_total_error": 0.589148283216729,
+      "sum_shapley_minus_gap": -1.1102230246251565e-16
+    },
+    "vel_mps@50_figure8": {
+      "motor_share_of_removable_gap": 0.6806421750196148,
+      "motor_share_of_total_error": 0.5907235054521953,
+      "sum_shapley_minus_gap": -1.1102230246251565e-16
+    },
+    "vel_mps@50_ellipse3d": {
+      "motor_share_of_removable_gap": 0.6709263768083241,
+      "motor_share_of_total_error": 0.5876323182875026,
+      "sum_shapley_minus_gap": 0.0
+    },
+    "att_deg@50_all": {
+      "motor_share_of_removable_gap": 0.8450936240889367,
+      "motor_share_of_total_error": 0.8169685704796532,
+      "sum_shapley_minus_gap": -1.7763568394002505e-15
+    },
+    "att_deg@50_figure8": {
+      "motor_share_of_removable_gap": 0.8281251825365246,
+      "motor_share_of_total_error": 0.7990303636278089,
+      "sum_shapley_minus_gap": 0.0
+    },
+    "att_deg@50_ellipse3d": {
+      "motor_share_of_removable_gap": 0.8619592972603366,
+      "motor_share_of_total_error": 0.8348665396783741,
+      "sum_shapley_minus_gap": 3.552713678800501e-15
+    }
+  },
+  "input_sha256": {
+    "results/real_sim/exp30_job_classical_expert_s0.json": "a9c40e9c6fbeae1e34bbceb75e274f48bf229b13c3cd588410a8439107007a17",
+    "results/real_sim/exp30_job_classical_expert_s1.json": "f73fd5a860c5d149a7d63ab2bdef0771820289c3464ed0ea87d23a2d1482deff",
+    "results/real_sim/exp30_job_classical_expert_s2.json": "411a63e32a3f51ca471b57d645d55c945b9f586eb52a34eeffa558abadf671c6",
+    "results/real_sim/exp30_job_classical_expert_s3.json": "f6a709f0452735855792b01a8e90bd85d5adb756b004448e5aad83683f812d15",
+    "results/real_sim/exp30_job_classical_expert_s4.json": "20baa0f3b23a3f207cb7b8fdaf32c0f5008a2586f70684d8316336be2c960f30",
+    "results/real_sim/exp30_job_full_dr_s0.json": "617ff0ab3f5079b97276289efee6bad668ee3ebbd3fae0f37c2443a1eeffe0dc",
+    "results/real_sim/exp30_job_full_dr_s1.json": "bc780c76b4d6637565c40b1cbe71acedffc0500b3d554e433920a295a27f6b82",
+    "results/real_sim/exp30_job_full_dr_s2.json": "a8e6d1cf2d65625968d6a3e7172c7d9395f73a3cd41aceb7dd2e903ed98088c1",
+    "results/real_sim/exp30_job_full_dr_s3.json": "8af23409756cf2a3d32bc46c469c46a2bd9a6bfde470e9a6357db7ee8034fc95",
+    "results/real_sim/exp30_job_full_dr_s4.json": "de84433872516198d4b3a212f3839f23aba7c36525d226587c95619dad7722f7",
+    "results/real_sim/exp30_job_hn_thrust_lat_s0.json": "2116833af74d94c11b933f1edb096cb904b1b18f8e6fe2f193b7a686ec24f766",
+    "results/real_sim/exp30_job_hn_thrust_lat_s1.json": "ceac24d0a15b75abae41586af43fa0eeb4552f58efb46f64b842558ba7ff13ea",
+    "results/real_sim/exp30_job_hn_thrust_lat_s2.json": "e7d3af9390d0a3bc72e27ebc88a673111d070cf3c5b2c5c037608db4cc668e91",
+    "results/real_sim/exp30_job_hn_thrust_lat_s3.json": "53f9ca7e4bff276d38ae7d759cc42882a3aadd0ddd2fed15b8b8af3d20c92dc5",
+    "results/real_sim/exp30_job_hn_thrust_lat_s4.json": "94f730c9f0034df6e3bb367a289fbec35b1a4b3054824f6dc7413ecaf280d68b",
+    "results/real_sim/exp30_job_latency_dr_s0.json": "1804eb647e47dbf3d20824b8ddc596d880b09041d8b04b36d2187ce55195cc24",
+    "results/real_sim/exp30_job_latency_dr_s1.json": "53d7b031fcd50561b95e18fa5e89eeda3521e637e73ef9589352b49afad86f47",
+    "results/real_sim/exp30_job_latency_dr_s2.json": "891bcb758bbab8eaa4bb0f74ef9605adca9e4a18bbd675bb702a3bbe08d0f7c7",
+    "results/real_sim/exp30_job_latency_dr_s3.json": "e87c18f51e347dcb33bdfcee2f2fad20244ce8a5525a94a4f19ee961696fadc9",
+    "results/real_sim/exp30_job_latency_dr_s4.json": "5c3a7dd9dec60c1d6d5dd852b13453af59f8b4688bf6102de8f0d06b466ce1c1",
+    "results/real_sim/exp30_job_motor_sysid_s0.json": "fc0dc2bbdc42f655d53edd04e7008ce961c437f121a3270e821eb3598e827ac8",
+    "results/real_sim/exp30_job_motor_sysid_s1.json": "674e9c8d68b84da0e4a221c73ce514d72e7c1cf28d5b99f8421e5f9905fac2ed",
+    "results/real_sim/exp30_job_motor_sysid_s2.json": "4da269d13bb2fa7ec017ab1e5d0c71783a206ba2b354142ca71a2a4d829833c5",
+    "results/real_sim/exp30_job_motor_sysid_s3.json": "e490f3b13ee5e595c67751f9743738b0595d731a868f2cb26234c6010648adc3",
+    "results/real_sim/exp30_job_motor_sysid_s4.json": "59d56e3cf917a7abb35913670b6a3637be30724a6f4e91cde06033bbf626f4eb",
+    "results/real_sim/exp30_job_nominal_s0.json": "e652b37a9fd7a2c802ffc5a5f5f9da97aeda06bcd3656b45b4bfd6df841f74a5",
+    "results/real_sim/exp30_job_nominal_s1.json": "6be8e051f176e67e9844e394b890915dd4425fb21d398fdc8170d5a567c2a605",
+    "results/real_sim/exp30_job_nominal_s2.json": "defd9478960abea2047eb575884760d93552ea9e9cfb4a1ecc590bd2ac77d2e7",
+    "results/real_sim/exp30_job_nominal_s3.json": "01eac682be51900352a3d50e5e679dc9ff13481de3a96eb447baaccf25d3d22b",
+    "results/real_sim/exp30_job_nominal_s4.json": "6be498854573452b3cf10f802e2d30ddc94b4ce2fc5d46fde3d881b7da785d5e",
+    "results/real_sim/exp30_job_oracle_s0.json": "9cb1f1119942e510172341da66ddd71be69ececb3f11ae5fd3131ecc78fc4b7c",
+    "results/real_sim/exp30_job_oracle_s1.json": "73167258ab172d40194316afbeaf1148acd218ecccb5325ba9773559a698ec7c",
+    "results/real_sim/exp30_job_oracle_s2.json": "0376ecf6a1460d353c2e680f8afb7c28aa450daba4f639199193f35109539082",
+    "results/real_sim/exp30_job_oracle_s3.json": "a6a707ed3da8ad2ca8ea07242e87e2c52745e68af4eba81371acbb4d9395054c",
+    "results/real_sim/exp30_job_oracle_s4.json": "70b67f81a6de7e636e2515486872d5e792851c1c6580e92f254d5cd501c90ac5",
+    "results/real_sim/exp30_job_residual_ft_s0.json": "8dbc969c06ce1349b19d28f93ddec434fb632a221bd9d08b0fd3f6f160e0e0a5",
+    "results/real_sim/exp30_job_residual_ft_s1.json": "d920652a6969b64566b3120591d633d574a0a2d042e43a217961f1b790e104c0",
+    "results/real_sim/exp30_job_residual_ft_s2.json": "1adf80ea03401c97b5ca767c4d45b69e66f5e2fb3b053883d786e5901cde60e8",
+    "results/real_sim/exp30_job_residual_ft_s3.json": "182637158ab5eccbf554e9e64828b524c5e9d0f5009c3a339a1dc974715cb44e",
+    "results/real_sim/exp30_job_residual_ft_s4.json": "6e736eed086534922a66de7efba364a7c14f216bf79f9d76d41174ac3eaea4cb",
+    "results/real_sim/exp30_job_student_clean_s0.json": "909e3ecfd4c407047fbe7ad86aa649ad33ca7d216b15132056fd98bd423c5be9",
+    "results/real_sim/exp30_job_student_clean_s1.json": "2a544b69c7b4f9aa2648cc82d3637809a86cb668fdb2bdb2a0e17d754a97c24d",
+    "results/real_sim/exp30_job_student_clean_s2.json": "965212f92d3f37f3f44b2e3d575f940bcc2b53bbd171d40114a9af536fc04a7f",
+    "results/real_sim/exp30_job_student_clean_s3.json": "90b6d2047b6561b4438af7ad1da81a7bf9b270a3f293bd2fbbc0364cc5334565",
+    "results/real_sim/exp30_job_student_clean_s4.json": "aff4cb9fbf76e02fc5f270da451a34a41658fb4e2d9b8fb4f68c2567beede3ba",
+    "results/real_sim/exp30_job_student_f3_clean_s0.json": "c4ed9cdf224ead9a24b2ca14ebba78fce6074e0de67ab191ffc6e9bd0e80fd08",
+    "results/real_sim/exp30_job_student_f3_clean_s1.json": "95bfebb11c20c103970d7f354bc361bdc0e49afcd3c4b3315bc684620c693153",
+    "results/real_sim/exp30_job_student_f3_clean_s2.json": "452e6d2d469c0fd9553dbe1e2dcc5ed3e7e4f3e4e60ea774adce93115e21a458",
+    "results/real_sim/exp30_job_student_f3_clean_s3.json": "205c7644bf5c36a82752af9d4e98602765837e616f9dd6f56042eeb03fb7c046",
+    "results/real_sim/exp30_job_student_f3_clean_s4.json": "fc37b1b51395771747dfa7a85b7717289e49735ddeab589f92fb1ea99e4d8133",
+    "results/real_sim/exp30_job_student_f3_hard_s0.json": "6bcb3240551717e440b350799d06e8e5371cdbf8c9371e6ad862484fb8db4e51",
+    "results/real_sim/exp30_job_student_f3_hard_s1.json": "382cf54d66e4ce876e927efcd7abb5cd636c856f39688abffe0617f84b40ab87",
+    "results/real_sim/exp30_job_student_f3_hard_s2.json": "cfec334dbc4d53675adb6c03aceaaad05d62bf801f2805bfb6bbe0499b35187c",
+    "results/real_sim/exp30_job_student_f3_hard_s3.json": "83b9ff909a98be80c05603f0c74c0a21a7224dd14418059f3f920c9e85f27aef",
+    "results/real_sim/exp30_job_student_f3_hard_s4.json": "c2f21b3362463a68db09e13deac0017cf312305e335fd058f58903ccb4313c95",
+    "results/real_sim/exp30_job_student_f3_mid_s0.json": "a350d71a295d5be01c072b38b90a00369e9f0b6218401da47649cf43d27e8633",
+    "results/real_sim/exp30_job_student_f3_mid_s1.json": "76769c0a1358017f7997b966e1be2670da515f686cd8459178ec3d6306da23be",
+    "results/real_sim/exp30_job_student_f3_mid_s2.json": "4e2863aa98eded2b86e73745b5635457d5fa2890e71fc56cac6b52acd3aac348",
+    "results/real_sim/exp30_job_student_f3_mid_s3.json": "864dcecdaf7356356f2528aa12578f46cd54cb5d100d26ffc97df350eb8fca4a",
+    "results/real_sim/exp30_job_student_f3_mid_s4.json": "78efd70b82a6e8851857d736741794202d985c57943bde246cd8593718556770",
+    "results/real_sim/exp30_job_student_hard_s0.json": "2831bb43499067a07c3c995b8287a7370420c6232000f3166cb61eddf9ed8243",
+    "results/real_sim/exp30_job_student_hard_s1.json": "c3079f40aa5b83b330d1d86e6a1e3e594443179750d5234816e25eff1e8faa91",
+    "results/real_sim/exp30_job_student_hard_s2.json": "0c83f87a1988585877936b7c2ce7344848242e3046e43e7a500ffd71701f45cf",
+    "results/real_sim/exp30_job_student_hard_s3.json": "79bd4888ee2a4aafe28cd32b002ec8afae4c706d97f8130b53f9b31ce18c16c2",
+    "results/real_sim/exp30_job_student_hard_s4.json": "8489ef51199994481ce09d40a7f246e137ce46b550a766ef9640d85fc677e608",
+    "results/real_sim/exp30_job_student_mid_s0.json": "8905b3aeb8f802bb90042f332617e4c06954a0bef0838b78376b4f357f76d1c0",
+    "results/real_sim/exp30_job_student_mid_s1.json": "85dc63097806da14663926f13431710b9583d683a2a9ca47b4bb824bfc3cb474",
+    "results/real_sim/exp30_job_student_mid_s2.json": "83496ea056bcd0761fdd7a2deab89802f69bb5c1d67585273c2eba9e280a5118",
+    "results/real_sim/exp30_job_student_mid_s3.json": "21127c7ad25d55c32444f68ba5e9bdf78ecd0dc76106877bda6e31cff108ba07",
+    "results/real_sim/exp30_job_student_mid_s4.json": "cb36d36d5c727b2f1d3e4dc28c20e7f12efadcac29c79c0ea76a1a2baab99cea",
+    "docs/FINAL_REPORT_DRAFT.md": "1e04e91e2174ca7c487b4cdef1ef5c0ce8de1168b99b6192be5e3237ac10c9d6",
+    "results/real_sim/exp30_final_matrix.json": "c1621d5601d6b75028811c47bdb152bc97a6912db4cc92e197c23124f388e481",
+    "real_sim/exp30_final_matrix.py": "3c9c9c029a1c31f572c4cf9196346a0ed0810e0b718f02a4757c176b475bf80c",
+    "real_sim/racing_env.py": "e00204d3ad59bb3da0af5ffa280c74818639e56682df9db2f0cf17a9bd6f8235",
+    "code/sims/drone_pair.py": "2a071c3732374d2d65e869e4be017b5e8f7f5288aad09c0f232fcdf5e9aad9fa",
+    "real_sim/student_plus.py": "4d5635e031c2ad879521b7b0e224fed37e82afec0b75212f416b7180685fff34",
+    "real_sim/kin_observer.py": "c50665daf569f92f92e2ea9a1993824ec427ab567f2a166ff998b572347f92cd",
+    "16831_Final_Project.pdf": "1109665a1a0d8dc10826a673b274c68813382583f383e0b8000b3d918a63bfe2",
+    "results/real_sim/exp30_full_dr_base_s0.zip": "3780f8fae9902fd5f52749588f7cfea2587bc7e6de6111e85df0fc966172ba19",
+    "results/real_sim/exp30_full_dr_base_s1.zip": "1c93462e16c51b455b7d57fecbae48b49c001cd0097f9cf3b10f07c7c366901b",
+    "results/real_sim/exp30_full_dr_base_s2.zip": "bd4ca04265562ba85247cc9a8a48e3febeea05db6a1e7b0c782c1749cc727752",
+    "results/real_sim/exp30_full_dr_base_s3.zip": "a878c419171a7bc78e6e0840b16351f804bc1ff418da6272d93f6f87bdcc0cf1",
+    "results/real_sim/exp30_full_dr_base_s4.zip": "6c4db24fb576b69ff6c320d5c6d917433abf9fccc2c9607b306cd223812b0de1",
+    "results/real_sim/exp30_full_dr_s0.zip": "be19ec67461d982059f0cd22d927eda11168548e2dec86391f7102897e968989",
+    "results/real_sim/exp30_full_dr_s1.zip": "09a6b75b5ed16b25ba270d184ce040e22fba9c18c01e702fcc52b822cfb8f6de",
+    "results/real_sim/exp30_full_dr_s2.zip": "2bb40ed637f33e735b2e094bc684945dfec9cec553b12ccf47e17728c21b2bbb",
+    "results/real_sim/exp30_full_dr_s3.zip": "07889d63bbbaabe14fb27e4ef1476e4d71b0110c1fc99d755a3de2caac92a920",
+    "results/real_sim/exp30_full_dr_s4.zip": "f50f54c8fd924c185622deed22cb0c66b71df215d14645eb1b028222c99ea7a0",
+    "results/real_sim/exp30_hn_thrust_lat_base_s0.zip": "f52c5651d723424c0a6f2217863905f39dc904eccd9d1259a419cc9c6c63237f",
+    "results/real_sim/exp30_hn_thrust_lat_base_s1.zip": "c4deb17930b8f3c36c71c05e6f4d247b208e0f1b458f07ee7128bd304c89ba52",
+    "results/real_sim/exp30_hn_thrust_lat_base_s2.zip": "3dbbbee54ea2352e7962fa23cc18da73ca10a73c3f68fa11e93895c3d367373c",
+    "results/real_sim/exp30_hn_thrust_lat_base_s3.zip": "f98cac3d9de8452e2f82f08aa4b71a3cbac2feb65f7d0f197253406966470438",
+    "results/real_sim/exp30_hn_thrust_lat_base_s4.zip": "a916248e5c2565770316e80ef75da3d0b34b66df6451ac54915ca59dcfbbb49d",
+    "results/real_sim/exp30_hn_thrust_lat_s0.zip": "b2845731586a25ed75b6b0dea58cc7fb2154eb788856b1bc9f8d40f608aa272d",
+    "results/real_sim/exp30_hn_thrust_lat_s1.zip": "8f2ecbb6cc0ea15b6c9f7275e868bec0fc9dc0cced7cec29732a48c614ab84a0",
+    "results/real_sim/exp30_hn_thrust_lat_s2.zip": "18f62e568747558a6e61fae9b56277c396a39c1abb616e9f5b691a69abc501fc",
+    "results/real_sim/exp30_hn_thrust_lat_s3.zip": "b2baaa084d122e461ba85a4ca050f8cc0b6c5c8048b8eef4f8e8609985cf4e8a",
+    "results/real_sim/exp30_hn_thrust_lat_s4.zip": "23d06bf245f09dbedd2d5f648cf80d622f5ffd3b9954ff2a3ac446e6f75385be",
+    "results/real_sim/exp30_latency_dr_base_s0.zip": "78a6b27482644bf7d64b0445850daf3470cec4939504573c0c9d48a192851b00",
+    "results/real_sim/exp30_latency_dr_base_s1.zip": "6cddbaa24eb37fa5dcec952e529bf9af518874a0a9828a65d731ff41a86f55cc",
+    "results/real_sim/exp30_latency_dr_base_s2.zip": "bed9d1f761993d42ddd8e0d09b2190b0f08d2f9d6f27cac82b3e2e7420665300",
+    "results/real_sim/exp30_latency_dr_base_s3.zip": "8c7ef925f9a5ed153b3663375a5782854c3ed35cc6d2f1eea257aebb273ed687",
+    "results/real_sim/exp30_latency_dr_base_s4.zip": "2d5738264de33b327fd26e5607b589e45d2dbf7334ab0a37673731438cceb0c4",
+    "results/real_sim/exp30_latency_dr_s0.zip": "903ea2e6cbd3bc584e5b99826106b49b6224aa64b6620eac9ef983a4f3627530",
+    "results/real_sim/exp30_latency_dr_s1.zip": "4dfd4425e78ea8e519b0e9d54aebdfe091c56129f37d09a1277551a20a21990f",
+    "results/real_sim/exp30_latency_dr_s2.zip": "911c20ce2309330799d661a9c08b2a3943ca91c74b070080fa99bb866a6a3eea",
+    "results/real_sim/exp30_latency_dr_s3.zip": "5d7d09f395a2ab53e14843e1b2986fc0216451ceb9d3a6b85357ca741697b5b9",
+    "results/real_sim/exp30_latency_dr_s4.zip": "ec561d7aa1875c8d25215f7657bbc7a117897c55a6c69a6f5758d22492a24c22",
+    "results/real_sim/exp30_motor_sysid_base_s0.zip": "79055d02a81a5fa4a3b163c82329a9a71e1ef890d948281339e010fcd8d5d764",
+    "results/real_sim/exp30_motor_sysid_base_s1.zip": "35fcb4d6729e8e26c482f5a59e7bcb65edeb4e87d7288e4445afbed8f952daf1",
+    "results/real_sim/exp30_motor_sysid_base_s2.zip": "4190291dabc71d9e83896a280ed70122d4f0188ba90863e641593454afea5928",
+    "results/real_sim/exp30_motor_sysid_base_s3.zip": "d7f4b6d14c0591c560b843c1f52c7fb7030e84e75b399926aa1242cf750787a0",
+    "results/real_sim/exp30_motor_sysid_base_s4.zip": "9fe9a4a4197a45fb2fa46e16e50ed976a0c4c121da353bb9753f65935c822ed3",
+    "results/real_sim/exp30_motor_sysid_s0.zip": "c760a31801a3fba6fa38c3fb8e17dbbd79a8ce2a6fd76e89d526f31f7b841233",
+    "results/real_sim/exp30_motor_sysid_s1.zip": "6fcd9ab8fb43909d159ab7fd98f3ac15eac5e1aee6877700ff9af47c893d9af3",
+    "results/real_sim/exp30_motor_sysid_s2.zip": "0e6df36fc369a059db45390fe51c272db756869385b5f53964b3a930164bc12c",
+    "results/real_sim/exp30_motor_sysid_s3.zip": "a3f671cdadafb9ce896b6e462319e592268c793f6805fbb3475ab62f6826713f",
+    "results/real_sim/exp30_motor_sysid_s4.zip": "1f4199d797ad4a57403728a1da3d25f1f42d9c7f57164933dd72c70ef2486af0",
+    "results/real_sim/exp30_nominal_base_s0.zip": "c0287521040e92e2ce74f9e8e24608c37c1fc43338d3a6b8a9978d20b2d5cefe",
+    "results/real_sim/exp30_nominal_base_s1.zip": "6a776bdd334e28066b13827a277c8dc68820812ba841387495be8d0b7b4fffec",
+    "results/real_sim/exp30_nominal_base_s2.zip": "7778bd139f0272c0e07f26adad7ef5a0de455c48aeb617004eb60d00fd0bb0a7",
+    "results/real_sim/exp30_nominal_base_s3.zip": "26571e769e04a759b1eb422b567482d3f77cce87d08f9c9b615aaf3dec9d1c4f",
+    "results/real_sim/exp30_nominal_base_s4.zip": "3bd8679b4f644f4f65b0fb2509536f901dee71812c757e71be2b83dba3c28c07",
+    "results/real_sim/exp30_nominal_s0.zip": "1e48f10c020b9f6dcfbb9bb6a2cdebbe02de6be47292e10cd8fbc1e62e9f1709",
+    "results/real_sim/exp30_nominal_s1.zip": "17cc370fc5d721984150bbc518817f19735232c4c97ede455e4cbb4c9d13545b",
+    "results/real_sim/exp30_nominal_s2.zip": "fd13b17ba6f7d7594a21278b4e9ac8434fb15e00069a3e15c276e75a57f662a6",
+    "results/real_sim/exp30_nominal_s3.zip": "a7e139f85304369cd53c4f42e9c89a2487f812fbc4fce84a55adaa4905d5ec62",
+    "results/real_sim/exp30_nominal_s4.zip": "f885b29fb1875d1e425b4971d48dfcfdfcf4fd48e5fd885723896b8be3ca1bf0",
+    "results/real_sim/exp30_oracle_target_nominal_s0.zip": "8e1b795241f65e87cb6898755b5fceafa41b416003389c2cd280013e6c2b0831",
+    "results/real_sim/exp30_oracle_target_nominal_s1.zip": "0a9166b495b4fc8a8b22bcffad1992db9634e0d3f2a1be741fad6d80d75097e5",
+    "results/real_sim/exp30_oracle_target_nominal_s2.zip": "7b4374ec21044365f32164b68d42a4ee2e5329bf14f7367caaa40ba749c7e625",
+    "results/real_sim/exp30_oracle_target_nominal_s3.zip": "1f300f240b061e723bc720a83074685784539670f21aab9821f97c49e7521207",
+    "results/real_sim/exp30_oracle_target_nominal_s4.zip": "a755f65657c605c4417c490734f5055e39ab74392a70b38037a8437fc9cfa234",
+    "results/real_sim/exp30_oracle_target_perturbed_s0.zip": "caa88702b08b4e55030888b1abbcd51912c315a7749081a926f6b1e6f1ce2d10",
+    "results/real_sim/exp30_oracle_target_perturbed_s1.zip": "baaadccc297c6d21cf1ccf71cef71002f66b8421e70cce865c7fc58a71032e59",
+    "results/real_sim/exp30_oracle_target_perturbed_s2.zip": "cd665d6ac70ec104d8e10a93b175065e30512a5b50dc8fc4e42e8433a519d8aa",
+    "results/real_sim/exp30_oracle_target_perturbed_s3.zip": "85be9e8d227f31134d521b45f198bdbc2f26191041cb9476af4b33f4f8e29d42",
+    "results/real_sim/exp30_oracle_target_perturbed_s4.zip": "e14e4842913fdd8c5fb4c04d9f64e0f023eef178c46f6a77ccc1c6f6dba29192",
+    "results/real_sim/exp30_residual_ft_target_nominal_s0.zip": "d572d192d2ac8095b7a92c72f51ec0dc3e4b46ad704b7ccb91386147f8a6c44d",
+    "results/real_sim/exp30_residual_ft_target_nominal_s1.zip": "a850c6a6aff0004db094289ec369dac00afcd4d5b9bc4de081feb6cbb7c121ff",
+    "results/real_sim/exp30_residual_ft_target_nominal_s2.zip": "a322266acbdc8a687fa26fdc4b4c32de4922f34492fa503f6270a3a2ed9e9c8c",
+    "results/real_sim/exp30_residual_ft_target_nominal_s3.zip": "16fcf88a9a0d9bd01eff1daa8c124ddb9594fcd73d316a78de3ce32606114452",
+    "results/real_sim/exp30_residual_ft_target_nominal_s4.zip": "63d7e06b0e8dbfa238fbad9706c6e4b7749448f73951fc60e8b1e511b4c78868",
+    "results/real_sim/exp30_residual_ft_target_perturbed_s0.zip": "1c0140755a6f3c1ab0b2a1019e16aa63706c1e54169ca76e5cb029ec699b1604",
+    "results/real_sim/exp30_residual_ft_target_perturbed_s1.zip": "5e680022e6dcb55776b608aad4a949b9b8034754efe7d76fba792dc4fabbb7d4",
+    "results/real_sim/exp30_residual_ft_target_perturbed_s2.zip": "2f5b0c3a8d732c3aacc23678641ef7890a789ef70696aa4073f1cb8300677c1f",
+    "results/real_sim/exp30_residual_ft_target_perturbed_s3.zip": "8337b6f0115ce665f283b5b7c5fb38c1443f9db028354a2aefd146e8ecd38a1f",
+    "results/real_sim/exp30_residual_ft_target_perturbed_s4.zip": "038fedb4dafddf2973f0f363de0c4afaa982e85196732a039fb9e83e6dfdb8b3"
+  },
+  "platform": "macOS-26.6.2-arm64-arm-64bit"
+}

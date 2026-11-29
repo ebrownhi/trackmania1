@@ -1,0 +1,9 @@
+{
+  "d_hat": 2,
+  "racing_flights": 3,
+  "rms": 0.06916343932397363,
+  "scripted_seconds": 3.5,
+  "simulator_ground_truth": true,
+  "synthetic_sensor_bias_scale": 0.0,
+  "tau_hat": 0.03
+}

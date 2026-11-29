@@ -1,5 +1,7 @@
 # Mathematical Framework & Hypothesis Stress-Test (H1–H4)
 
+> **Correction (2026-11-28):** The general return-gap statement below is withdrawn as a theorem. It omits actuator initialization and does not account for the source actuator state. See [THEORY_BOUND_REPAIR.md](THEORY_BOUND_REPAIR.md) for proved, explicitly scoped replacements and their limitations. The four mechanisms remain conceptual motivation.
+
 > **Status (2026-11-25):** the claims below have been tested on the real `l2f` → `gym-pybullet-drones` pair — see
 > `docs/REAL_SIM_RESULTS.md` for which hold, which are partial, and which were corrected (relay period 4d+2; Δa penalty
 > as a fine-tuning stage; GP input must be ground-truth pose; dynamics DR did not help).
@@ -42,8 +44,8 @@ Under ZOH $o_t = (1 - m_t) y_{t - d_{o,t}} + m_t o_{t-1}$ with i.i.d. $m_t \sim 
 $$\tilde{d}_{o,t} = d_{o, t - K_t} + K_t, \qquad \mathbb{E}[\tilde{d}_{o,t}] = \bar{d}_o + \frac{p_{\text{drop}}}{1 - p_{\text{drop}}}.$$
 Conversely, naive zero-masking $o^{\text{zero}}_t = (1 - m_t) y_{t - d_{o,t}}$ injects large impulses $\Omega(p_{\text{drop}} L_\pi \|h(s_t)\|)$ proportional to raw coordinate magnitude.
 
-#### Theorem 1.2 (Unified Sim-to-Sim Return Gap Decomposition)
-Under Lipschitz value/dynamics/policy regularity ($L_V, L_{Q,a}, L_{f,a}, L_h, L_\pi$) and 1st-order actuator contraction $1 - \alpha = e^{-\Delta t / \tau_m}$, the Sim-to-Sim return gap satisfies:
+#### Historical statement 1.2 (withdrawn; retained for audit history)
+**The following historical assertion is not valid under its listed assumptions.** Under Lipschitz value/dynamics/policy regularity ($L_V, L_{Q,a}, L_{f,a}, L_h, L_\pi$) and 1st-order actuator contraction $1 - \alpha = e^{-\Delta t / \tau_m}$, the Sim-to-Sim return gap satisfies:
 $$\big|J_T(\pi) - J_S(\pi)\big| \le \frac{1}{1-\gamma}\Big(\mathcal{E}_{\text{markov}}(\pi) + \mathcal{E}_{\text{lag}}(\pi) + \mathcal{E}_{\text{delay}}(\pi) + \mathcal{E}_{\text{obs}}(\pi)\Big)$$
 where over the target discounted visitation distribution $\bar{d}^\pi_T$:
 1. **Markovian Dynamics Term** *(Drone $> 0$; Trackmania $\equiv 0$)*:

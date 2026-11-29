@@ -173,6 +173,7 @@ class GateRacingEnv(gym.Env):
         clean_pass_radius: float = 0.25,
         random_start_gate: bool = True,
         seed: int = 0,
+        source_thrust_mapping: str = "recalibrated",
     ):
         super().__init__()
         self.course = Course(kind=course_kind, gate_radius=clean_pass_radius)
@@ -184,6 +185,7 @@ class GateRacingEnv(gym.Env):
         self.n_laps = n_laps
 
         self.domain = domain
+        self.source_thrust_mapping = source_thrust_mapping
         self.hist = hist
         self.lam_da = lam_da
         self.delays = delays
@@ -249,7 +251,8 @@ class GateRacingEnv(gym.Env):
                 ov = {}
                 if self.tau_hat is not None:
                     ov = {"tau_rise_scale": self.tau_hat / 0.055455, "tau_fall_scale": self.tau_hat / 0.249394}
-                dr = make_source(seed=self._seed, overrides=ov, iface=iface)
+                dr = make_source(seed=self._seed, overrides=ov, iface=iface,
+                                 thrust_mapping=self.source_thrust_mapping)
                 dr.backend.residual_fn = self.residual_fn
             self.drones[key] = dr
         else:
@@ -382,6 +385,13 @@ class GateRacingEnv(gym.Env):
         }
         return obs_out, float(reward), bool(crashed or done_course), self.k >= self.max_steps, info
 
+    def close(self):
+        for dr in self.drones.values():
+            be = dr.backend
+            if hasattr(be, "pb"):
+                be.env.close()
+        self.drones.clear()
+
 
 class GeometricGateController:
     """
@@ -408,7 +418,8 @@ class GeometricGateController:
         return self.ex(obs_st, env.cl.pts[j], env.cl.vels[j], env.cl.accs[j])
 
 
-def evaluate_racing(policy_fn, env_or_fn, n_eval: int = 10, seed0: int = 30_000) -> dict:
+def evaluate_racing(policy_fn, env_or_fn, n_eval: int = 10, seed0: int = 30_000,
+                    episode_sink=None) -> dict:
     """
     Evaluate `policy_fn(obs, env, ep_step) -> action` across `n_eval` episodes and compute all
     Proposal Section 3 metrics. Accepts either an existing `GateRacingEnv` or a builder `make_env_fn()`.
@@ -453,6 +464,20 @@ def evaluate_racing(policy_fn, env_or_fn, n_eval: int = 10, seed0: int = 30_000)
             all_lap_times.extend(info["lap_times"])
         smooths.append(float(np.mean(das)) if das else 0.0)
         ep_returns.append(ret)
+        if episode_sink is not None:
+            # These are fresh episode records, not reconstructed historical logs.
+            episode_sink({"episode": ep, "reset_seed": seed0 + ep, "steps": step_idx,
+                          "elapsed_sim_s": step_idx * RL_DT, "terminated": bool(term),
+                          "truncated": bool(trunc), "completion": bool(info["completed"]),
+                          "strict_gate_completion": bool(info["collision_free"]),
+                          "crash": bool(info["crashed"]), "gates_passed": info["gates_passed"],
+                          "clean_gates_passed": info["clean_gates_passed"],
+                          "target_gates": env.total_target_gates, "frame_grazes": env.frame_grazes,
+                          "lap_times_s": info["lap_times"], "gate_errors_m": info["gate_errors"],
+                          "track_err_m": info["track_err"], "smoothness": smooths[-1], "return": ret,
+                          "gate_pass_radius_m": env.gate_pass_radius,
+                          "strict_pass_radius_m": env.clean_pass_radius,
+                          "physical_gate_contacts_simulated": False})
 
     return {
         "completion": float(np.mean(completions)),

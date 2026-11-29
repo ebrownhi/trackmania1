@@ -1,0 +1,9 @@
+{
+  "flights": 3,
+  "ground_truth_inputs": true,
+  "heldout_resid_rms_m": 0.09486175450607924,
+  "label_rms_m": 0.35073735195156724,
+  "n_samples": 3564,
+  "sensor_model": "analytic_gate_relative_bias",
+  "validation_split": "fresh packets within the same calibration flights"
+}

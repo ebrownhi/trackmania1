@@ -1,0 +1,108 @@
+{
+  "created_utc": "2026-11-29T01:58:20.696304+00:00",
+  "git_head_at_start": "2d3dbd8d77224968c387184c4b42dcf84bd29fd8",
+  "identity": {
+    "code": {
+      "code/pixi.lock": "8602196ba8f625b0774f8eebac7c19977903c79991d5f83cc82a53fca8182335",
+      "code/pixi.toml": "69a7a2001a3139e3b97ead23948c6e056b0f2ecc3808a41c29a23d86db48803f",
+      "code/setup_sims.sh": "b6a7ba0c305d7ff11831e458a604f9ad33a6deba6f74c03ea4707b25232b14f4",
+      "code/sims/__init__.py": "33e372b1b1390b792d9627b43cdc0ec5092e00eec321b0913aec963dbca73fb6",
+      "code/sims/ctbr_controller.py": "53e1482e2f337863afd890a5a9f863963b28fb3aef0540ed7eca6f31efea2780",
+      "code/sims/drone_pair.py": "3b183bc5da1824d729dd4629ae94fb1d16c5b759d8a20dabffd361745214465d",
+      "code/sims/l2f_and_async_wrappers.py": "807a5ced2d79224e3598a5abe66d4cb62669fce36aae4a3f617356464251127a",
+      "code/sims/mujoco_drone_env.py": "3e73c42b3672be5642b93fc5795a118de381cebbb0b954d1c6a673d74fc7ec1b",
+      "real_sim/applied_readback.py": "128d03543e3b97d4641b936c27652c630538f6d4eba9230f21a52ddea236eaf9",
+      "real_sim/asym_policy.py": "e0f70ca62efbc9610d154ba18e91ad6d3867209ae490d9fd7db1721adafc4012",
+      "real_sim/audit_final_report.py": "fb8d38d9a086940f26b9505aaa4dd85105c065998b7a915aebcc1f1b3f2b4236",
+      "real_sim/common.py": "01a7d649939aa4c5efbb8b42f53629c4e765900a2e1f6baa81d61500bcafb2c3",
+      "real_sim/exp10_method_matrix.py": "fce9c4761a6578aa6adf0df123243db117a279e7869759ce592b053f90107053",
+      "real_sim/exp11_caps_smoothness.py": "de26200f1d12b13bdc0da4fedad7a8bb7e05d18eef4cf2348e96c37e7f499ce8",
+      "real_sim/exp12_chunking_staleness.py": "fdfcaef9a9e643458e3dda5d310e810ebc90ab14b0bf5f64aecc8277b01e7c5f",
+      "real_sim/exp13_neural_fly_online.py": "60ed1bdf675f68ab453eb8b2450e5f573fa54298938f527512aa338ed63dca12",
+      "real_sim/exp14_asap_mopo_residuals.py": "79204e8c3f12f99cf7e393f23198b376278df80dad1b328b6a566c8150ef22c5",
+      "real_sim/exp15_fisher_shooting_sysid.py": "0ddedb1b283a6eaa5f92f299735871577635e47027589c4c088e5aa449e99e5f",
+      "real_sim/exp16_bandwidth_and_residual_policy.py": "a8b76f3f52b18e233d987c74ede4201baf7951ebcce3f6b14f5f02e6df8ed3cf",
+      "real_sim/exp17_doraemon_cvar_dr.py": "ebb5310e094c57a8ba0d4b133d9b1f9d6739f4de835bdf2a31f8f61a4742e33c",
+      "real_sim/exp18_bootstrapped_swift_and_10tracks.py": "fc7e276843072b8f2561bda2c57a673fbc02aea2f2be579f0922c6041bbf9ee6",
+      "real_sim/exp19_dr_factor_ablation.py": "003f18faa6281de140df7ae5726391c82d094f1af9ee26411a532d7c3c4b8aac",
+      "real_sim/exp1_replay_divergence.py": "66fbb44d80958de03cbb5ada7ce20c87da3474ea1284524d4939e47b8e6d80e1",
+      "real_sim/exp20_privileged_critic.py": "44aff93c4a626d05456b2be94b80e17084776d1babb51a6da7ef3aaa6dc4c4ff",
+      "real_sim/exp21_h3_observer_retest.py": "fd76b2a2a3be6060dede4fb655ba441970d0bbdfe59b78f735fb5bdec2231bab",
+      "real_sim/exp22_privileged_critic_trackfree.py": "69f6a5587ae8b4c528b62b50e8328de7b0a6690cf70b1932c2f2008429b8041a",
+      "real_sim/exp23_student_completion.py": "9c1427d740d2f259ea9ea74573805cccaf625559e12ac11f7a343316cea15d20",
+      "real_sim/exp24_dr_budget_sweep.py": "b2421eb9d43f2a32423b5430cff3a288d2009a51a1069f70725383661a858e72",
+      "real_sim/exp25_predictivity.py": "2f83ba4242fb2ff2b43e9d44e81b793b1756081f631b33e7c295b30f37642a04",
+      "real_sim/exp26_gap_attribution.py": "a4e5062c69f058cbd86ccd4e253b82499fb6e044656f3a77b8320db9f14a0a59",
+      "real_sim/exp27_hover_norm_dr.py": "57c4c7178a5b98def9bf6fe7572da25d8f3b53a866eab2349fccb3e3359883f1",
+      "real_sim/exp28_student_rl_finetune.py": "c3be1cd6d046e31290f4017a0272617a2bf025bae9d83c358589e2ae73c96d31",
+      "real_sim/exp29_applied_action_readback.py": "748dfee3a527cc74bf18a1e0624343212b27287971e6d1fe1346d19862b631a2",
+      "real_sim/exp2_delay_stability.py": "ac3766ae1d20601d2f7c3ae71a07a600f7d16fc3969eda33142bf96739c5efaa",
+      "real_sim/exp30_final_matrix.py": "3c9c9c029a1c31f572c4cf9196346a0ed0810e0b718f02a4757c176b475bf80c",
+      "real_sim/exp30_table.py": "277ad7505c96558f1040d0d7ead611e619f711e9484940ee3f23452d03afe23a",
+      "real_sim/exp31_corrected_thrust_dr.py": "061b3e27827ac31b1d18adab2d1a45083d942c25a8c09b68efcee26f4a5360ba",
+      "real_sim/exp32_frozen_adaptation.py": "bf5d1c5245f28aba75aef02d58425bbec3f11b5ac3edcbde31258afe83028ced",
+      "real_sim/exp3_dropout_zoh.py": "63ea3f6eb04134faf311aa5af9f05a609b5e86faa8b69332bb9dbc5f6f424f84",
+      "real_sim/exp4_action_buffer.py": "f391a146d538a79cf446feac1e5be738a1251b43ec492f9b5cb8be14b3cc3683",
+      "real_sim/exp4b_latency_rand.py": "d077aa509bccd0ca5e53543471a0bb9f4f7e44f0af2dd26c4b8674cd67e66730",
+      "real_sim/exp5_recurrent_observer.py": "1fb035d064cbd0ef1d876eb527eab7f946d2dd06ac7b3b0775032ca02d04b3d5",
+      "real_sim/exp5b_recurrent_observer_hard.py": "10e0f2df0fb3b7dc2f02b8268c2b6329e915ff45e15aa23546ba0dd724b00ab0",
+      "real_sim/exp6_knn_residual.py": "4d042ffbafb689c98bf7642050eb357fa6e8fe2256720865e0cc82d933e3cf88",
+      "real_sim/exp7_smoothness_ppo.py": "e066d449dc00625b2736cec4cc6305c87795873c6b49799eb8a1010e1c37d10a",
+      "real_sim/exp7b_smoothness_buffer_lr.py": "52c0175e8b08755594c1097505976a802ba5a2d3dade7707ced2b16639446e14",
+      "real_sim/exp7c_smoothness_warmstart.py": "ecb927b84854c1ced9cdfbfe136d10d7ab2262fbab354b6d0880a1623dd9e678",
+      "real_sim/exp8_residual_model.py": "68e4df91d19d9aba8b0a07b6aff724bdeb66258a5675ebfd06d84685d9db6918",
+      "real_sim/exp9_residual_finetune.py": "c1e330ab8ec81bba21669b74297897b91f5a17744df2f6da502402cc8fc7cd90",
+      "real_sim/experiment_support.py": "b113b3cb6af32c56bb964112b836a1009c17669e638055c82c03479a51c5d655",
+      "real_sim/hover_norm.py": "e36474e6d03682ac91af448531196397fb7cf36de43d1e9f2f518e2c0946ca3d",
+      "real_sim/kin_observer.py": "06e0333a906d19937a350d97531065ac20a022a0fe76c5e04353806d2674ad4d",
+      "real_sim/policy_lib.py": "8f58ea261997dfd74ee34a292955a32515a65240f12f3d51e8fdff64580c4760",
+      "real_sim/ppo_lib.py": "a3d760a8d728a4467d29aff293cf92cae5631e272e19af4fec3d6300405a6bc8",
+      "real_sim/provenance.py": "75f738861853aa85f3d4fb01fab1d35ef10511de5a48dbba2ed907fceddf3b8d",
+      "real_sim/racing_env.py": "130111d8e9d8dd2ae09ec9040481e48b165d2acde6838bff64dbcd998f196dd8",
+      "real_sim/report_evidence.py": "731994593d04887879c8cf57ec60e9170866b47401ea888229bb48771ac9d796",
+      "real_sim/rerun_exp9_gp.py": "449e8f53c8effe9dbbf62fe1a7f13eaf27ea1826bbb6f01f43690106baa92c96",
+      "real_sim/rerun_exp9_perturbed.py": "22551d29fff87fb32b1d072bab295a50c1b1eca8e81647c73620169a121d7c84",
+      "real_sim/student_ft.py": "1866cac3021955a1bbf2e122375a0f0eaecbb5aae869fc95fa0df1a3eda44266",
+      "real_sim/student_plus.py": "6c5be75d64719d9c64ce025260ebe31430f31af976f8d8ae62fb86c2aa538ebc",
+      "real_sim/theory_checks.py": "85cbc8d3e448249f561523de7d52be9395836303f8e90eafa65004c23bf9c094",
+      "real_sim/trackfree_env.py": "05554d92174c4105ef95af15162b46cb0470a41b96d0df1c5a0d4b525464818a"
+    },
+    "config": {
+      "calibration_seed": 0,
+      "checker_sha256": "abad2f68289b45b6f1f236392b90ad7bf2a79ec6eaad25448fa0588407e62a72",
+      "delay": 2,
+      "kf": 1.2
+    },
+    "inputs": {
+      "results/real_sim/exp30_nominal_base_s0.zip": "c0287521040e92e2ce74f9e8e24608c37c1fc43338d3a6b8a9978d20b2d5cefe"
+    },
+    "runtime": {
+      "external_sources": {
+        "gym-pybullet-drones": {
+          "commit": "781e4340fd1a83d643ae8f874b9ec0172d0a99d3",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "l2f": {
+          "commit": "3c06519920394af8d8505df99881b639de8e13ac",
+          "tracked_diff_sha256": "e24df8d9ce4c2b85dfb506c479c768d3ea094f720aa46a348af8fee61dd0df88"
+        }
+      },
+      "machine": "arm64",
+      "packages": {
+        "gym-pybullet-drones": "2.2.0",
+        "gymnasium": "1.3.0",
+        "l2f": "2.0.18",
+        "numpy": "2.1.3",
+        "pybullet": "3.2.5",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "stable-baselines3": "2.9.2",
+        "torch": "2.14.1"
+      },
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "python": "3.12.16"
+    },
+    "schema": 1
+  },
+  "run_id": "4830cd09c8ac71d08eda23623e205665f17da981316888ffe3b4f39ff37c1a85"
+}

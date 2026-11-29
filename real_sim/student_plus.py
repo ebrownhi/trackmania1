@@ -108,7 +108,7 @@ class PlusStudent(KinStudent):
         return self.est.net(torch.as_tensor(np.concatenate(list(self.stack)[::-1]))).numpy()
 
 
-def calibrate_bias(policy, env, n_flights: int = 3, seed: int = 0, n_fit: int = 450):
+def calibrate_bias(policy, env, n_flights: int = 3, seed: int = 0, n_fit: int = 450, archive_dir=None):
     """Fly `policy` in the target `env` for `n_flights` episodes; on fresh packets record ground-truth (mocap)
     inputs r_g = R_y^T (g - p_y) of the *true* measured pose y (the delayed state the sensor imaged) and labels
     b = R_y^T (p_y - p_obs) (bias + zero-mean noise). Fit an RBF + White GP on ground-truth inputs (Guardrail:
@@ -119,13 +119,27 @@ def calibrate_bias(policy, env, n_flights: int = 3, seed: int = 0, n_fit: int = 
     from racing_env import evaluate_racing  # noqa: F401  (policy interface)
 
     rng = np.random.default_rng(seed)
+    if archive_dir is not None:
+        from pathlib import Path
+        from provenance import archive_flight, atomic_json, save_gp
+        archive_dir = Path(archive_dir)
+        archive_dir.mkdir(parents=True, exist_ok=True)
     X, Y = [], []
     for ep in range(n_flights):
         obs, _ = env.reset(seed=70_000 + 100 * seed + ep)
         if hasattr(policy, "reset_episode"):
             policy.reset_episode()
+        states, commands, applied, observations = [env.drone.true_state()], [], [], []
+        sample_start = len(X)
         while True:
-            obs, _, term, trunc, _ = env.step(policy(obs, env, 0))
+            action = policy(obs, env, 0)
+            if archive_dir is not None:
+                observations.append(obs.copy())
+            obs, _, term, trunc, _ = env.step(action)
+            if archive_dir is not None:
+                states.append(env.drone.true_state())
+                commands.append(np.asarray(action).copy())
+                applied.append(env.drone.applied.copy())
             if not env.drone.dropped:
                 y = env.drone.obs_fifo[0]  # privileged mocap of the imaged pose (calibration only)
                 g0 = env.gates[env.active_gate_idx()]
@@ -133,6 +147,10 @@ def calibrate_bias(policy, env, n_flights: int = 3, seed: int = 0, n_fit: int = 
                 Y.append(y.R.T @ (y.p - env.obs_state.p))
             if term or trunc:
                 break
+        if archive_dir is not None:
+            archive_flight(archive_dir/f'flight_{ep}.npz', states, commands, applied, observations,
+                           reset_seed=70_000 + 100 * seed + ep, fresh_sample_start=sample_start,
+                           fresh_sample_end=len(X))
     X, Y = np.array(X), np.array(Y)
     idx = rng.choice(len(X), size=min(n_fit, len(X)), replace=False)
     gp = GaussianProcessRegressor(RBF(0.6) + WhiteKernel(1e-3), normalize_y=False, random_state=0).fit(X[idx], Y[idx])
@@ -140,4 +158,9 @@ def calibrate_bias(policy, env, n_flights: int = 3, seed: int = 0, n_fit: int = 
     resid = Y[held] - gp.predict(X[held]) if len(held) else Y[:0]
     diag = {"n_samples": int(len(X)), "label_rms_m": float(np.sqrt(np.mean(np.sum(Y ** 2, 1)))),
             "heldout_resid_rms_m": float(np.sqrt(np.mean(np.sum(resid ** 2, 1)))) if len(resid) else float("nan")}
+    if archive_dir is not None:
+        save_gp(archive_dir/'gp.npz', gp, X, Y, idx)
+        atomic_json(archive_dir/'calibration.json', diag | {'flights': n_flights,
+                    'ground_truth_inputs': True, 'sensor_model': 'analytic_gate_relative_bias',
+                    'validation_split': 'fresh packets within the same calibration flights'})
     return make_gp_gate_hook(gp), diag

@@ -1,0 +1,16 @@
+{
+  "files": {
+    "base.zip": "6c4c4234e03c3e92c1e3a70eeb5eff824960a95180beabb9dbbb2c02e9e9c3f8",
+    "ellipse3d__source_l2f.jsonl": "5077003a4e685781b8235c7568163e2c9cfb605c2d4d0d0733dedc5b0a17b730",
+    "ellipse3d__target_nominal.jsonl": "f6ee150af2698ad142cf96b57bd9d548903b1f4b81a1cc176805c1e91ca04a45",
+    "ellipse3d__target_perturbed.jsonl": "15346bbe07c12d03f8296e2d594a5fbe86c0f9d20104f3abf532395ff831848c",
+    "figure8__source_l2f.jsonl": "9b27c1133296379e59327a1222539c428639ac712e44a0a3ad368a86b2ba6b36",
+    "figure8__target_nominal.jsonl": "849aa4395b4c8c906145e12afdcfc637ba81bd96d5319819084dd6e7d4ccfe1e",
+    "figure8__target_perturbed.jsonl": "20278c8a401ce35e6a7a4ff4717e336fdfe4641c7e9a614ead53ba0ab51adceb",
+    "policy.zip": "48dc857bedac110bc877d938aaacf72408ac7800555dd1da20ac830a3234f85b",
+    "result.json": "b7fa983a160e1503df4bf3803c9c3689048bbb9c762705763f6d07c2badf0fd5",
+    "training_base.jsonl": "e3ab4d237e8c7d5c6161a6a86b8bb3a728c1751347d3c430f2eed0b915a46635",
+    "training_finetune.jsonl": "8b236b14233190476215ac6db9b7f2a822a43997465c2de7c7db16a0a2214b10"
+  },
+  "run_id": "c4eb588bb4e228c56863efcc843f921c46a71b89120c875bb6a7c87582b173fb"
+}

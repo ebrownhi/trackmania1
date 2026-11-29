@@ -137,9 +137,13 @@ class L2FBackend:
 
     name = "l2f"
 
-    def __init__(self, seed: int = 0, overrides: dict | None = None):
+    def __init__(self, seed: int = 0, overrides: dict | None = None,
+                 thrust_mapping: str = "recalibrated"):
         import l2f
 
+        if thrust_mapping not in ("recalibrated", "nominal"):
+            raise ValueError(f"Unknown thrust mapping: {thrust_mapping}")
+        self.thrust_mapping = thrust_mapping
         self._l2f = l2f
         self.device, self.rng, self.env, self.params = l2f.Device(), l2f.Rng(), l2f.Environment(), l2f.Parameters()
         l2f.initialize_environment(self.device, self.env)
@@ -167,10 +171,15 @@ class L2FBackend:
         self._l2f.parameters_from_json(self.device, self.env, json.dumps(P), self.params)
         self.thrust_poly = np.array(d["rotor_thrust_coefficients"][0])
         self.f_max = float(np.polyval(self.thrust_poly[::-1], 1.0))
+        # Keep the plant coefficients separate from firmware calibration. The legacy
+        # mapping intentionally remains the default so historical experiments reproduce.
+        self.command_thrust_poly = (np.array(self.base_params["dynamics"]["rotor_thrust_coefficients"][0])
+                                    if self.thrust_mapping == "nominal" else self.thrust_poly.copy())
+        self.command_f_max = float(np.sum(self.command_thrust_poly))
 
     def force_to_rpm(self, f: np.ndarray) -> np.ndarray:
-        c0, c1, c2 = self.thrust_poly
-        f = np.clip(f, c0, self.f_max)
+        c0, c1, c2 = self.command_thrust_poly
+        f = np.clip(f, c0, self.command_f_max)
         return (-c1 + np.sqrt(c1 * c1 - 4 * c2 * (c0 - f))) / (2 * c2)
 
     def reset(self, st: DroneState, rpm: np.ndarray | None = None) -> None:
@@ -336,8 +345,9 @@ class CTBRDrone:
         return y.copy()
 
 
-def make_source(seed: int = 0, overrides: dict | None = None, iface: InterfaceConfig | None = None) -> CTBRDrone:
-    return CTBRDrone(L2FBackend(seed, overrides), iface=iface, seed=seed)
+def make_source(seed: int = 0, overrides: dict | None = None, iface: InterfaceConfig | None = None,
+                thrust_mapping: str = "recalibrated") -> CTBRDrone:
+    return CTBRDrone(L2FBackend(seed, overrides, thrust_mapping), iface=iface, seed=seed)
 
 
 def make_target(tau_m: float = 0.03, iface: InterfaceConfig | None = None, seed: int = 0,

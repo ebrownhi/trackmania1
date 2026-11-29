@@ -13,7 +13,12 @@ Welcome! Read this file **before** writing simulator wrappers, training scripts,
 
 * `16831_Final_Project.pdf` — Original 4-person project proposal defining hypotheses **H1–H4**, metrics, baselines, and ablations.
 * `AGENTS.md` *(this file)* — High-level operational rules, architectural invariants, and mandatory implementation guardrails.
-* `docs/THEORY_AND_HYPOTHESES.md` — Formal **Delayed-POMDP Sim-to-Sim Framework**, proofs (Theorem 1.2 Return Gap Bound, Schur delay stability, RNN OOD bias amplification, phantom `k-NN` residuals), and refined hypotheses **H1'–H4'**.
+* `docs/FINAL_REPORT_DRAFT.md` — Audit-corrected drone report; original draft preserved in `docs/archive/`.
+* `docs/FINAL_REPORT_AUDIT.md` — Findings against the archived pre-repair report, with independently reproduced evidence.
+* `docs/THEORY_BOUND_REPAIR.md` — **Read before using return-gap theory:** the original Theorem 1.2 is withdrawn. This gives initialized actuator and augmented-Markov bounds with explicit proofs and limitations.
+* `docs/POST_AUDIT_EXPERIMENTS.md` — Exp 31 corrected thrust DR / ten-seed protocol, Exp 32 frozen-adaptation protocol, and provenance requirements.
+* `docs/REPORT_EVIDENCE.md` — Generated per-seed result tables and artifact-backed numeric references; smoke and incomplete runs excluded.
+* `docs/THEORY_AND_HYPOTHESES.md` — Historical Delayed-POMDP framework, scalar delay stability, observer/residual arguments and refined hypotheses. Its general return-gap assertion is retained only as a withdrawn historical statement; use the repair above.
 * `docs/MAC_STACK_AND_PIVOTS.md` — Local M5 Pro toolchain audit, `pixi`/`uv` bootstrap commands, `TMInterface` lockstep finding, `AsyncWallClockSocketServer` architecture, and time-boxed Pivot Triggers.
 * `docs/SIMULATOR_PHYSICS_AUDIT.md` — Exact ODEs, URDF constants, frame conventions, and source-code gotchas across Swift, `L2F`, `gym-pybullet-drones`, `TMNF-C`, and `Linesight`/`TMInterface`.
 * `docs/EMPIRICAL_THEORY_VERIFICATION.md` — Gemini toy-simulator verification (`theory_sim/`); error bars are SEM, see corrections in the next doc.
@@ -55,7 +60,7 @@ Welcome! Read this file **before** writing simulator wrappers, training scripts,
 
 ## 4. Six Mandatory Theoretical Guardrails (Do NOT Violate!)
 
-Our mathematical stress-test (`docs/THEORY_AND_HYPOTHESES.md`) proved six ways a literal/naive implementation breaks **H1–H4**. Follow these invariants across all code:
+Our mathematical and empirical stress-tests identified six failure modes for naive implementations of **H1–H4**. The historical general return-gap theorem is withdrawn; see `docs/THEORY_BOUND_REPAIR.md` for scoped proofs and assumptions. Follow these invariants across all code:
 
 1. **Apply Action-Smoothness Penalty via Warm-Start / Ramp, Not Large From-Scratch Penalty (H1' Guardrail):**
    * Discrete delay stability collapses $4.5\times$ by $d=3$ ticks ($g_{\text{crit}}(d) = 2\sin(\frac{\pi}{2(2d+1)})$; relay limit-cycle period is $(4d+2)\Delta t$). However, large $\lambda_{\Delta a} = 0.3$ *from scratch* can stall PPO exploration (Exp 7b). Train base PPO with small/zero $\lambda_{\Delta a}$ (`0.0`–`0.05`) and ramp/warm-start $\lambda_{\Delta a} \in [0.1, 0.3]$ during fine-tuning (Exp 7c). Note `L2F` Crazyflie's $T/W \approx 1.47$ caps course speed near $3.55\text{ m/s}$.
@@ -78,3 +83,11 @@ Our mathematical stress-test (`docs/THEORY_AND_HYPOTHESES.md`) proved six ways a
 * **Gate 1 (Day 1, 2h cap — Drone Target):** If `pybullet` build or aero stability snags $>2\text{h}$ on M5 Pro $\implies$ **Pivot B:** switch Drone target to **`learnsyslab/crazyflow`** (native `osx-arm64`, built-in 500 Hz `Control.body_rate` CTBR) or native **`mujoco`** (`bitcraze_crazyflie_2`).
 * **Gate 2 (Day 3, 48h cap — `TMNF-C` Track Snapshots):** `TMNF-C` builds and passes synthetic `ctest` on Mac with zero game files, while campaign tracks (`A01`–`A03`) need a one-time 10-min Windows snapshot export. If Windows snapshots stall $>48\text{h}$ $\implies$ **Sub-Pivot A2:** run ground racing on **`f1tenth_gym`** (100 Hz Pacejka bicycle, 100% asset-free `osx-arm64`).
 * **Gate 3 (Day 9 — Live Windows `TMInterface`):** Use **`AsyncWallClockSocketServer`** (two-process 100 Hz wall-clock server over UDP/Unix socket on Mac) for all daily Trackmania sweeps, and fall back to it as primary target if Windows `TMInterface` integration flakes out.
+
+## 6. Post-Audit Experiment and Reporting Rules
+
+* Preserve historical result files and report clearance proxies as clearance, not physical contact measurements. Sensor/PnP bias in these experiments is programmed analytically; calibration truth is simulator state.
+* Source `thrust_mapping="recalibrated"` preserves old experiments and compensates steady-state gain changes. Use `thrust_mapping="nominal"` to test unknown plant thrust gain; do not silently reinterpret legacy DR results as that experiment.
+* New production runs use `real_sim/provenance.py` and Exp 31/32 runners: config/runtime/source/input identities, validated artifact caches, raw episode records and saved calibration/model artifacts. Never infer missing historical logs from a reproduction.
+* Keep nominal-frozen target adaptations distinct from separately recalibrated target conditions. Label held-out courses and conditions absent from target calibration explicitly.
+* More episodes are not more independently trained seeds; report per-seed values and uncertainty. Generate evidence tables with `real_sim/report_evidence.py`.

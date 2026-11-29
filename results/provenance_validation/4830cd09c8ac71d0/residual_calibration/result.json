@@ -1,0 +1,24 @@
+{
+  "d_hat": 2,
+  "executed_delay_verified": 2,
+  "flights": [
+    {
+      "file": "racing_0.npz",
+      "transitions": 83
+    },
+    {
+      "file": "racing_1.npz",
+      "transitions": 80
+    },
+    {
+      "file": "racing_2.npz",
+      "transitions": 109
+    },
+    {
+      "file": "scripted.npz",
+      "transitions": 350
+    }
+  ],
+  "gp_reload_matches": true,
+  "tau_hat": 0.03
+}

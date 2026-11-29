@@ -1,0 +1,47 @@
+{
+  "all_within_1e_minus4_mps": true,
+  "real_l2f_rollouts": [
+    {
+      "expected_vz_mps": 0.0,
+      "mapping": "recalibrated",
+      "measured_vz_mps": -9.53682047111215e-07,
+      "plant_thrust_scale": 0.82,
+      "seconds": 0.5
+    },
+    {
+      "expected_vz_mps": 0.0,
+      "mapping": "recalibrated",
+      "measured_vz_mps": -4.768410235556075e-07,
+      "plant_thrust_scale": 1.0,
+      "seconds": 0.5
+    },
+    {
+      "expected_vz_mps": 0.0,
+      "mapping": "recalibrated",
+      "measured_vz_mps": -4.768410235556075e-07,
+      "plant_thrust_scale": 1.22,
+      "seconds": 0.5
+    },
+    {
+      "expected_vz_mps": -0.8829000000000002,
+      "mapping": "nominal",
+      "measured_vz_mps": -0.882895827293396,
+      "plant_thrust_scale": 0.82,
+      "seconds": 0.5
+    },
+    {
+      "expected_vz_mps": 0.0,
+      "mapping": "nominal",
+      "measured_vz_mps": -4.768410235556075e-07,
+      "plant_thrust_scale": 1.0,
+      "seconds": 0.5
+    },
+    {
+      "expected_vz_mps": 1.0791,
+      "mapping": "nominal",
+      "measured_vz_mps": 1.079107642173767,
+      "plant_thrust_scale": 1.22,
+      "seconds": 0.5
+    }
+  ]
+}
