@@ -44,7 +44,35 @@ Wine, so the game runs natively on Windows (Prism x86 emulation) and TMNF-C's to
 drives), but the result is `pending-divergence`: the ARM64 simulator differs from the game at tick 1,
 `wheel[0..3].physics +180` (game `0x3ac5326e`, simulator `0x3ac53841`).
 
-Ruled out: x87 emulation precision (unchanged under `ARM64ENABLESTRONGFLOAT`, disabled JIT cache and very
-strict execution) and cross-launch nondeterminism (dynamics identical across launches; only 16 static bytes
-per tick differ). FMA contraction is already off (`-ffp-contract=off`). Next test: an x86-64 build of the
-simulator under emulation, to tell an ARM64 build issue from a capture issue.
+### Root cause (2026-11-29): Prism ignores x87 precision control
+
+TmForever.exe imports no math DLL; its CRT is static and its physics run on the x87 FPU (`fsin`, `fcos`,
+`fpatan`, `f2xm1`, `fsqrt` opcodes in `.text`). Direct3D sets x87 precision control to PC=24, so on real x86
+every intermediate is rounded to a 24-bit significand, which is what TMNF-C models (`src/tmnf_fp.h`).
+
+A 32-bit test program (`fldcw 0x007f`, then `1/3`, `sqrt(2)`, `fsin(0.5)`, `(1+1e-4)-1`) returns full
+double-precision results under Prism (`1/3 = 0x3fd5555555555555`; real x86 gives `0x3fd5555560000000`), with
+the default settings and with `ARM64ENABLESTRONGFLOAT`, `ARM64JITCACHEDISABLED` and `ARM64VERYSTRICTEXECUTION`.
+So the game on Windows-on-ARM does not compute TrackMania's real physics. The `basis0[2]` term (~0.0015, a
+cancellation) is where the extra precision first shows (~1500 float ulps at tick 1).
+
+Checks that ruled out the alternatives:
+
+| Suspect | Result |
+| --- | --- |
+| ARM64 simulator build | An x86-64 build (zig cc, run under qemu with Ubuntu's amd64 glibc) gives byte-identical native output and the same divergence |
+| ModLoader's exe | `2.12.0-compat` `.text` and `.data` are byte-identical to the original 2.11.26 exe (3 `.rdata` bytes, icons and an export table differ) |
+| Cross-launch nondeterminism | Dynamics identical across launches; only 16 static bytes per tick differ |
+| Prism float settings | Game state and the PC=24 test are unchanged under every flag combination |
+
+### Consequences
+
+- Game-side reference drives captured on this laptop cannot validate TMNF-C. The static fixtures (track,
+  route, vehicle tuning) come from memory and do not depend on FPU rounding, but they are unverified until a
+  capture on real x86 hardware (Windows or Linux/Wine) replays exactly.
+- As a sim-to-sim *target*, the live game on this laptop has a small nonzero physics gap (Δf ≠ 0), which breaks
+  the proposal's "TMNF-C is tick-exact with the live game" premise for H1/H4 here. Final live-game evaluation
+  should run on an x86 machine; this laptop can still develop the interface lane end to end.
+- TMNF-C publishes no reference captures (`docs/VALIDATION.md`: "captures are local fixtures"; GitHub issue
+  #1), but A01-Race is validated upstream (TAS Exchange replay 53 matched all 1,782 ticks), so an x86 capture
+  of A01 is a good first check.
