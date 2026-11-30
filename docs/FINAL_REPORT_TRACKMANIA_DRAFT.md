@@ -3,7 +3,6 @@
 Draft 2026-11-30 for merging into `FINAL_REPORT_DRAFT.md`. It follows that draft's conventions: intervals are over
 trained seeds, per-seed values are reported, and claims are scoped to what was measured. Detail and file pointers are
 in [TRACKMANIA_ROUND3.md](TRACKMANIA_ROUND3.md); earlier rounds in [TRACKMANIA_VS_DRONE.md](TRACKMANIA_VS_DRONE.md).
-Two entries are pending runs and are marked **[pending]**.
 
 ## Abstract addition
 
@@ -58,7 +57,7 @@ mean [95% CI]:
 | A01 nominal | 0.98 [0.92, 1.00] | 0.84 [0.67, 0.98] | 0.67 [0.46, 0.92] | 0.56 [0.29, 0.86] | 0.17 [0.00, 0.32] |
 | A02 nominal | 1.00 [1.00, 1.00] | 0.84 [0.56, 1.00] | 0.76 [0.43, 0.98] | 0.72 [0.53, 0.92] | 0.73 [0.60, 0.87] |
 | A01 latency DR (0–300 ms) | 0.92 [0.77, 1.00] | 1.00 [1.00, 1.00] | 0.99 [0.96, 1.00] | 0.96 [0.88, 1.00] | 0.87 [0.76, 0.97] |
-| A01 latency DR, a_{t-1} only | **[pending]** | | | | |
+| A01 latency DR, a_{t-1} only | 0.40 [0.00, 0.96] | 0.37 [0.00, 1.00] | 0.33 [0.00, 1.00] | 0.34 [0.00, 1.00] | 0.29 [0.00, 0.86] |
 
 - **Nominal policies:**
   - They lose 0.16 of finish rate at 100 ms on both tracks, mostly from one seed per track (0.67 and 0.53; the other
@@ -71,6 +70,13 @@ mean [95% CI]:
   - At 0 ms they are 6% slower (28.25 vs 26.61 s) and finish 0.92 vs 0.98. One seed finishes 0.77 at 0 ms; the
     intervals overlap.
   - Both arms use the checkpoint with the best greedy time at 0 ms.
+- **Action history (Theorem 2.2 ablation):**
+  - With only a_{t-1} in the observation, one of three latency-DR seeds learned the track. That seed is as robust as
+    the history policies: 0.87 at 300 ms.
+  - The other two finish 0.00–0.23 at every delay.
+  - With the 8-step history all three seeds learned.
+  - On Trackmania the history's effect appears in learning under randomized delay, not in robustness once learned.
+    Three seeds per arm make this suggestive only.
 - **Other interface gaps** (8 episodes per policy, one policy per seed):
   - Observation delay up to 100 ms and observation dropout up to 30% (with zero-order hold) cost at most 0.21 of finish
     rate on either track.

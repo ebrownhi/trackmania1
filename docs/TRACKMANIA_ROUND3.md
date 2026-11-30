@@ -54,8 +54,8 @@ In the PyBullet target, which has its own motor model, the drone's nominal stude
   quadrotor's limit is 100–140 ms whether or not it trains for delay. Training on the car's range (0–300 ms) makes
   the drone student fail everywhere, even at 0 ms. In Prop 2.1's terms, the car's effective loop gain per decision is
   small enough that d = 30 ticks is stabilizable, and the quadrotor's is not.
-- **Theorem 2.2 on the drone:** with DR, the action buffer beats a_{t-1} (0.94 vs 0.22 at 80 ms). The Trackmania
-  ablation is running.
+- **Theorem 2.2 on the drone:** with DR, the action buffer beats a_{t-1} (0.94 vs 0.22 at 80 ms). On Trackmania the
+  same ablation mainly changes whether latency-DR training succeeds (item 5).
 - **Caveats:** the drone students are DAgger students of a geometric expert, not PPO. They have 6 episodes per seed
   and cell, so no CIs. The drone's 0–300 ms student failing means that range is not learnable with this expert and
   budget, not that no controller exists.
@@ -140,8 +140,24 @@ seeds). The fast trainer gained per-tick delay for this (`tm_sim/fast_vec.py`). 
   This matches the drone (Exp 4b: latency-randomized students give up some d = 0 performance).
 - **Checkpoint choice:** both arms use each run's best checkpoint by greedy race time at 0 ms, which if anything
   favours the nominal arm at 0 ms.
-- **Still running:** the Theorem 2.2 ablation (same DR, but only a_{t-1} in the observation, `_h2dr30_h1`). Its
-  result will be added here.
+- **Theorem 2.2 ablation** (`_h2dr30_h1`): the same latency DR with only a_{t-1} in the observation, 3 seeds.
+
+  | Finish rate per seed | 0 ms | 100 ms | 150 ms | 200 ms | 300 ms |
+  | --- | --- | --- | --- | --- | --- |
+  | DR, 8-step history (s0 / s1 / s2) | 1.00 / 0.77 / 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 0.97 / 1.00 | 1.00 / 0.90 / 0.97 | 0.83 / 0.80 / 0.97 |
+  | DR, a_{t-1} only (s0 / s1 / s2) | 0.97 / 0.00 / 0.23 | 1.00 / 0.00 / 0.10 | 1.00 / 0.00 / 0.00 | 1.00 / 0.00 / 0.03 | 0.87 / 0.00 / 0.00 |
+
+  - With a_{t-1} only, one of three seeds learned the track (s0: best greedy 25.22 s, finish 0.87–1.00 to 300 ms,
+    as robust as the history policies). The other two largely failed: s1 never finished a training evaluation, and
+    s2's best greedy time is 44.5 s.
+  - With the 8-step history, all three seeds learned.
+  - Pooled means: 0.29–0.40 for a_{t-1} only vs 0.87–1.00 with the history, with wide CIs (0.29 [0.00, 0.86] at
+    300 ms).
+  - Reading: on Trackmania the history's effect here is on learning under randomized delay. Without it, the delayed
+    effect of past keys is unobservable, which makes the return much noisier to learn from. Once a policy learns, the
+    benefit for robustness is not evident (one seed). The drone shows the buffer's benefit as robustness (Exp 4c:
+    0.94 vs 0.22 at 80 ms). Three seeds per arm; the learning-failure rate (2 of 3 vs 0 of 3) is suggestive, not
+    established.
 
 Drone comparison: the audited report (`docs/FINAL_REPORT_DRAFT.md`) rates the drone's latency-DR benefit as
 unresolved. Exp 30 had 0.80 vs 0.49 strict clearance in the nominal target, but the ten-seed Exp 31 gives 0.79 vs
@@ -236,7 +252,6 @@ TMNF-C and then in the live game, paused lockstep by default and real time with 
     now go through a held session (`tm_sim/runs/round3_all.sh`).
   - Runs resumed from their per-evaluation checkpoints (`--resume`); the laptop also slept for about 10 hours mid-run.
 
-## Still running or not started
+## Not started
 
-- Item 5 ablation (a_{t-1} only), running.
 - Live rungs on A01, with sampled runs and the DR policies; item 9 (H3, H4) not started.
