@@ -65,9 +65,9 @@ The drone wrapper is unchanged; Trackmania uses `InterfaceGapWrapper`.
 ## Results so far
 
 TM Exp 1 (nominal PPO) and TM Exp 2 (interface-gap ladder) results, and how they compare with the drone, are in
-`docs/TRACKMANIA_VS_DRONE.md`. Short version: with the fast trainer (`tm_sim/fast_vec.py`) and 20M decisions, 3 of 6
-seeds learn a finishing policy (A01 best 24.99 s, A02 15.90 s). A02 policies tolerate 300 ms of action delay; A01
-policies fail at ≥ 200 ms (delay tolerance is track-dependent). Use `stuck_progress_epsilon=0.02` (TMNF-C's recipe) for
+`docs/TRACKMANIA_VS_DRONE.md`. Short version: with the fast trainer (`tm_sim/fast_vec.py`), 20M decisions and the
+2 cm stuck rule, 6 of 6 seeds learn a finishing policy (A01 24.84–27.2 s, A02 15.90–19.21 s). Across 7 policies the
+sampled finish rate stays ≥ 0.92 up to 100 ms of action delay, then degrades, faster on A01. Use `stuck_progress_epsilon=0.02` (TMNF-C's recipe) for
 training; the 1 mm library default lets policies dither in place without being cut off.
 
 ## Next

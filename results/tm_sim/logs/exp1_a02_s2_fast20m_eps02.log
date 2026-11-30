@@ -11,3 +11,11 @@
 [exp1_a02_s2_fast20m_eps02] 11,000,000 steps   1020s  greedy    851 m (1.00) finish    race 19.68  train ret -0.7
 [exp1_a02_s2_fast20m_eps02] 12,000,000 steps   1115s  greedy    851 m (1.00) finish    race 19.44  train ret -1.0
 [exp1_a02_s2_fast20m_eps02] 13,000,000 steps   1208s  greedy    851 m (1.00) finish    race 19.41  train ret -0.7
+[exp1_a02_s2_fast20m_eps02] 14,000,000 steps   1304s  greedy    851 m (1.00) finish    race 19.65  train ret -0.7
+[exp1_a02_s2_fast20m_eps02] 15,000,000 steps   1397s  greedy    851 m (1.00) finish    race 19.72  train ret -0.4
+[exp1_a02_s2_fast20m_eps02] 16,000,000 steps   1491s  greedy    851 m (1.00) finish    race 19.48  train ret -0.4
+[exp1_a02_s2_fast20m_eps02] 17,000,000 steps   1585s  greedy    851 m (1.00) finish    race 19.27  train ret -0.5
+[exp1_a02_s2_fast20m_eps02] 18,000,000 steps   1679s  greedy    851 m (1.00) finish    race 19.38  train ret -0.5
+[exp1_a02_s2_fast20m_eps02] 19,000,000 steps   1774s  greedy    851 m (1.00) finish    race 19.34  train ret -0.3
+[exp1_a02_s2_fast20m_eps02] 20,000,000 steps   1867s  greedy    851 m (1.00) finish    race 19.21  train ret -0.3
+[exp1_a02_s2_fast20m_eps02] final {'last': {'greedy': {'progress_m': 851.4081420898438, 'progress': 1.0, 'finished': True, 'termination': 'finish', 'ticks': 1926, 'race_s': 19.26, 'return': -0.14723225682973862, 'policy_steps': 386, 'action_changes': 153}, 'sampled_finish_rate': 1.0, 'sampled_mean_progress': 1.0}, 'best': {'greedy': {'progress_m': 851.4081420898438, 'progress': 1.0, 'finished': True, 'termination': 'finish', 'ticks': 1921, 'race_s': 19.21, 'return': -0.09842988103628159, 'policy_steps': 385, 'action_changes': 163}, 'sampled_finish_rate': 1.0, 'sampled_mean_progress': 1.0}}

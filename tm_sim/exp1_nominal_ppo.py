@@ -35,8 +35,10 @@ def main():
                         "n_steps 128 x n-envs per update, minibatch 2048")
     p.add_argument("--env-threads", type=int, default=2)
     p.add_argument("--torch-threads", type=int, default=None, help="default 3 with --fast, else 1")
-    p.add_argument("--stuck-epsilon", type=float, default=0.001,
-                   help="m of progress per tick below which a tick counts as stuck (TMNF-C recipe: 0.02)")
+    p.add_argument("--stuck-epsilon", type=float, default=0.02,
+                   help="m of progress per tick below which a tick counts as stuck. 0.02 is TMNF-C's recipe; the "
+                        "TmnfVectorEnv default 0.001 (used by every run before 2026-11-30) let policies dither "
+                        "in place without being cut off, and 3 of 6 seeds failed to learn")
     p.add_argument("--resume", action="store_true", help="continue from the newest checkpoint of this run name")
     p.add_argument("--snapshot-starts", action="store_true",
                    help="TMNF-C recipe: half of training resets start from the agent's own earlier states")

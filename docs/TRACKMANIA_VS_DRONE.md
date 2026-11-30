@@ -1,42 +1,42 @@
 # Trackmania vs Drone: First Results Against the Drone-Side Ideas
 
-As of 2026-11-29. Trackmania numbers come from `results/tm_sim/` (scripts in `tm_sim/`, design in
+As of 2026-11-30. Trackmania numbers come from `results/tm_sim/` (scripts in `tm_sim/`, design in
 `docs/TRACKMANIA_SIM.md`). Drone numbers come from `docs/REAL_SIM_RESULTS.md` and `docs/WORK_WRITEUP.md`. Trackmania so far is
 **source-side only**: TMNF-C with a simulated interface. Nothing has run against the live game yet.
 
-## Status for the group (2026-11-29, late)
+## Status for the group (2026-11-30)
 
-- **Trackmania now trains.** A 12× faster trainer plus 20M-decision runs gave finishing policies on both tracks:
-  A01 (2213 m) seeds 0 and 2, best 24.99 s and 28.07 s; A02 (851 m) seed 0, 15.90 s.
-- **Headline comparison with the drone:** on a simulated interface (TMNF-C plus delay/jitter/loss), delay tolerance
-  depends on the track. A02 policies finish with up to 300 ms of action delay. Both fully trained A01 policies
-  finish up to 150 ms (+11%) and fail at ≥ 200 ms, close to the drone, which crashed at 160 ms. Observation delay
-  and dropout matter much less than action delay.
-- **Bug found in our setup, not TMNF-C:** our env used the library's 1 mm/tick "stuck" threshold instead of the
-  TMNF-C recipe's 2 cm. Policies learned to dither in place and never got cut off as stuck, which is why A02 seeds 1
-  and 2 failed. **With 2 cm both now finish A02:** seed 1 at 2M decisions (19.85 s), seed 2 at 3M (26.31 s). With 1 mm
-  they were still stuck below 20% at 14M. **A01 seed 1, which never passed 1711 m in 20M decisions with 1 mm, finished
-  at 7M with 2 cm (38.51 s).** So all six seeds (A01 and A02 × 3) have now produced a finishing policy, three of them
-  only after the fix. Runs continue to 20M. Earlier results used 1 mm.
+- **Trackmania trains reliably now: all 6 seeds learn.** Every seed (A01 and A02 × 3) ends 20M decisions with a policy
+  that finishes, with 10/10 sampled runs finishing. A01 (2213 m): 24.84–27.2 s. A02 (851 m): 15.90–19.21 s.
+  Two fixes got there:
+  - a 12× faster trainer (`tm_sim/fast_vec.py`);
+  - correcting our "stuck" threshold from the library's 1 mm/tick to TMNF-C's recipe value of 2 cm. At 1 mm,
+    policies learned to dither in place without the episode ending; 3 of 6 seeds never learned. At 2 cm, all
+    three learned within 2–7M decisions.
+- **Headline comparison with the drone (TM Exp 2, simulated interface, 7 policies):** Trackmania is nearly
+  lossless up to **100 ms of action delay** on both tracks. The sampled finish rate stays ≥ 0.92 on average, and race
+  time rises ≤ 8%. The drone's nominal policies crash at 80–160 ms (Exp 4b). Beyond 100 ms Trackmania degrades
+  gradually, faster on A01 (finish 0.50 at 200 ms, 0.29 at 300 ms) than on A02 (0.81, 0.69). Observation delay,
+  observation dropout and jitter matter little; 20% input loss hurts A01 (0.75).
+- **Measurement note:** a single greedy (deterministic) run is a knife-edge on A01. A01 seed 1 fails greedily at
+  20 ms but finishes at 200 ms. Use the sampled finish rate over 8 episodes (`tm_sim/summarize_exp2.py`).
 - **Not done yet:** anything on the live game, H2 (latency randomization), H3 (sensor-limited students) and H4
   (residuals) on Trackmania.
-- **Where to react:** the H1 reading ("nearly lossless" only on forgiving tracks), and whether A01 should be the
-  main track for H2, since its policies have delay failures to fix.
+- **Where to react:** H1 now reads "nearly lossless to 100 ms, track-dependent beyond". Is A01 at 150–300 ms the
+  right place to test H2 (latency DR + action buffer)? And which delay range should the live-game rung target?
 
 ## Summary
 
-*Updated after the 20M-decision runs (section "Round 2" below supersedes the 3M numbers where they differ).*
+*Updated 2026-11-30. Sections below record the work in order; where they disagree, this summary and the "Gap ladder
+across all trained policies" section are current.*
 
-- **Delay tolerance depends on the track, not just the vehicle.** Two A02 policies finish greedily under every gap
-  tested, up to 300 ms of action delay (+21–36% race time). The drone's nominal policy crashes 100% at 160 ms
-  (Exp 4b). But the two A01 policies are near their margin: 200 ms makes both fail, and even 10 ms sends their single
-  greedy run off near the line. So the "nearly lossless" half of H1 holds on a forgiving track and holds only to about
-  150 ms (policy 1) or 70 ms (policy 2) on A01.
-- **Training is the Trackmania bottleneck, not transfer.** At 3M decisions only 1 of 9 runs ended with a finishing
-  policy. A 12x faster trainer (`tm_sim/fast_vec.py`) and 20M decisions got 3 of 6 seeds to a finishing policy
-  (A01 seeds 0 and 2, A02 seed 0). The drone learned reliably at 0.55–1.1M steps.
-- **A01's wall is a real track feature.** At 1711 m the car leaves an elevated section and falls 55 m. One of the three
-  A01 seeds never got past it in 20M decisions.
+- **Delay tolerance:** nearly lossless to 100 ms on both tracks, gradual track-dependent loss beyond (table in
+  "Gap ladder across all trained policies").
+- **Training reliability was a configuration problem plus compute.** At 3M decisions with the 1 mm stuck rule, 1 of 9
+  runs ended finishing. With the fast trainer, 20M decisions and the 2 cm rule, 6 of 6 seeds finish. The drone learned
+  reliably at 0.55–1.1M steps; Trackmania needs about 3–12M decisions per seed.
+- **A01's wall is a real track feature.** At 1711 m the car leaves an elevated section and falls 55 m. Every A01 seed
+  stalled there for several million decisions before getting past.
 - **The physics-gap story has three levels.** Drone Δf is large: motor lag explains ~170% of the closed-loop gap
   (Exp 26). Intended Trackmania has Δf ≡ 0. The Windows-on-ARM live game sits in between: small, deterministic and
   nonzero (Prism ignores x87 precision control). That middle level was not in the proposal, and it gives H4 a third
@@ -216,6 +216,41 @@ Readings (the s2 at 12M failures at 10 ms and ≥ 100 ms came from under-trainin
 - **Delay-margin reading:** the car is still stable between decisions, but A01's sections leave little error budget,
   so the effective gain needed is high. In the drone's terms, the track sets g, and g_crit(d) caps the delay. This is
   the clearest place for H2 (latency randomization + action buffer) to show a Trackmania gain.
+
+## Gap ladder across all trained policies
+
+Seven fully trained policies (A01: s0, s1, s2; A02: s0 at 3M and at 20M, s1, s2), 8 sampled episodes per condition
+(`tm_sim/summarize_exp2.py` → `results/tm_sim/exp2_summary.json`). Time cost is the mean race time of finishing
+episodes relative to no gap. It only counts runs that finished, so it understates the cost where finish rates drop.
+
+| Condition | A01 sampled finish (mean / worst of 3) | A01 time cost | A02 sampled finish (mean / worst of 4) | A02 time cost |
+| --- | --- | --- | --- | --- |
+| none | 0.96 / 0.88 | +0% | 1.00 / 1.00 | +0% |
+| action delay 10 ms | 0.96 / 0.88 | +2% | 1.00 / 1.00 | -1% |
+| 20 ms | 1.00 / 1.00 | +0% | 1.00 / 1.00 | +1% |
+| 30 ms | 0.92 / 0.88 | +4% | 1.00 / 1.00 | +1% |
+| 50 ms | 0.92 / 0.75 | +2% | 1.00 / 1.00 | +2% |
+| 70 ms | 0.92 / 0.88 | +3% | 0.94 / 0.88 | +1% |
+| 100 ms | 0.92 / 0.75 | +8% | 0.97 / 0.88 | +2% |
+| 150 ms | 0.67 / 0.38 | +25% | 0.81 / 0.62 | +11% |
+| 200 ms | 0.50 / 0.25 | +42% | 0.81 / 0.62 | +18% |
+| 300 ms | 0.29 / 0.00 | +68% | 0.69 / 0.62 | +54% |
+| jitter (50 ms + up to 30 ms, 30%) | 0.92 / 0.88 | +6% | 0.97 / 0.88 | +2% |
+| input loss 5% | 0.92 / 0.88 | +2% | 1.00 / 1.00 | +1% |
+| input loss 20% | 0.75 / 0.62 | +8% | 0.97 / 0.88 | +4% |
+| obs delay 20 ms | 0.79 / 0.62 | +1% | 0.97 / 0.88 | +0% |
+| obs delay 50 ms | 0.92 / 0.88 | +4% | 1.00 / 1.00 | +1% |
+| obs delay 100 ms | 0.92 / 0.88 | +9% | 1.00 / 1.00 | +2% |
+| obs dropout 10% | 0.96 / 0.88 | +1% | 1.00 / 1.00 | +1% |
+| obs dropout 30% | 0.79 / 0.62 | +2% | 1.00 / 1.00 | +3% |
+| guessed live-game combination | 0.96 / 0.88 | +6% | 0.91 / 0.62 | +1% |
+
+Against the drone (both at 10 ms ticks): drone a_{t-1} policies crash 0.67 at 80 ms and 1.00 at 120 ms in the source,
+and the nominal student crashes 1.00 at 160 ms (Exp 4b). The Trackmania policies keep finishing ≥ 0.75 even in the
+worst case up to 100 ms. Policy noise doesn't explain the gap: Trackmania policies change keys on 28–51% of decisions.
+The plant does: a car keeps rolling between corrections, while a quadrotor diverges (Prop 2.1's g_crit(d) bound with
+a small effective gain). The non-monotone dips at 20–30 ms (obs delay 20 ms 0.79 on A01) are within noise for 8
+episodes × 3 policies.
 
 ## What carries over from the drone guardrails
 
