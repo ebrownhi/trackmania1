@@ -11,7 +11,9 @@
     "fast": true,
     "env_threads": 2,
     "torch_threads": 2,
-    "snapshot_starts": false
+    "resume": true,
+    "snapshot_starts": false,
+    "resumed_from": "012000000.zip"
   },
   "ppo": {
     "n_steps": "128",
@@ -195,6 +197,34 @@
       "return": -27.396821975708008,
       "policy_steps": 682,
       "action_changes": 568
+    },
+    {
+      "steps": 13000000,
+      "wall_s": 1159.7,
+      "train_ep_return": -27.387834548950195,
+      "progress_m": 65.12206268310547,
+      "progress": 0.07648747934599097,
+      "finished": false,
+      "termination": "timeout",
+      "ticks": 3406,
+      "race_s": null,
+      "return": -27.40003204345703,
+      "policy_steps": 682,
+      "action_changes": 538
+    },
+    {
+      "steps": 14000000,
+      "wall_s": 1239.3,
+      "train_ep_return": -27.399768829345703,
+      "progress_m": 62.52933120727539,
+      "progress": 0.07344225186030352,
+      "finished": false,
+      "termination": "timeout",
+      "ticks": 3406,
+      "race_s": null,
+      "return": -27.411420822143555,
+      "policy_steps": 682,
+      "action_changes": 280
     }
   ]
 }

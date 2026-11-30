@@ -191,6 +191,7 @@ class TmnfRacingEnv(gym.Env):
         root: str | Path = DEFAULT_TMNF_ROOT,
         stuck_grace_ticks: int = 500,
         off_track_grace_ticks: int = 100,
+        stuck_progress_epsilon: float = 0.001,
         seed: int | None = None,
     ):
         super().__init__()
@@ -204,6 +205,10 @@ class TmnfRacingEnv(gym.Env):
             action_space=action_space,
             off_track_grace_ticks=off_track_grace_ticks,
             stuck_grace_ticks=stuck_grace_ticks,
+            # m of route progress per tick below which a tick counts as stuck. TmnfVectorEnv's default is
+            # 0.001; TMNF-C's training recipe uses 0.02. At 0.001 a policy dithering in place at ~1 km/h never
+            # triggers "stuck" and runs out the whole race budget (A02 seeds 1-2 at 64 m).
+            stuck_progress_epsilon=stuck_progress_epsilon,
             track=track,
             root=self.root,
         )

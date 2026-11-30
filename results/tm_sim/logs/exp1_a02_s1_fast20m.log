@@ -10,3 +10,6 @@
 [exp1_a02_s1_fast20m] 10,000,000 steps    904s  greedy     64 m (0.07) timeout   race None  train ret -27.4
 [exp1_a02_s1_fast20m] 11,000,000 steps    996s  greedy     64 m (0.07) timeout   race None  train ret -27.4
 [exp1_a02_s1_fast20m] 12,000,000 steps   1086s  greedy     64 m (0.08) timeout   race None  train ret -27.4
+[exp1_a02_s1_fast20m] resumed from 012000000.zip at 12,000,000 steps
+[exp1_a02_s1_fast20m] 13,000,000 steps   1160s  greedy     65 m (0.08) timeout   race None  train ret -27.4
+[exp1_a02_s1_fast20m] 14,000,000 steps   1239s  greedy     63 m (0.07) timeout   race None  train ret -27.4

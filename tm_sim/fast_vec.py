@@ -68,7 +68,8 @@ def build_batch(obs: dict[str, np.ndarray]) -> np.ndarray:
 
 class FastTmnfVecEnv(VecEnv):
     def __init__(self, track: str, num_envs: int, thread_count: int = 4, hold_ticks: int = 5, hist: int = 8,
-                 stuck_grace_ticks: int = 500, off_track_grace_ticks: int = 100, root=DEFAULT_TMNF_ROOT):
+                 stuck_grace_ticks: int = 500, off_track_grace_ticks: int = 100,
+                 stuck_progress_epsilon: float = 0.001, root=DEFAULT_TMNF_ROOT):
         import gymnasium as gym
 
         native = _import_native(root)
@@ -76,7 +77,7 @@ class FastTmnfVecEnv(VecEnv):
         self.native = native.TmnfVectorEnv(
             num_envs, thread_count=thread_count, action_repeat=hold_ticks, action_space="discrete",
             off_track_grace_ticks=off_track_grace_ticks, stuck_grace_ticks=stuck_grace_ticks,
-            track=track, root=root)
+            stuck_progress_epsilon=stuck_progress_epsilon, track=track, root=root)
         self.hist = hist
         self.history = np.zeros((num_envs, hist, DISCRETE_ACTION_COUNT), np.float32)
         size = 61 + hist * DISCRETE_ACTION_COUNT

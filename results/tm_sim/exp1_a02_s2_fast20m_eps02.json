@@ -1,0 +1,48 @@
+{
+  "args": {
+    "track": "a02",
+    "steps": 20000000,
+    "seed": 2,
+    "n_envs": 64,
+    "envs_per_worker": 4,
+    "eval_every": 1000000,
+    "tag": "_fast20m_eps02",
+    "recipe": "v1",
+    "fast": true,
+    "env_threads": 2,
+    "torch_threads": 2,
+    "stuck_epsilon": 0.02,
+    "resume": false,
+    "snapshot_starts": false
+  },
+  "ppo": {
+    "n_steps": "128",
+    "batch_size": "2048",
+    "n_epochs": "4",
+    "learning_rate": "0.00025",
+    "gamma": "0.9995",
+    "gae_lambda": "0.95",
+    "clip_range": "0.2",
+    "ent_coef": "0.01",
+    "vf_coef": "0.5",
+    "max_grad_norm": "0.5",
+    "target_kl": "0.05",
+    "policy_kwargs": "{'net_arch': {'pi': [256, 256], 'vf': [256, 256]}}"
+  },
+  "curve": [
+    {
+      "steps": 1000000,
+      "wall_s": 86.8,
+      "train_ep_return": -25.803308486938477,
+      "progress_m": 138.505859375,
+      "progress": 0.16267857039166575,
+      "finished": false,
+      "termination": "stuck",
+      "ticks": 3028,
+      "race_s": null,
+      "return": -26.13107967376709,
+      "policy_steps": 606,
+      "action_changes": 245
+    }
+  ]
+}

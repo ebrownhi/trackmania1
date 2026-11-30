@@ -4,6 +4,23 @@ As of 2026-11-29. Trackmania numbers come from `results/tm_sim/` (scripts in `tm
 `docs/TRACKMANIA_SIM.md`). Drone numbers come from `docs/REAL_SIM_RESULTS.md` and `docs/WORK_WRITEUP.md`. Trackmania so far is
 **source-side only**: TMNF-C with a simulated interface. Nothing has run against the live game yet.
 
+## Status for the group (2026-11-29, late)
+
+- **Trackmania now trains.** A 12× faster trainer plus 20M-decision runs gave finishing policies on both tracks:
+  A01 (2213 m) seeds 0 and 2, best 24.99 s and 28.07 s; A02 (851 m) seed 0, 15.90 s.
+- **Headline comparison with the drone:** on a simulated interface (TMNF-C plus delay/jitter/loss), delay tolerance
+  depends on the track. A02 policies finish with up to 300 ms of action delay. A01 policies fail at ≥ 200 ms (one
+  at ≥ 100 ms), close to the drone, which crashed at 160 ms. Observation delay and dropout matter much less than
+  action delay.
+- **Bug found in our setup, not TMNF-C:** our env used the library's 1 mm/tick "stuck" threshold instead of the
+  TMNF-C recipe's 2 cm. Policies learned to dither in place and never got cut off as stuck, which is why A02 seeds 1
+  and 2 failed. Early sign that the fix works: A02 seed 1 reached 79% at 1M decisions with 2 cm, vs 8% at 14M with
+  1 mm. Those runs are still training. Earlier results used 1 mm.
+- **Not done yet:** anything on the live game, H2 (latency randomization), H3 (sensor-limited students) and H4
+  (residuals) on Trackmania.
+- **Where to react:** the H1 reading ("nearly lossless" only on forgiving tracks), and whether A01 should be the
+  main track for H2, since its policies have delay failures to fix.
+
 ## Summary
 
 *Updated after the 20M-decision runs (section "Round 2" below supersedes the 3M numbers where they differ).*
@@ -129,15 +146,24 @@ it against the per-env stack through episode ends. PPO runs at about 13.7k decis
 | --- | --- | --- | --- |
 | A01 s0 | 11M | 24.99 s (19M) | finished every evaluation from 11M to 19M; the final policy's greedy run stuck at 95%, sampled 10/10 finish |
 | A01 s1 | never | 78% | stalls at 1719–1736 m at every evaluation from 3M to 20M |
-| A01 s2 | 12M | 28.07 s | **stopped at 12M** (system memory pressure, see below) |
+| A01 s2 | 12M | 28.07 s | finished every evaluation from 12M to 15M (28.1 s at 15M); training to 20M |
 | A02 s0 | 3M | 15.90 s (final) | finished 18 of the last 18 evaluations; sampled 10/10 |
-| A02 s1 | never | 8% | stuck at 64 m from 9M to 12M; stopped at 12M |
-| A02 s2 | never | 14% | stopped at 12M |
+| A02 s1 | never | 8% | stuck at 63–65 m from 9M; stopped at 14M |
+| A02 s2 | never | 19% | stopped at 14M |
 
 Batch 2 (A01 s2, A02 s1, A02 s2) was stopped at 12M decisions by Claude Code's memory-pressure guard: Windows ran low
-on memory overall, although WSL itself used about 2 GB. Curves and checkpoints up to 12M are saved. On A02 only seed 0
-has learned the track: seeds 1 and 2 failed both at 3M and here at 12M, stuck within the first 120 m. A02 is
-seed-sensitive rather than easy.
+on memory overall, although WSL itself used about 2 GB. The runs were resumed from their 12M checkpoints
+(`exp1 --resume`). Weights and optimizer state were restored, but not RNG state.
+
+**Why A02 seeds 1 and 2 failed: the stuck threshold.** Replaying seed 1, the car sits on the road at 64.5 m at
+0–3 km/h, cycling through keys until the 34 s race budget runs out. Our env inherited `TmnfVectorEnv`'s default
+`stuck_progress_epsilon` of 1 mm of progress per tick; TMNF-C's training recipe uses 2 cm. Dithering moves the car
+just over 1 mm per tick, so the episode never ends as "stuck" (500 ticks below the threshold). Failed episodes then
+fill the whole budget, and most of the training data is dithering. The option is now exposed
+(`--stuck-epsilon`, `make_env(stuck_progress_epsilon=...)`). A02 seeds 1 and 2 are retraining at 0.02. First
+evaluation: seed 1 reached 672 m (79%) at 1M decisions, vs 64 m at 14M with 1 mm. **All other results in this doc
+used 1 mm**; the successful seeds learned despite it, so their numbers stand, but rerunning the failed seeds with
+0.02 is the fair comparison.
 
 **A01's 1711 m wall** (`exp1_a01_s1_n12` replayed): steering right on full gas, the car leaves an elevated section
 and flies about 54 m sideways while falling 55 m (y 65 → 10) with no wheels in contact. It ends off track on the
@@ -197,8 +223,8 @@ The A02 s0 policy here was snapshotted at 10M (`exp1_a02_s0_fast20m_at10M_best.z
 
 ## Next
 
-1. **Finish batch 2** (A01 s2, A02 s1–2 from 12M to 20M), keeping memory headroom on Windows. More A02 seeds, or
-   snapshot starts, to get past A02's early section.
+1. **Finish the 2 cm stuck-rule runs** (A02 s1–2, in progress). If they learn, make 0.02 the training default and
+   rerun A01 s1, which never passed 1711 m.
 2. **H2 on A01:** train with latency randomization (0–300 ms) plus the action buffer. The fast trainer needs per-tick
    delay support for this (vectorize `InterfaceGapWrapper`). Compare at ≥ 100 ms, where the nominal A01 policies fail.
 3. **Live-game rungs.** Build a `CarState` from TMInterface, then compare paused lockstep (rung a) and real time (rung

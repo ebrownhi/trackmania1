@@ -35,6 +35,8 @@ def main():
                         "n_steps 128 x n-envs per update, minibatch 2048")
     p.add_argument("--env-threads", type=int, default=2)
     p.add_argument("--torch-threads", type=int, default=None, help="default 3 with --fast, else 1")
+    p.add_argument("--stuck-epsilon", type=float, default=0.001,
+                   help="m of progress per tick below which a tick counts as stuck (TMNF-C recipe: 0.02)")
     p.add_argument("--resume", action="store_true", help="continue from the newest checkpoint of this run name")
     p.add_argument("--snapshot-starts", action="store_true",
                    help="TMNF-C recipe: half of training resets start from the agent's own earlier states")
@@ -53,10 +55,12 @@ def main():
             raise SystemExit("--snapshot-starts is not supported with --fast")
         from fast_vec import FastTmnfVecEnv
 
-        venv = VecMonitor(FastTmnfVecEnv(args.track, args.n_envs, thread_count=args.env_threads))
+        venv = VecMonitor(FastTmnfVecEnv(args.track, args.n_envs, thread_count=args.env_threads,
+                                         stuck_progress_epsilon=args.stuck_epsilon))
         kw.update(n_steps=128, batch_size=2048)
     else:
         env_kw = {"snapshot_starts": True} if args.snapshot_starts else {}
+        env_kw["stuck_progress_epsilon"] = args.stuck_epsilon
         venv = VecMonitor(LightSubprocVecEnv([(args.track, 1000 * args.seed + i, env_kw)
                                               for i in range(args.n_envs)], envs_per_worker=args.envs_per_worker))
     if args.recipe == "v2":
@@ -64,7 +68,7 @@ def main():
         venv = VecNormalize(venv, norm_obs=False, norm_reward=True, gamma=kw["gamma"])
         lr0 = kw["learning_rate"]
         kw["learning_rate"] = lambda frac: lr0 * frac  # frac goes 1 -> 0 over training
-    eval_env = make_env(args.track, seed=99)
+    eval_env = make_env(args.track, seed=99, stuck_progress_epsilon=args.stuck_epsilon)
     ckpt_dir = os.path.join(OUT, "checkpoints", name)
     os.makedirs(ckpt_dir, exist_ok=True)
     best = {"key": None}

@@ -57,9 +57,12 @@ PPO_KW = dict(
 
 
 def make_env(track: str = "a01", cfg: InterfaceGapConfig | None = None, seed: int = 0,
-             observation_mode: str = "exact", hist: int = HIST, snapshot_starts: bool = False):
+             observation_mode: str = "exact", hist: int = HIST, snapshot_starts: bool = False,
+             stuck_progress_epsilon: float = 0.001):
     cfg = cfg or InterfaceGapConfig(hold_ticks=HOLD_TICKS)
-    env = InterfaceGapWrapper(TmnfRacingEnv(track, observation_mode=observation_mode, seed=seed), cfg, seed=seed)
+    base = TmnfRacingEnv(track, observation_mode=observation_mode, seed=seed,
+                         stuck_progress_epsilon=stuck_progress_epsilon)
+    env = InterfaceGapWrapper(base, cfg, seed=seed)
     env = ActionHistoryWrapper(env, hist) if hist > 0 else env
     if snapshot_starts:  # training only; evaluation always starts from the grid
         from snapshots import SnapshotStartWrapper

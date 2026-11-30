@@ -10,3 +10,7 @@
 [exp1_a01_s2_fast20m] 10,000,000 steps    902s  greedy   1842 m (0.83) stuck     race None  train ret -30.6
 [exp1_a01_s2_fast20m] 11,000,000 steps    998s  greedy   1833 m (0.83) stuck     race None  train ret -19.8
 [exp1_a01_s2_fast20m] 12,000,000 steps   1094s  greedy   2213 m (1.00) finish    race 28.07  train ret -3.7
+[exp1_a01_s2_fast20m] resumed from 012000000.zip at 12,000,000 steps
+[exp1_a01_s2_fast20m] 13,000,000 steps   1174s  greedy   2213 m (1.00) finish    race 33.28  train ret 6.8
+[exp1_a01_s2_fast20m] 14,000,000 steps   1261s  greedy   2213 m (1.00) finish    race 30.83  train ret 17.3
+[exp1_a01_s2_fast20m] 15,000,000 steps   1354s  greedy   2213 m (1.00) finish    race 28.1  train ret 22.2

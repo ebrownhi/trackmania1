@@ -11,7 +11,9 @@
     "fast": true,
     "env_threads": 2,
     "torch_threads": 2,
-    "snapshot_starts": false
+    "resume": true,
+    "snapshot_starts": false,
+    "resumed_from": "012000000.zip"
   },
   "ppo": {
     "n_steps": "128",
@@ -195,6 +197,48 @@
       "return": 23.741397447884083,
       "policy_steps": 562,
       "action_changes": 218
+    },
+    {
+      "steps": 13000000,
+      "wall_s": 1173.9,
+      "train_ep_return": 6.82979679107666,
+      "progress_m": 2212.947265625,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 3328,
+      "race_s": 33.28,
+      "return": 19.57075533270836,
+      "policy_steps": 666,
+      "action_changes": 230
+    },
+    {
+      "steps": 14000000,
+      "wall_s": 1261.1,
+      "train_ep_return": 17.271146774291992,
+      "progress_m": 2212.947265625,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 3083,
+      "race_s": 30.83,
+      "return": 21.7699054479599,
+      "policy_steps": 617,
+      "action_changes": 207
+    },
+    {
+      "steps": 15000000,
+      "wall_s": 1353.6,
+      "train_ep_return": 22.165788650512695,
+      "progress_m": 2212.947265625,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 2810,
+      "race_s": 28.1,
+      "return": 23.612099543213844,
+      "policy_steps": 562,
+      "action_changes": 210
     }
   ]
 }
