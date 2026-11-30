@@ -21,7 +21,11 @@ GROUPS = {  # name -> exp3 result file
     "A01 nominal": "exp3_a01_nominal.json",
     "A01 DR 0-300 ms, hist 8": "exp3_a01_h2dr30.json",
     "A01 DR 0-300 ms, hist 1": "exp3_a01_h2dr30_h1.json",
+    "A01 nominal, hist 1": "exp3_a01_nominal_h1.json",
     "A02 nominal": "exp3_a02_nominal.json",
+    # Round 4 item 7: final 20M checkpoints instead of the best greedy one at 0 ms
+    "A01 nominal (final ckpt)": "exp3_a01_nominal_final.json",
+    "A01 DR 0-300 ms, hist 8 (final ckpt)": "exp3_a01_h2dr30_final.json",
 }
 N_BOOT = 10_000
 

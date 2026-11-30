@@ -73,6 +73,17 @@ def student_job(args):
     return name, seed, time.time() - t0, ev
 
 
+def two_level_ci(per_seed_rates, n_eps, n_boot=10_000, seed=0):
+    """95% CI of the finish rate, resampling seeds and then episodes within each seed, as TM Exp 3
+    (tm_sim/summarize_exp3.py). Outcomes are binary, so resampling a seed's n_eps episodes is Binomial(n_eps, p_s)."""
+    rng = np.random.default_rng(seed)
+    p = np.asarray(per_seed_rates, float)
+    idx = rng.integers(0, len(p), (n_boot, len(p)))
+    vals = rng.binomial(n_eps, p[idx]).mean(axis=1) / n_eps
+    lo, hi = np.percentile(vals, [2.5, 97.5])
+    return [float(lo), float(hi)]
+
+
 def main():
     t0 = time.time()
     jobs = [(n, s) for n in STUDENTS for s in SEEDS]
@@ -87,16 +98,20 @@ def main():
             for d in DELAYS:
                 fin = [1.0 - ev[d][dom]["crash"] for n, s, _, ev in outs if n == name]
                 cells[str(d)] = {"finish_mean": float(np.mean(fin)), "finish_per_seed": fin,
+                                 "finish_ci95": two_level_ci(fin, N_EVAL_EPS),
                                  "gates_mean": float(np.mean([ev[d][dom]["gates"] for n, s, _, ev in outs if n == name]))}
             res["students"][name][dom] = cells
-    save_json("exp4c_delay_grid_vs_tm.json", res)
+    # The 6-episode run (exp4c_delay_grid_vs_tm.json) is kept; other episode counts get their own file.
+    save_json("exp4c_delay_grid_vs_tm.json" if N_EVAL_EPS == 6 else f"exp4c_delay_grid_vs_tm_{N_EVAL_EPS}eps.json", res)
     for dom in ("source", "target"):
-        print(f"\n[{dom}] finish rate (1 - crash), mean over 3 seeds x {N_EVAL_EPS} eps")
+        print(f"\n[{dom}] finish rate (1 - crash), mean [95% CI] over 3 seeds x {N_EVAL_EPS} eps")
         print("| Student | " + " | ".join(f"{10 * d} ms" for d in DELAYS) + " |")
         print("| --- |" + " --- |" * len(DELAYS))
         for name in STUDENTS:
             c = res["students"][name][dom]
-            print(f"| {name} | " + " | ".join(f"{c[str(d)]['finish_mean']:.2f}" for d in DELAYS) + " |")
+            print(f"| {name} | " + " | ".join(
+                f"{c[str(d)]['finish_mean']:.2f} [{c[str(d)]['finish_ci95'][0]:.2f}, {c[str(d)]['finish_ci95'][1]:.2f}]"
+                for d in DELAYS) + " |")
 
 
 if __name__ == "__main__":

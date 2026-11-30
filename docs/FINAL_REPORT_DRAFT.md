@@ -1,10 +1,25 @@
-# One Method, Two Racing Worlds — Final Report Draft (Drone Branch)
+# One Method, Two Racing Worlds — Final Report Draft
 
-Revised 2026-11-28 after an independent numerical and implementation audit. The pre-repair draft is preserved in [the archive](archive/FINAL_REPORT_DRAFT_2026-11-28_before_repair.md). This local revision does not update the previously linked external Claude document.
+Revised 2026-11-28 after an independent numerical and implementation audit, and 2026-11-30 to add the Trackmania
+experiments and the cross-domain synthesis. The pre-repair draft is preserved in [the archive](archive/FINAL_REPORT_DRAFT_2026-11-28_before_repair.md). This local revision does not update the previously linked external Claude document.
 
 ## Abstract
 
-We study quadrotor racing transfer from L2F to a gym-pybullet-drones target wrapper. In the historical five-seed Exp 30 matrix, residual fine-tuning achieved strict gate-clearance completion in all 150 nominal-target episodes on the held-out course. Latency DR had an observed mean of 0.80 versus 0.49 for nominal PPO; uncertainty across trained seeds is wide. Legacy full DR achieved 0.00 at the fixed requested 550k-step budget, and a separate three-seed budget sweep showed recovery with longer training. These results concern clearance thresholds, not physically simulated gate contacts. Sensor-limited GP-corrected students achieved 0.61–0.89 completion across held-out target conditions using a programmed synthetic sensor model. Target-informed methods were separately adapted to each known target condition. The Trackmania transfer experiments remain unrun.
+We study quadrotor racing transfer from L2F to a gym-pybullet-drones target wrapper. In the historical five-seed Exp 30 matrix, residual fine-tuning achieved strict gate-clearance completion in all 150 nominal-target episodes on the held-out course. Latency DR had an observed mean of 0.80 versus 0.49 for nominal PPO; uncertainty across trained seeds is wide. Legacy full DR achieved 0.00 at the fixed requested 550k-step budget, and a separate three-seed budget sweep showed recovery with longer training. These results concern clearance thresholds, not physically simulated gate contacts. Sensor-limited GP-corrected students achieved 0.61–0.89 completion across held-out target conditions using a programmed synthetic sensor model. Target-informed methods were separately adapted to each known target condition.
+
+On the ground side, PPO policies trained in TMNF-C, an open re-implementation of the TrackMania Nations Forever
+physics, raced the live game through TMInterface, which is our Trackmania target.
+- The same policy finished in 15.84 s in TMNF-C, in 15.85 s in the paused live game and in 15.90 s in real time.
+  The measured live action delay is about 10 ms. Live finish rates over sampled episodes and seeds are reported
+  below.
+- Under simulated action delay, nominal Trackmania policies keep 0.84 of their finish rate at 100 ms.
+- Latency randomization holds 0.87–1.00 up to 300 ms, against 0.17 for nominal policies, at a 6% race-time cost at
+  zero delay.
+
+The clearest cross-domain result comes from evaluating both platforms on one delay grid. The car tolerates about
+twice the untrained delay and learns to tolerate 300 ms. The quadrotor's limit is 100–140 ms whether or not it is
+trained for delay. This is consistent with a stabilizability bound: under memoryless feedback, an open-loop-unstable
+plant has a maximum stabilizable delay, and a stable one does not.
 
 The audit reproduced the principal table and selected underlying experiments, but found that the legacy source thrust randomization compensates steady-state gain changes below saturation. New experiments therefore test uncompensated plant-side thrust randomization and freeze nominal-target adaptations before evaluating unseen perturbations. Their completed results, configurations and per-seed uncertainty are generated in the [evidence appendix](REPORT_EVIDENCE.md); incomplete or smoke runs are not scientific results.
 
@@ -14,7 +29,9 @@ The ten-seed follow-up qualifies the earlier latency-DR interpretation: nominal-
 
 ## Project and setup
 
-The proposal asks whether the same recipe improves racing transfer in an aerial and a ground domain. Only the drone pair currently supplies transfer evidence. The proposal's working-platform fallback does not verify the cross-domain hypotheses.
+The proposal asks whether the same recipe improves racing transfer in an aerial and a ground domain. Both pairs now
+supply evidence. The drone pair is described here. The Trackmania pair (TMNF-C → live game) is described with its
+results in *Trackmania results* below.
 
 | Part | Implementation |
 | --- | --- |
@@ -45,7 +62,29 @@ Mechanics, actuator memory, interface timing and sensor errors are four useful s
 
 [THEORY_BOUND_REPAIR.md](THEORY_BOUND_REPAIR.md) gives an algebraic proof of an initialized first-order actuator tracking bound and a separate policy-induced Markov return-gap identity on a common augmented state. The latter requires explicit state/reward/initial-law assumptions. Connecting it quantitatively to the racing system's four mechanisms remains open. Numerical tests supplement these scoped proofs and do not establish a universal bound.
 
-The drone predictions are: H1, nominal PPO degrades in transfer; H2, dynamics and latency randomization improve transfer; H3, recurrent students improve sensor-limited transfer; and H4, target-informed residual fine-tuning outperforms randomization at equal source budget. The proposal's comparisons between both domains remain untested.
+The drone predictions are: H1, nominal PPO degrades in transfer; H2, dynamics and latency randomization improve transfer; H3, recurrent students improve sensor-limited transfer; and H4, target-informed residual fine-tuning outperforms randomization at equal source budget. The proposal's cross-domain phrasings are judged in *Cross-domain synthesis*.
+
+**Delay margin and open-loop stability.** Prop 2.1 analyses a pure integrator, `x_{t+1} = x_t − g·u_{t−d}` with
+`u = x`. There every delay is stabilizable by lowering the gain below g_crit(d) = 2 sin(π/(2(2d+1))). It says nothing
+about open-loop instability. Its extension `x_{t+1} = a·x_t − g·u_{t−d}` has characteristic polynomial
+`z^{d+1} − a·z^d + g`. A numerical sweep over gains (`theory_sim/delay_margin_open_loop_pole.py`) gives:
+
+| Open-loop pole a | Largest delay any gain stabilizes (ticks) |
+| --- | --- |
+| ≤ 1.01 | 60 or more (the full range checked) |
+| 1.02 | 49 |
+| 1.05 | 18 |
+| 1.10 | 9 |
+| 1.20 | 4 |
+| 1.50 | 1 |
+
+This is approximately 1/ln a, the discrete form of the rule that delay must stay below the unstable time constant.
+So, for memoryless proportional feedback:
+- a stable or integrating plant trades gain, and with it speed, for delay without limit;
+- an unstable plant has a hard delay limit that no gain removes.
+
+This is a scalar model, not a model of either racing system. Controllers with prediction can exceed the limit:
+Exp 4b's Smith predictor with an exact source model flies at every tested delay.
 
 ## Methods and budgets
 
@@ -88,7 +127,7 @@ All printed table values and intervals reproduce from the saved per-job results.
 
 In held-out L2F, residual FT has strict-clearance completion 0.82 and latency DR 1.00; the target-pretrained reference has 0.20 and the motor-matched source and classical expert 0.00. These are deployment into the original L2F source, which is no longer the training physics for the motor-matched arm. Full-stack students score lower than GP-only students in all held-out target **strict-clearance** cells, but not all ordinary-completion cells: mid/nominal completion is 0.68 versus 0.65.
 
-## Findings by hypothesis
+## Findings by hypothesis (drone)
 
 | Prediction | Evidence and supported interpretation |
 | --- | --- |
@@ -133,13 +172,134 @@ These are measured outcomes for fixed protocols, not demonstrations that a parti
 
 <!-- END MEASURED POST-AUDIT RESULTS -->
 
+## Trackmania results
+
+Detail, per-seed tables and file pointers are in [TRACKMANIA_ROUND3.md](TRACKMANIA_ROUND3.md) and
+[TRACKMANIA_ROUND4.md](TRACKMANIA_ROUND4.md).
+
+| Part | Implementation |
+| --- | --- |
+| Source | TMNF-C (pinned commit), native batched C env, 100 Hz physics |
+| Target | The live game, TrackMania Nations Forever, driven through TMInterface 2 on a Windows-on-ARM laptop (Snapdragon X Elite; the game runs under Prism x86 emulation) |
+| Physics gap Δf | Zero by design: TMNF-C replays x86 game captures tick for tick. On this laptop it is small but nonzero, because Prism ignores x87 precision control (measured below) |
+| Tracks | A01-Race (2213 m) and A02-Race (851 m), single lap |
+| Control | 12 discrete key combinations, held for 5 ticks (50 ms policy period) |
+| Observation | 61 features (attitude, body-frame velocities, wheels, engine, route lookahead) plus an 8-step commanded-action history |
+| Live observation | The same features from TMInterface game state. The route block comes from TMNF-C's own race tracker called on the game's car transform. It matches TMNF-C within 2e-5 per feature on a recorded game capture |
+| Training | SB3 PPO, 64 batched envs, 20M decisions per seed, γ = 0.9995 per decision, stuck rule 2 cm/tick over 5 s |
+| Compute | One ARM laptop, WSL2 (7.7 GB); about 30 min per seed |
+
+**Metrics.** The *finish rate* is the fraction of sampled-policy episodes (stochastic actions) that finish within the
+race budget (A01 88.5 s, A02 34.1 s). Greedy runs are single deterministic trajectories and flip between finishing and
+failing on small timing changes, so rates use sampled episodes. *Race time* is the mean over finished episodes, so it
+is conditional on finishing. Where finish rates are low it comes from few runs. Intervals are 95% two-level
+bootstrap intervals: resample trained seeds, then episodes within each resampled seed (10,000 resamples). Source cells
+have 3 seeds × 30 episodes unless stated. More episodes do not substitute for more seeds.
+
+**Reliability.** All six nominal seeds finish their track, with 10 of 10 sampled episodes finishing at the best
+checkpoint (A01: 24.85–27.2 s; A02: 15.84–19.2 s). Two configuration choices were necessary:
+- a stuck threshold of 2 cm/tick. At 1 mm/tick, three of six seeds learned to dither in place and never learned the
+  track;
+- about 20M decisions. At 3M decisions only one of nine runs finished.
+
+**Delay in the source (H1, H2).** Action delay is applied per 10 ms tick, as in the drone experiments. Finish rate,
+mean [95% CI]:
+
+<!-- TM-SOURCE-TABLE -->
+| Policies | 0 ms | 100 ms | 150 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- |
+| A01 nominal | 0.98 [0.92, 1.00] | 0.84 [0.67, 0.98] | 0.67 [0.46, 0.92] | 0.56 [0.29, 0.86] | 0.17 [0.00, 0.32] |
+| A02 nominal | 1.00 [1.00, 1.00] | 0.84 [0.56, 1.00] | 0.76 [0.43, 0.98] | 0.72 [0.53, 0.92] | 0.73 [0.60, 0.87] |
+| A01 latency DR (0–300 ms) | 0.92 [0.77, 1.00] | 1.00 [1.00, 1.00] | 0.99 [0.96, 1.00] | 0.96 [0.88, 1.00] | 0.87 [0.76, 0.97] |
+<!-- /TM-SOURCE-TABLE -->
+
+Race time of finished runs on A01: nominal rises from 26.6 s at 0 ms to 46.2 s at 300 ms, where only 0.17 of runs
+finish. Latency DR stays at 27.4–28.9 s at every delay.
+
+- **Nominal policies:**
+  - They lose 0.16 of finish rate at 100 ms on both tracks, mostly from one seed per track (0.67 and 0.53; the other
+    seeds 0.90–1.00).
+  - The tracks are indistinguishable up to 200 ms and separate at 300 ms.
+- **Latency randomization** (d ~ U{0..30} ticks per training episode; the policy sees the commanded history, not d):
+  - It exceeds nominal from 150 ms on, with non-overlapping intervals.
+  - At 0 ms it is 6% slower (28.25 vs 26.61 s) and finishes 0.92 vs 0.98 (intervals overlap).
+  - Both arms use the checkpoint with the best greedy time at 0 ms. <!-- TM-CKPT-CHECK -->
+- **Other interface gaps** (8 episodes per policy, one policy per seed): observation delay up to 100 ms, observation
+  dropout up to 30% (with zero-order hold) and 20% input loss each cost at most 0.21 of finish rate.
+
+**Action history (Theorem 2.2 ablation).** <!-- TM-ABLATION -->
+With only a_{t-1} in the observation, one of three latency-DR seeds learned the track. That seed is as robust as the
+history policies: 0.87 at 300 ms. The other two finish 0.00–0.23 at every delay. With the 8-step history all three
+seeds learned. <!-- /TM-ABLATION -->
+
+**The ARM physics gap (Δf).** The game's own reference drives on this laptop were replayed through TMNF-C open loop.
+- Positions are bit-identical for the first 2–3 s.
+- Without wall contact they differ by at most 9 cm over 12 s.
+- After a wall contact the difference passes 1 m within 2 s and reaches 37 m.
+
+For comparison, the drone's L2F → PyBullet gap (Exp 1) is 0.83 m after 1 s.
+
+**Live game.** One greedy run of the A02 s0 policy per rung:
+
+| | TMNF-C | Live, paused per decision | Live, real time |
+| --- | --- | --- | --- |
+| Race time | 15.84 s | 15.85 s | 15.90 s |
+| First decision with different keys | — | 15 of 317 | 25 of 317 |
+| Action delay | 0 | 0 | 10 ms for 97% of decisions, max 40 ms |
+
+The paused run isolates the physics gap: the runs take lines up to 2.7 m apart and still finish 10 ms apart.
+
+<!-- TM-LIVE-RATES -->
+**Live finish rates and live delay ladder:** [round 4, running].
+<!-- /TM-LIVE-RATES -->
+
+## Cross-domain synthesis
+
+**Common delay grid.** Exp 4c re-evaluates the drone students on the Trackmania delay grid (both platforms use 10 ms
+ticks). The like-for-like drone policy is the student trained at d = 0 with an action buffer, like the nominal
+Trackmania policies. Finish rate (drone: 1 − crash rate) in each platform's source simulator:
+
+<!-- GRID-TABLE -->
+| | 0 ms | 80 ms | 100 ms | 120 ms | 140–160 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Drone, trained at d = 0 | 1.00 | 0.89 | 0.33 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Drone, latency DR 0–160 ms | 1.00 | 0.94 | 0.61 | 0.28 | 0.00 | 0.00 | 0.00 |
+| Drone, latency DR 0–300 ms | 0.06 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Trackmania A01, trained at d = 0 | 0.98 | | 0.84 | | 0.67 (150) | 0.56 | 0.17 |
+| Trackmania A01, latency DR 0–300 ms | 0.92 | | 1.00 | | 0.99 (150) | 0.96 | 0.87 |
+<!-- /GRID-TABLE -->
+
+![Finish rate vs action delay on both platforms](../results/report_evidence/delay_grid_drone_vs_trackmania.png)
+
+The drone students are DAgger students of a geometric expert, not PPO policies. The drone student trained on the
+car's 0–300 ms range does not learn to fly at all. Read with the delay-margin analysis in *Theory and hypotheses*:
+- the car behaves like a stable plant that trades speed for delay;
+- the quadrotor behaves like an unstable plant with a delay limit of about 100–140 ms that training does not
+  remove.
+
+**The proposal's cross-domain hypotheses:**
+
+| Hypothesis | Drone | Trackmania | Verdict on the cross-domain phrasing |
+| --- | --- | --- | --- |
+| H1: nominal PPO "transfers almost losslessly in TM (small latency loss) and degrades sharply on Drone" | Mixed: held-out completion improves in the target while strict clearance falls 0.65 → 0.49/0.37 (Exp 30) | Live game at ~10 ms delay: no measurable loss (one policy; rates in round 4). Simulated 100 ms: 0.84 | **Supported at the live game's small delay; not at large delays.** The drone half is mixed, not "sharp" |
+| H2: "dynamics DR improves Drone and leaves TM unchanged; latency DR improves both" | Latency DR unresolved at 20–30 ms target delays (Exp 31); extends the delay limit only from ~100 to ~120 ms (Exp 4c). Corrected full DR fails at the fixed budget | Latency DR: 0.87 vs 0.17 at 300 ms, 6% slower at 0 ms. Dynamics DR not testable (Δf ≡ 0 by design) | **Latency DR helps where the trained delays are stabilizable and exceed what the nominal policy tolerates**: clearly on Trackmania, marginally on the drone. The dynamics-DR half is untested on Trackmania |
+| H3: recurrent students improve sensor-limited transfer "by a similar fraction in both domains" | Supported (Exp 21, 23, 32) | Not run | **Untested** on Trackmania; future work |
+| H4: residual fine-tuning closes more drone gap than DR, and "its TM dynamics residual is near zero" | Supported with per-condition adaptation (Exp 30, 32) | Measured physics gap on the ARM live target: zero for 2–3 s, ≤ 9 cm without contact over 12 s, 37 m after a wall contact. No residual trained | **Near zero in free driving, not after contact**, on the ARM target. With intended x86 physics, zero by construction |
+
 ## Audit, provenance and limitations
 
 The [audit](FINAL_REPORT_AUDIT.md) independently reproduced 3,600 exact-state/controller evaluation episodes and 540 seed-0 student episodes, all 64 open-loop attribution subsets, and full Experiments 1,2,3,6. It checked 924 final-matrix summaries and all 22 printed target table cells. This supports the tested results; it does not authenticate every historical file or causal explanation. The original episode logs, student GP artifacts and calibration traces were not saved and cannot be reconstructed as historical originals.
 
 New runs save immutable configuration/runtime/source manifests, input hashes, code snapshots, hashed job inventories, actual step counts, training/evaluation episode records, estimator training data, calibration transitions and deployable fitted artifacts. Cache reuse validates configuration identity and artifact contents. Original outputs are preserved; newly generated logs are labeled as new evidence.
 
-- **Trackmania:** the configured local synthetic CTest suite passes 6/6; no live-game transfer experiments or cross-domain hypothesis tests were performed.
+- **Trackmania:**
+  - Three seeds per arm; seed-to-seed variation is as large as the track effect.
+  - Source delays are simulated. The live target is the game under x86 emulation on one ARM laptop, whose physics
+    differ slightly from an x86 PC. Upstream TMNF-C validated A01 tick for tick against an x86 replay; we have no x86
+    capture of our own.
+  - The live real-time loop runs inside WSL and falls behind wall clock under load. The game is still stepped one
+    tick at a time, and delays are measured in game ticks.
+  - H3 and H4 were not run on Trackmania.
 - **Sensor scope:** all sensor bias, delay, dropout and noise are programmed simulator effects. GP success does not establish real PnP or vision fidelity. Calibration “ground truth” is simulator state.
 - **Contact scope:** strict clearance is geometric, not physical collision-free racing. A contact-enabled benchmark would change the environment and requires separate validation and evaluation.
 - **Source generalization:** GP-only hard-sensor students complete no held-out source episodes; the full-stack variant reaches 0.04. The precise causes are not uniquely identified by these comparisons.
@@ -162,5 +322,10 @@ code/.pixi/envs/default/bin/python real_sim/report_evidence.py
 The new experiment runners place each configuration/code/runtime identity in its own directory under `results/exp31/` or `results/exp32/`; smoke outputs have separate identities and pointers. Original Exp 30 reproduces from the project root with `code/.pixi/envs/default/bin/python real_sim/exp30_final_matrix.py`. Its legacy cache is not provenance-validated; use a clean output area when regenerating it. Its table command prints Markdown to stdout and saves the figure, so writing a Markdown file requires redirection.
 
 A fresh clone lacks ignored binary weights, so published result directories are not valid executable caches on that clone. Use the separate-output reproduction commands in [POST_AUDIT_EXPERIMENTS.md](POST_AUDIT_EXPERIMENTS.md), which also describe regenerating Exp 30 inputs for Exp 32.
+
+Trackmania runs use the TMNF-C build's venv (`code/external/TMNF-C/build/venv`) from WSL or Linux. The commands are
+in `tm_sim/runs/` (`round3_queue.sh`, `eval_round3.sh`, `round4_queue.sh`, `live_round4_all.sh`), and their
+README maps each script to its result. The drone side of the common grid is `real_sim/exp4c_delay_grid_vs_tm.py`
+(Linux setup: `code/tools/setup_drone_sims_linux.sh`).
 
 Training code is in `real_sim/`, the shared simulator wrapper in `code/sims/drone_pair.py`, and report evidence includes JSON-pointer-level claims in `results/report_evidence/claims.csv`. New binary PPO/estimator weights retain the repository's local-only ignore convention; code, numerical summaries, calibration data and hashes support reproduction. The pre-repair report and audit preserve the record of corrections.

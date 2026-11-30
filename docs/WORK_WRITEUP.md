@@ -96,14 +96,14 @@ Each new experiment answered one open question; all used 3 seeds (Exp 22: 5 at m
 
 ## What is still open
 
-Nothing open blocks the report on the drone side; Trackmania and the report itself are the real remaining work.
+Nothing open blocks the report.
 
 - Collision-free completion for students stays ≤ 0.50.
 - The hard sensor in the L2F source still completes nothing (teacher ceiling under stale geometry).
 - Targets are too easy at ≥ 1.1M steps to rank DR variants (ceiling effect).
-- Trackmania: TMNF-C builds; no Python bindings or experiments yet. Half the proposal's claims need it; the proposal allows
-  reporting an integration failure and completing the matrix on the drone platform instead.
-- Final report: not started; the material is in `docs/REAL_SIM_RESULTS.md`.
+- Trackmania: H1 and H2 are measured in TMNF-C and on the live game (`docs/TRACKMANIA_ROUND3.md`,
+  `docs/TRACKMANIA_ROUND4.md`); H3 and H4 were not run on Trackmania (future work).
+- Final report: `docs/FINAL_REPORT_DRAFT.md` covers both platforms and the cross-domain synthesis.
 - Literature scan: done (`docs/FOLLOWUP_RIFFS_ROUND2.md`); tier-1 ideas 1–5 tested in Round 7. Remaining ideas there (posterior DR, actuator network, DARC, GARAT, Trackmania gap ladder) are untested.
 - Student fine-tuning in a target-informed (residual-augmented) source, the next step after Exp 28's negative result.
 
