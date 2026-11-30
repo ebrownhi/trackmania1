@@ -26,12 +26,13 @@ OUT = os.path.join(ROOT, "results", "tm_sim")
 os.makedirs(OUT, exist_ok=True)
 
 
-def setup_torch():
-    """Small-batch MLPs on this ARM CPU: oneDNN is ~5x slower than the native kernels (0.38 vs 0.07 ms per
-    batch-10 forward) and extra threads are slower still, so run one thread with oneDNN off."""
+def setup_torch(threads: int = 1):
+    """On this ARM CPU oneDNN is slower at every batch size we use (batch-10 forward 0.38 vs 0.07 ms; PPO with
+    64 envs 5.6k vs 13.8k decisions/s), so it is always off. One thread suits small batches (per-env
+    subprocess training); three threads speed up the large-batch update of `--fast` training (7.8k -> 13.8k/s)."""
     import torch
 
-    torch.set_num_threads(1)
+    torch.set_num_threads(threads)
     torch.backends.mkldnn.enabled = False
 
 

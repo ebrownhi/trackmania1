@@ -30,6 +30,11 @@ def main():
     p.add_argument("--recipe", default="v2", choices=("v1", "v2"),
                    help="v1: raw rewards, constant lr (unstable: greedy flips between finishing and crashing). "
                         "v2: reward normalization (not obs), linear lr decay to 0, best-checkpoint saving")
+    p.add_argument("--fast", action="store_true",
+                   help="native batched TMNF-C env (fast_vec.FastTmnfVecEnv), lockstep only; "
+                        "n_steps 128 x n-envs per update, minibatch 2048")
+    p.add_argument("--env-threads", type=int, default=2)
+    p.add_argument("--torch-threads", type=int, default=None, help="default 3 with --fast, else 1")
     p.add_argument("--snapshot-starts", action="store_true",
                    help="TMNF-C recipe: half of training resets start from the agent's own earlier states")
     args = p.parse_args()
@@ -39,12 +44,20 @@ def main():
     from stable_baselines3.common.vec_env import VecMonitor, VecNormalize
     from vec import LightSubprocVecEnv
 
-    setup_torch()
+    setup_torch(args.torch_threads or (3 if args.fast else 1))
     name = f"exp1_{args.track}_s{args.seed}{args.tag}"
-    env_kw = {"snapshot_starts": True} if args.snapshot_starts else {}
-    venv = VecMonitor(LightSubprocVecEnv([(args.track, 1000 * args.seed + i, env_kw) for i in range(args.n_envs)],
-                                         envs_per_worker=args.envs_per_worker))
     kw = dict(PPO_KW)
+    if args.fast:
+        if args.snapshot_starts:
+            raise SystemExit("--snapshot-starts is not supported with --fast")
+        from fast_vec import FastTmnfVecEnv
+
+        venv = VecMonitor(FastTmnfVecEnv(args.track, args.n_envs, thread_count=args.env_threads))
+        kw.update(n_steps=128, batch_size=2048)
+    else:
+        env_kw = {"snapshot_starts": True} if args.snapshot_starts else {}
+        venv = VecMonitor(LightSubprocVecEnv([(args.track, 1000 * args.seed + i, env_kw)
+                                              for i in range(args.n_envs)], envs_per_worker=args.envs_per_worker))
     if args.recipe == "v2":
         # Observations stay raw so the same ObservationBuilder output feeds the live game unchanged.
         venv = VecNormalize(venv, norm_obs=False, norm_reward=True, gamma=kw["gamma"])
@@ -82,7 +95,7 @@ def main():
                 print(f"[{name}] {row['steps']:>9,} steps {row['wall_s']:>6.0f}s  greedy {r['progress_m']:6.0f} m "
                       f"({r['progress']:.2f}) {r['termination']:<9} race {r['race_s']}  "
                       f"train ret {tr if tr is None else round(tr, 1)}", flush=True)
-                save_json(f"{name}.json", {"args": vars(args), "ppo": {k: str(v) for k, v in PPO_KW.items()},
+                save_json(f"{name}.json", {"args": vars(args), "ppo": {k: str(v) for k, v in kw.items()},
                                            "curve": curve})
             return True
 
@@ -100,7 +113,7 @@ def main():
     summary = {"last": summarize(model)}
     if best["key"] is not None:
         summary["best"] = summarize(PPO.load(os.path.join(OUT, f"{name}_best.zip"), device="cpu"))
-    save_json(f"{name}.json", {"args": vars(args), "ppo": {k: str(v) for k, v in PPO_KW.items()},
+    save_json(f"{name}.json", {"args": vars(args), "ppo": {k: str(v) for k, v in kw.items()},
                                "curve": curve, "final": summary,
                                "best": {"steps": best.get("steps"), "result": best.get("result")},
                                "wall_s": time.time() - t0})

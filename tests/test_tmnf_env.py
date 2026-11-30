@@ -178,6 +178,41 @@ def test_snapshot_restore_is_exact(make_env):
     assert np.array_equal(np.array(first), np.array(second))
 
 
+def test_fast_batched_env_matches_per_env_stack():
+    """tm_sim.fast_vec (native batched, vectorized builder) == per-env lockstep stack, through an episode end."""
+    pytest.importorskip("stable_baselines3")
+    sys.path.insert(0, str(ROOT / "tm_sim"))
+    from common import make_env as make_tm_env
+    from fast_vec import FastTmnfVecEnv
+
+    slow = make_tm_env("a01", seed=0)
+    fast = FastTmnfVecEnv("a01", num_envs=2, thread_count=1)
+    try:
+        o_slow, _ = slow.reset(seed=0)
+        o_fast = fast.reset()
+        np.testing.assert_allclose(o_fast[0], o_slow, atol=1e-6)
+        np.testing.assert_array_equal(o_fast[0], o_fast[1])
+        rng = np.random.default_rng(0)
+        ends = 0
+        for _ in range(2500):  # mostly gas: A01's first wall ends episodes (stuck) well within this
+            a = GAS if rng.random() < 0.9 else int(rng.integers(DISCRETE_ACTION_COUNT))
+            o_slow, r_slow, term, trunc, info = slow.step(a)
+            fast.step_async(np.array([a, a]))
+            o_fast, r_fast, done, infos = fast.step_wait()
+            assert bool(done[0]) == (term or trunc)
+            np.testing.assert_allclose(r_fast[0], r_slow, rtol=2e-3, atol=1e-4)
+            if term or trunc:
+                ends += 1
+                assert infos[0]["termination"] == info["termination"]
+                np.testing.assert_allclose(infos[0]["terminal_observation"], o_slow, atol=1e-6)
+                o_slow, _ = slow.reset(seed=0)
+            np.testing.assert_allclose(o_fast[0], o_slow, atol=1e-6)
+        assert ends >= 1
+    finally:
+        slow.close()
+        fast.close()
+
+
 def test_action_history_is_commanded_and_outside_delay(make_env):
     inner = InterfaceGapWrapper(make_env(), InterfaceGapConfig(hold_ticks=5, action_delay_ticks=9), seed=0)
     env = ActionHistoryWrapper(inner, history=4)
