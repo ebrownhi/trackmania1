@@ -96,16 +96,33 @@ The paused run isolates the physics gap: the runs take lines up to 2.7 m apart a
 real-time run adds the live interface gap. On this setup that gap is about one tick of delay plus scheduling jitter,
 well inside the range the source experiments show to be harmless.
 
-**Drone comparison on a common delay grid [pending].** Exp 4c re-runs the drone students on the Trackmania delay grid.
-The like-for-like drone policy is `nominal_d0_buffer16`, trained at d = 0 with an action buffer like our nominal
-Trackmania policies. In Exp 4b it crashed in all source episodes at 120 ms.
+**Drone comparison on a common delay grid.** Exp 4c re-runs the Exp 4b drone students on the Trackmania delay grid. It
+reproduces Exp 4b where the grids overlap. The like-for-like drone policy is the student trained at d = 0 with a
+16-step action buffer, like our nominal Trackmania policies. Finish rate (1 − crash) in each platform's source
+simulator. Drone: 3 DAgger seeds × 6 episodes, no intervals. Trackmania: as above.
+
+| | 0 ms | 80 ms | 100 ms | 120 ms | 140–160 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Drone, trained at d = 0 | 1.00 | 0.89 | 0.33 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Drone, latency DR 0–160 ms | 1.00 | 0.94 | 0.61 | 0.28 | 0.00 | 0.00 | 0.00 |
+| Drone, latency DR 0–300 ms | 0.06 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Trackmania A01, trained at d = 0 | 0.98 | | 0.84 | | 0.67 (150) | 0.56 | 0.17 |
+| Trackmania A01, latency DR 0–300 ms | 0.92 | | 1.00 | | 0.99 (150) | 0.96 | 0.87 |
+
+- The quadrotor's delay limit is 100–140 ms whether or not it is trained for delay.
+- A drone student trained on the car's 0–300 ms range does not learn to fly at all.
+- The car tolerates 100 ms with some loss when trained at 0 ms, and 300 ms when trained for it.
+
+This matches the scalar stability analysis (Prop 2.1): the open-loop-stable car has a small loss of margin per tick of
+delay, the open-loop-unstable quadrotor a large one. With latency DR, the drone's action buffer beats a_{t-1} (0.94 vs
+0.22 finish at 80 ms).
 
 ## Findings by hypothesis (Trackmania)
 
 | Prediction | Evidence and supported interpretation |
 | --- | --- |
 | H1: nominal PPO transfers losslessly on Trackmania | Supported for the live game on this setup: one A02 policy finishes within 0.06 s of its source time, paused and in real time. Under simulated delays it degrades from 100 ms (0.84) and sharply at 300 ms on A01. "Lossless" holds at the live game's ~10 ms delay, not at large delays. One policy and one track live |
-| H2: latency DR helps | Supported on A01 in the source: 0.87 vs 0.17 at 300 ms, CI-separated from 150 ms, at a 6% race-time cost at 0 ms. On the drone it is unresolved at its 20–30 ms target delays (Exp 31). The two results are consistent: latency DR pays off where delay is large compared with what the nominal policy tolerates |
+| H2: latency DR helps | Supported on A01 in the source: 0.87 vs 0.17 at 300 ms, CI-separated from 150 ms, at a 6% race-time cost at 0 ms. On the drone it is unresolved at its 20–30 ms target delays (Exp 31), and on a common grid it extends the drone's limit only from ~100 to ~120 ms (Exp 4c). Latency DR pays off where the plant can be stabilized at the trained delays and the delay exceeds what the nominal policy tolerates |
 | H2: dynamics DR helps the drone only | Not testable with intended physics (Δf ≡ 0). The ARM target has a small nonzero Δf, but the live A02 run shows no loss to recover |
 | H3: recurrent students under sensor limits | Not run on Trackmania. `ObservationBuilder(mode="sensor")` exists |
 | H4: residual fine-tuning; TM residual ≈ 0 | Not run. The ARM gap measurement predicts a residual that is ≈ 0 in free driving and large after contact |

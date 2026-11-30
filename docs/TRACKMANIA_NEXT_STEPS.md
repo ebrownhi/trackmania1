@@ -10,7 +10,7 @@ Results for finished items are in `docs/TRACKMANIA_ROUND3.md`.
 
 | # | Status |
 | --- | --- |
-| 1 | Running: drone students on the Trackmania delay grid (`real_sim/exp4c_delay_grid_vs_tm.py`). Correction to the text below: our nominal policies are trained at d = 0, so the like-for-like drone policy is `nominal_d0_buffer16` (crash 1.00 at 120 ms in the source), not the fixed-d `buffer16` |
+| 1 | Done (Exp 4c): drone trained at d = 0 finishes 0.33 at 100 ms and 0 from 120 ms; Trackmania 0.84 at 100 ms; drone DR cannot learn the car's 0–300 ms range. Correction to the text below: the like-for-like drone policy is `nominal_d0_buffer16`, not the fixed-d `buffer16` |
 | 2 | Done |
 | 3 | Done (all six seeds at 2 cm; gap ladder rerun) |
 | 4 | Done: tracks indistinguishable to 200 ms, separate at 300 ms |

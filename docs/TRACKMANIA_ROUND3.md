@@ -1,10 +1,15 @@
 # Trackmania Round 3: Results for the Next-Steps Recommendations
 
 As of 2026-11-30. This reports the items of `docs/TRACKMANIA_NEXT_STEPS.md` that are finished. Scripts are in `tm_sim/`,
-results in `results/tm_sim/`. Everything below is source-side (TMNF-C with a simulated interface) except item 7 and
-the live-observation check, which use captures from the live game on the Windows-on-ARM laptop.
+results in `results/tm_sim/`. Items 1–5 are source-side (TMNF-C with a simulated interface). Items 6–8 use the live
+game on the Windows-on-ARM laptop.
 
 ## Summary for the group
+
+- **Same delay grid, two platforms (item 1).** Policies trained at 0 ms on the drone finish 0.33 at 100 ms and 0.00 from
+  120 ms in its source, where the car finishes 0.84 and 0.67 (150 ms). With latency DR the car holds 0.87 at 300 ms.
+  The drone's DR student (0–160 ms) reaches 0 at 140 ms, and a drone student trained on the car's 0–300 ms range
+  cannot fly even at 0 ms. The delay a policy can tolerate, or learn to tolerate, is a property of the plant.
 
 - **H2 works on Trackmania (A01).** Training with an action delay drawn per episode from 0–300 ms, plus the 8-step
   commanded history, keeps the finish rate at 0.87–1.00 from 100 to 300 ms. The nominal policies fall to 0.17 at 300 ms,
@@ -22,6 +27,38 @@ the live-observation check, which use captures from the live game on the Windows
 - **A trained policy finishes the live game.** The A02 policy (15.84 s in TMNF-C) finishes the real game in 15.85 s
   in paused lockstep and 15.90 s in real time. The measured live action delay is about 10 ms. The observation comes
   from game state through TMNF-C's own route tracker, and matches TMNF-C within 2e-5 on a real game capture.
+
+## Item 1: drone and Trackmania on the same delay grid
+
+`real_sim/exp4c_delay_grid_vs_tm.py` re-runs the Exp 4b drone students (DAgger in L2F, 3 seeds, 6 episodes per seed and
+cell, 2 laps of the figure-8) on the Trackmania delay grid; both platforms use 10 ms ticks. Finish rate = 1 − crash
+rate, so it reads like the Trackmania finish rate. The like-for-like drone policy for our nominal Trackmania policies is
+`nominal_d0_buffer16`: trained at d = 0 with an action buffer. The fixed-d `buffer16` the next-steps doc named was
+trained at each test delay. Where the grids overlap (0, 40, 80, 120, 160 ms), the results reproduce Exp 4b on this
+laptop's Linux build of the drone simulators.
+
+| Finish rate, source simulator | 0 ms | 60 ms | 80 ms | 100 ms | 120 ms | 140 ms | 160 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Drone, trained at d = 0 (buffer 16) | 1.00 | 1.00 | 0.89 | 0.33 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Drone, DR 0–160 ms (buffer 16) | 1.00 | 0.94 | 0.94 | 0.61 | 0.28 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Drone, DR 0–160 ms (a_{t-1} only) | 1.00 | 0.78 | 0.22 | 0.06 | 0.06 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Drone, DR 0–300 ms (buffer 32) | 0.06 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Trackmania A01, trained at d = 0 | 0.98 | | | 0.84 | | 0.67 (150) | | 0.56 | 0.17 |
+| Trackmania A01, DR 0–300 ms | 0.92 | | | 1.00 | | 0.99 (150) | | 0.96 | 0.87 |
+
+In the PyBullet target, which has its own motor model, the drone's nominal student flies to 120 ms and fails from
+140 ms. The DR-0–160 student flies to 160 ms (0.94) and fails at 200 ms (0.17). Full table:
+`results/real_sim/exp4c_delay_grid_vs_tm.json`.
+
+- **The car tolerates about twice the delay before training for it, and learns to tolerate at least 300 ms.** The
+  quadrotor's limit is 100–140 ms whether or not it trains for delay. Training on the car's range (0–300 ms) makes
+  the drone student fail everywhere, even at 0 ms. In Prop 2.1's terms, the car's effective loop gain per decision is
+  small enough that d = 30 ticks is stabilizable, and the quadrotor's is not.
+- **Theorem 2.2 on the drone:** with DR, the action buffer beats a_{t-1} (0.94 vs 0.22 at 80 ms). The Trackmania
+  ablation is running.
+- **Caveats:** the drone students are DAgger students of a geometric expert, not PPO. They have 6 episodes per seed
+  and cell, so no CIs. The drone's 0–300 ms student failing means that range is not learnable with this expert and
+  budget, not that no controller exists.
 
 ## Item 3: one recipe for all six seeds
 
@@ -201,9 +238,5 @@ TMNF-C and then in the live game, paused lockstep by default and real time with 
 
 ## Still running or not started
 
-- Item 1: drone students on the Trackmania delay grid (`real_sim/exp4c_delay_grid_vs_tm.py`), running. The
-  like-for-like drone policy for our nominal Trackmania policies is Exp 4b's `nominal_d0_buffer16` (trained at d = 0,
-  16-step buffer, evaluated at every d). That student crashed 1.00 at 120 ms in the source. The fixed-d `buffer16` was
-  trained at each test delay.
 - Item 5 ablation (a_{t-1} only), running.
 - Live rungs on A01, with sampled runs and the DR policies; item 9 (H3, H4) not started.
