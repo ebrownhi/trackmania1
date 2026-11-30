@@ -62,6 +62,12 @@ config:
 
 The drone wrapper is unchanged; Trackmania uses `InterfaceGapWrapper`.
 
+## Results so far
+
+TM Exp 1 (nominal PPO) and TM Exp 2 (interface-gap ladder) results, and how they compare with the drone, are in
+`docs/TRACKMANIA_VS_DRONE.md`. Short version: one A02 policy finishes (16.94 s) and tolerates 300 ms of action delay;
+training at 3M decisions is unreliable (3 of 9 runs finished at any evaluation, 1 at the end; A01 stalls at 77%).
+
 ## Next
 
 - Live-game target: a `CarState` builder from TMInterface (rotation-matrix conversion, route lookahead in
