@@ -35,6 +35,7 @@ def main():
                         "n_steps 128 x n-envs per update, minibatch 2048")
     p.add_argument("--env-threads", type=int, default=2)
     p.add_argument("--torch-threads", type=int, default=None, help="default 3 with --fast, else 1")
+    p.add_argument("--resume", action="store_true", help="continue from the newest checkpoint of this run name")
     p.add_argument("--snapshot-starts", action="store_true",
                    help="TMNF-C recipe: half of training resets start from the agent's own earlier states")
     args = p.parse_args()
@@ -64,7 +65,6 @@ def main():
         lr0 = kw["learning_rate"]
         kw["learning_rate"] = lambda frac: lr0 * frac  # frac goes 1 -> 0 over training
     eval_env = make_env(args.track, seed=99)
-    model = PPO("MlpPolicy", venv, seed=args.seed, verbose=0, device="cpu", **kw)
     ckpt_dir = os.path.join(OUT, "checkpoints", name)
     os.makedirs(ckpt_dir, exist_ok=True)
     best = {"key": None}
@@ -73,11 +73,29 @@ def main():
         return (1, -r["race_s"]) if r["finished"] else (0, r["progress"])
 
     curve, t0 = [], time.time()
+    if args.resume:
+        # Continue an interrupted run from its newest per-eval checkpoint. Weights, optimizer and step count
+        # are restored; RNG and env states are not, so the continuation is not bit-identical to an
+        # uninterrupted run (recorded under "resumed_from" in the JSON).
+        import json
+
+        latest = sorted(f for f in os.listdir(ckpt_dir) if f.endswith(".zip"))[-1]
+        model = PPO.load(os.path.join(ckpt_dir, latest), env=venv, device="cpu")
+        with open(os.path.join(OUT, f"{name}.json")) as f:
+            curve = [r for r in json.load(f)["curve"] if r["steps"] <= model.num_timesteps]
+        for r in curve:
+            if best["key"] is None or score(r) > best["key"]:
+                best.update(key=score(r), steps=r["steps"], result=r)
+        t0 -= curve[-1]["wall_s"] if curve else 0.0
+        args.resumed_from = latest
+        print(f"[{name}] resumed from {latest} at {model.num_timesteps:,} steps", flush=True)
+    else:
+        model = PPO("MlpPolicy", venv, seed=args.seed, verbose=0, device="cpu", **kw)
 
     class Eval(BaseCallback):
         def __init__(self):
             super().__init__()
-            self.next = args.eval_every
+            self.next = (model.num_timesteps // args.eval_every + 1) * args.eval_every
 
         def _on_step(self):
             if self.num_timesteps >= self.next:
@@ -99,7 +117,7 @@ def main():
                                            "curve": curve})
             return True
 
-    model.learn(args.steps, callback=Eval())
+    model.learn(args.steps - model.num_timesteps, callback=Eval(), reset_num_timesteps=not args.resume)
     model.save(os.path.join(OUT, f"{name}.zip"))
     def summarize(m):
         runs = [rollout(m, eval_env, deterministic=True)] + [rollout(m, eval_env, seed=s, deterministic=False)
