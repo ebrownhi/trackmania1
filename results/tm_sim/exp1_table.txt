@@ -1,0 +1,18 @@
+exp1_a01_s0_fast20m.json           recipe=v1  fast=True  eps=0.001 snap=False max_prog=1.00 10/20 evals finished, best 24.99s; greedy 0.95 stuck, sampled fin 1.0
+exp1_a01_s0_pilot.json             recipe=v1  fast=False eps=0.001 snap=False max_prog=1.00 3/15 evals finished, best 38.79s; greedy 0.06 timeout, sampled fin 0.0
+exp1_a01_s0_v2.json                recipe=v2  fast=False eps=0.001 snap=False max_prog=0.77 0/15 evals finished; greedy 0.03 stuck, sampled fin 0.0
+exp1_a01_s0_v2snap.json            recipe=v2  fast=False eps=0.001 snap=True  max_prog=0.76 0/15 evals finished; greedy 0.01 stuck, sampled fin 0.0
+exp1_a01_s1_fast20m.json           recipe=v1  fast=True  eps=0.001 snap=False max_prog=0.78 0/20 evals finished; greedy 0.78 off_track, sampled fin 0.0
+exp1_a01_s1_fast20m_eps02.json     recipe=v1  fast=True  eps=0.02  snap=False max_prog=1.00 9/20 evals finished, best 27.20s; greedy 1.00 finish, sampled fin 1.0
+exp1_a01_s1_n12.json               recipe=v1  fast=False eps=0.001 snap=False max_prog=0.77 0/15 evals finished; greedy 0.77 off_track, sampled fin 0.0
+exp1_a01_s1_v2snap.json            recipe=v2  fast=False eps=0.001 snap=True  max_prog=0.77 0/15 evals finished; greedy 0.62 timeout, sampled fin 0.0
+exp1_a01_s2_fast20m.json           recipe=v1  fast=True  eps=0.001 snap=False max_prog=1.00 10/20 evals finished, best 24.84s; greedy 1.00 finish, sampled fin 1.0
+exp1_a01_s2_n12.json               recipe=v1  fast=False eps=0.001 snap=False max_prog=1.00 1/15 evals finished, best 44.45s; greedy 0.78 off_track, sampled fin 0.0
+exp1_a02_s0_fast20m.json           recipe=v1  fast=True  eps=0.001 snap=False max_prog=1.00 18/20 evals finished, best 16.00s; greedy 1.00 finish, sampled fin 1.0
+exp1_a02_s0_n12.json               recipe=v1  fast=False eps=0.001 snap=False max_prog=1.00 4/15 evals finished, best 16.73s; greedy 1.00 finish, sampled fin 1.0
+exp1_a02_s1_fast20m.json           recipe=v1  fast=True  eps=0.001 snap=False max_prog=0.08 0/14 evals finished; no final (stopped at 14,000,000)
+exp1_a02_s1_fast20m_eps02.json     recipe=v1  fast=True  eps=0.02  snap=False max_prog=1.00 19/20 evals finished, best 15.95s; greedy 1.00 finish, sampled fin 1.0
+exp1_a02_s1_v1.json                recipe=v1  fast=False eps=0.001 snap=False max_prog=0.40 0/15 evals finished; greedy 0.26 stuck, sampled fin 0.0
+exp1_a02_s2_fast20m.json           recipe=v1  fast=True  eps=0.001 snap=False max_prog=0.19 0/14 evals finished; no final (stopped at 14,000,000)
+exp1_a02_s2_fast20m_eps02.json     recipe=v1  fast=True  eps=0.02  snap=False max_prog=1.00 18/20 evals finished, best 19.21s; greedy 1.00 finish, sampled fin 1.0
+exp1_a02_s2_v1.json                recipe=v1  fast=False eps=0.001 snap=False max_prog=0.17 0/15 evals finished; greedy 0.11 timeout, sampled fin 0.0
