@@ -1,0 +1,112 @@
+"""TM Exp 1: nominal PPO on the TMNF-C source (lockstep, 50 ms hold, 8-step commanded history).
+
+The Trackmania analogue of the drone's nominal policy: train in the source with no interface gap and
+record greedy progress / finish / race time on the source itself. Later experiments evaluate these
+checkpoints across the interface-gap ladder and on the live game.
+
+    PYTHONPATH=code code/external/TMNF-C/build/venv/bin/python tm_sim/exp1_nominal_ppo.py \
+        --track a01 --steps 3000000 --seed 0
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import time
+
+import common  # noqa: F401  (sys.path)
+from common import OUT, PPO_KW, make_env, rollout, save_json, setup_torch
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--track", default="a01")
+    p.add_argument("--steps", type=int, default=3_000_000, help="policy steps (50 ms decisions)")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--n-envs", type=int, default=16)
+    p.add_argument("--envs-per-worker", type=int, default=4)
+    p.add_argument("--eval-every", type=int, default=250_000)
+    p.add_argument("--tag", default="")
+    p.add_argument("--recipe", default="v2", choices=("v1", "v2"),
+                   help="v1: raw rewards, constant lr (unstable: greedy flips between finishing and crashing). "
+                        "v2: reward normalization (not obs), linear lr decay to 0, best-checkpoint saving")
+    p.add_argument("--snapshot-starts", action="store_true",
+                   help="TMNF-C recipe: half of training resets start from the agent's own earlier states")
+    args = p.parse_args()
+
+    from stable_baselines3 import PPO
+    from stable_baselines3.common.callbacks import BaseCallback
+    from stable_baselines3.common.vec_env import VecMonitor, VecNormalize
+    from vec import LightSubprocVecEnv
+
+    setup_torch()
+    name = f"exp1_{args.track}_s{args.seed}{args.tag}"
+    env_kw = {"snapshot_starts": True} if args.snapshot_starts else {}
+    venv = VecMonitor(LightSubprocVecEnv([(args.track, 1000 * args.seed + i, env_kw) for i in range(args.n_envs)],
+                                         envs_per_worker=args.envs_per_worker))
+    kw = dict(PPO_KW)
+    if args.recipe == "v2":
+        # Observations stay raw so the same ObservationBuilder output feeds the live game unchanged.
+        venv = VecNormalize(venv, norm_obs=False, norm_reward=True, gamma=kw["gamma"])
+        lr0 = kw["learning_rate"]
+        kw["learning_rate"] = lambda frac: lr0 * frac  # frac goes 1 -> 0 over training
+    eval_env = make_env(args.track, seed=99)
+    model = PPO("MlpPolicy", venv, seed=args.seed, verbose=0, device="cpu", **kw)
+    ckpt_dir = os.path.join(OUT, "checkpoints", name)
+    os.makedirs(ckpt_dir, exist_ok=True)
+    best = {"key": None}
+
+    def score(r):  # finished beats not; then faster; else further
+        return (1, -r["race_s"]) if r["finished"] else (0, r["progress"])
+
+    curve, t0 = [], time.time()
+
+    class Eval(BaseCallback):
+        def __init__(self):
+            super().__init__()
+            self.next = args.eval_every
+
+        def _on_step(self):
+            if self.num_timesteps >= self.next:
+                self.next += args.eval_every
+                r = rollout(self.model, eval_env)
+                ep = [e["r"] for e in self.model.ep_info_buffer]
+                row = {"steps": self.num_timesteps, "wall_s": round(time.time() - t0, 1),
+                       "train_ep_return": float(sum(ep) / len(ep)) if ep else None, **r}
+                curve.append(row)
+                self.model.save(os.path.join(ckpt_dir, f"{self.num_timesteps:09d}.zip"))
+                if best["key"] is None or score(r) > best["key"]:
+                    best.update(key=score(r), steps=self.num_timesteps, result=r)
+                    self.model.save(os.path.join(OUT, f"{name}_best.zip"))
+                tr = row["train_ep_return"]
+                print(f"[{name}] {row['steps']:>9,} steps {row['wall_s']:>6.0f}s  greedy {r['progress_m']:6.0f} m "
+                      f"({r['progress']:.2f}) {r['termination']:<9} race {r['race_s']}  "
+                      f"train ret {tr if tr is None else round(tr, 1)}", flush=True)
+                save_json(f"{name}.json", {"args": vars(args), "ppo": {k: str(v) for k, v in PPO_KW.items()},
+                                           "curve": curve})
+            return True
+
+    model.learn(args.steps, callback=Eval())
+    model.save(os.path.join(OUT, f"{name}.zip"))
+    def summarize(m):
+        runs = [rollout(m, eval_env, deterministic=True)] + [rollout(m, eval_env, seed=s, deterministic=False)
+                                                             for s in range(10)]
+        return {
+            "greedy": runs[0],
+            "sampled_finish_rate": sum(f["finished"] for f in runs[1:]) / 10,
+            "sampled_mean_progress": sum(f["progress"] for f in runs[1:]) / 10,
+        }
+
+    summary = {"last": summarize(model)}
+    if best["key"] is not None:
+        summary["best"] = summarize(PPO.load(os.path.join(OUT, f"{name}_best.zip"), device="cpu"))
+    save_json(f"{name}.json", {"args": vars(args), "ppo": {k: str(v) for k, v in PPO_KW.items()},
+                               "curve": curve, "final": summary,
+                               "best": {"steps": best.get("steps"), "result": best.get("result")},
+                               "wall_s": time.time() - t0})
+    print(f"[{name}] final {summary}", flush=True)
+    venv.close()
+
+
+if __name__ == "__main__":
+    main()

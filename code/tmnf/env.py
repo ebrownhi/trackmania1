@@ -237,6 +237,9 @@ class TmnfRacingEnv(gym.Env):
         if seed is not None:
             self.builder.rng = np.random.default_rng(seed)
         observations, _ = self._native.reset(seed=0)
+        snapshot = (options or {}).get("snapshot")
+        if snapshot is not None:  # exact native state captured by `capture()` (training-only snapshot starts)
+            observations = self._native.restore([0], [snapshot])
         self._needs_reset = False
         self.last_state = CarState.from_tmnf(observations, 0, int(self._native.race_times_ms[0]))
         return self.builder.build(self.last_state), {"state": self.last_state}
@@ -260,6 +263,12 @@ class TmnfRacingEnv(gym.Env):
             info["finished"] = reason == 1
             self._needs_reset = True
         return self.builder.build(self.last_state), float(self._native.rewards[0]), terminated, truncated, info
+
+    def capture(self) -> bytes:
+        """Opaque exact snapshot of the current native state; restore with reset(options={"snapshot": ...})."""
+        if self._needs_reset:
+            raise RuntimeError("no live episode to capture")
+        return self._native.capture([0])[0]
 
     def close(self):
         if not self._native.closed:

@@ -166,6 +166,18 @@ def test_observation_delay_and_zoh_dropout(make_env):
     assert repeats > 10  # ZOH repeats the last delivered observation
 
 
+def test_snapshot_restore_is_exact(make_env):
+    env = make_env()
+    env.reset(seed=0)
+    for a in SCHEDULE[:100]:
+        env.step(a)
+    snap = env.capture()
+    first = [env.step(a)[0] for a in SCHEDULE[100:160]]
+    env.reset(seed=0, options={"snapshot": snap})
+    second = [env.step(a)[0] for a in SCHEDULE[100:160]]
+    assert np.array_equal(np.array(first), np.array(second))
+
+
 def test_action_history_is_commanded_and_outside_delay(make_env):
     inner = InterfaceGapWrapper(make_env(), InterfaceGapConfig(hold_ticks=5, action_delay_ticks=9), seed=0)
     env = ActionHistoryWrapper(inner, history=4)
