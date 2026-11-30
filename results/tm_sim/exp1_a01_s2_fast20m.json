@@ -267,6 +267,95 @@
       "return": -37.82032084465027,
       "policy_steps": 1771,
       "action_changes": 758
+    },
+    {
+      "steps": 18000000,
+      "wall_s": 1639.3,
+      "train_ep_return": 21.98824691772461,
+      "progress_m": 2212.947265625,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 2491,
+      "race_s": 24.91,
+      "return": 25.95502597093582,
+      "policy_steps": 499,
+      "action_changes": 170
+    },
+    {
+      "steps": 19000000,
+      "wall_s": 1735.1,
+      "train_ep_return": 22.934507369995117,
+      "progress_m": 2212.947265625,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 2495,
+      "race_s": 24.95,
+      "return": 25.921895012259483,
+      "policy_steps": 499,
+      "action_changes": 136
+    },
+    {
+      "steps": 20000000,
+      "wall_s": 1831.0,
+      "train_ep_return": 24.49917984008789,
+      "progress_m": 2212.947265625,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 2484,
+      "race_s": 24.84,
+      "return": 26.012457258999348,
+      "policy_steps": 497,
+      "action_changes": 213
     }
-  ]
+  ],
+  "final": {
+    "last": {
+      "greedy": {
+        "progress_m": 2212.947265625,
+        "progress": 1.0,
+        "finished": true,
+        "termination": "finish",
+        "ticks": 2482,
+        "race_s": 24.82,
+        "return": 26.031205132603645,
+        "policy_steps": 497,
+        "action_changes": 168
+      },
+      "sampled_finish_rate": 1.0,
+      "sampled_mean_progress": 1.0
+    },
+    "best": {
+      "greedy": {
+        "progress_m": 2212.947265625,
+        "progress": 1.0,
+        "finished": true,
+        "termination": "finish",
+        "ticks": 2484,
+        "race_s": 24.84,
+        "return": 26.012457258999348,
+        "policy_steps": 497,
+        "action_changes": 213
+      },
+      "sampled_finish_rate": 0.9,
+      "sampled_mean_progress": 1.0
+    }
+  },
+  "best": {
+    "steps": 20000000,
+    "result": {
+      "progress_m": 2212.947265625,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 2484,
+      "race_s": 24.84,
+      "return": 26.012457258999348,
+      "policy_steps": 497,
+      "action_changes": 213
+    }
+  },
+  "wall_s": 1835.009052991867
 }
