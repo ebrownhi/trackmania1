@@ -1,0 +1,602 @@
+{
+  "args": {
+    "model": "results/tm_sim/exp1_a01_s0_fast20m_eps02_best.zip",
+    "track": "a01",
+    "episodes": 8,
+    "tag": ""
+  },
+  "results": {
+    "delay_0ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 0,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.15,
+        "best_race_s": 25.15,
+        "terminations": [
+          "finish"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.26125,
+        "best_race_s": 24.83,
+        "terminations": [
+          "finish"
+        ]
+      }
+    },
+    "delay_10ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 1,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.04,
+        "best_race_s": 25.04,
+        "terminations": [
+          "finish"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.28,
+        "best_race_s": 24.82,
+        "terminations": [
+          "finish"
+        ]
+      }
+    },
+    "delay_20ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 2,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.15,
+        "best_race_s": 25.15,
+        "terminations": [
+          "finish"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.84125,
+        "best_race_s": 25.13,
+        "terminations": [
+          "finish"
+        ]
+      }
+    },
+    "delay_30ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 3,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 24.86,
+        "best_race_s": 24.86,
+        "terminations": [
+          "finish"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.875,
+        "mean_progress": 0.9977771282773874,
+        "mean_race_s": 25.255714285714287,
+        "best_race_s": 25.03,
+        "terminations": [
+          "finish",
+          "timeout"
+        ]
+      }
+    },
+    "delay_50ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 5,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.07,
+        "best_race_s": 25.07,
+        "terminations": [
+          "finish"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.78375,
+        "best_race_s": 25.16,
+        "terminations": [
+          "finish"
+        ]
+      }
+    },
+    "delay_70ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 7,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 24.92,
+        "best_race_s": 24.92,
+        "terminations": [
+          "finish"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.785,
+        "best_race_s": 25.13,
+        "terminations": [
+          "finish"
+        ]
+      }
+    },
+    "delay_100ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 10,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 28.89,
+        "best_race_s": 28.89,
+        "terminations": [
+          "finish"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.375,
+        "mean_progress": 0.9889339218148874,
+        "mean_race_s": 26.173333333333336,
+        "best_race_s": 25.61,
+        "terminations": [
+          "finish",
+          "off_track",
+          "stuck",
+          "timeout"
+        ]
+      }
+    },
+    "delay_150ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 15,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 0.0,
+        "mean_progress": 0.8630351142821587,
+        "mean_race_s": null,
+        "best_race_s": null,
+        "terminations": [
+          "stuck"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.75,
+        "mean_progress": 0.954054077609664,
+        "mean_race_s": 30.698333333333338,
+        "best_race_s": 27.76,
+        "terminations": [
+          "finish",
+          "stuck"
+        ]
+      }
+    },
+    "delay_200ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 20,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 35.41,
+        "best_race_s": 35.41,
+        "terminations": [
+          "finish"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.25,
+        "mean_progress": 0.8094237810219332,
+        "mean_race_s": 32.775,
+        "best_race_s": 28.63,
+        "terminations": [
+          "finish",
+          "off_track",
+          "stuck"
+        ]
+      }
+    },
+    "delay_300ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 30,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 0.0,
+        "mean_progress": 0.8207117271490845,
+        "mean_race_s": null,
+        "best_race_s": null,
+        "terminations": [
+          "stuck"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.25,
+        "mean_progress": 0.7928188614049155,
+        "mean_race_s": 41.76,
+        "best_race_s": 41.51,
+        "terminations": [
+          "finish",
+          "off_track",
+          "stuck"
+        ]
+      }
+    },
+    "jitter_30pct_le30ms@50ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 5,
+        "jitter_prob": 0.3,
+        "jitter_max_ticks": 3,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 0.25,
+        "mean_progress": 0.9826820545855401,
+        "mean_race_s": 25.015,
+        "best_race_s": 24.97,
+        "terminations": [
+          "finish",
+          "stuck"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.75,
+        "mean_progress": 0.9952453776558234,
+        "mean_race_s": 27.021666666666672,
+        "best_race_s": 25.22,
+        "terminations": [
+          "finish",
+          "stuck"
+        ]
+      }
+    },
+    "input_drop_5pct": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 0,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.05,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 0.875,
+        "mean_progress": 0.9973480240797015,
+        "mean_race_s": 24.947142857142858,
+        "best_race_s": 24.79,
+        "terminations": [
+          "finish",
+          "stuck"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.875,
+        "mean_progress": 0.9977170569994237,
+        "mean_race_s": 25.26571428571429,
+        "best_race_s": 24.95,
+        "terminations": [
+          "finish",
+          "timeout"
+        ]
+      }
+    },
+    "input_drop_20pct": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 0,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.2,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 0.75,
+        "mean_progress": 0.9954789743907703,
+        "mean_race_s": 25.885,
+        "best_race_s": 25.02,
+        "terminations": [
+          "finish",
+          "stuck"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.75,
+        "mean_progress": 0.99557541113246,
+        "mean_race_s": 27.288333333333338,
+        "best_race_s": 24.93,
+        "terminations": [
+          "finish",
+          "stuck",
+          "timeout"
+        ]
+      }
+    },
+    "obs_delay_20ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 0,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 2,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 0.0,
+        "mean_progress": 0.982123912980162,
+        "mean_race_s": null,
+        "best_race_s": null,
+        "terminations": [
+          "timeout"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.4,
+        "best_race_s": 25.0,
+        "terminations": [
+          "finish"
+        ]
+      }
+    },
+    "obs_delay_50ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 0,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 5,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 25.13,
+        "best_race_s": 25.13,
+        "terminations": [
+          "finish"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.875,
+        "mean_progress": 0.9980812080935263,
+        "mean_race_s": 25.495714285714286,
+        "best_race_s": 25.04,
+        "terminations": [
+          "finish",
+          "off_track"
+        ]
+      }
+    },
+    "obs_delay_100ms": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 0,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 10,
+        "obs_dropout_prob": 0.0,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 0.0,
+        "mean_progress": 0.9821970576216495,
+        "mean_race_s": null,
+        "best_race_s": null,
+        "terminations": [
+          "stuck"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.875,
+        "mean_progress": 0.9958909784083196,
+        "mean_race_s": 26.238571428571426,
+        "best_race_s": 25.45,
+        "terminations": [
+          "finish",
+          "stuck"
+        ]
+      }
+    },
+    "obs_dropout_10pct": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 0,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.1,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 0.875,
+        "mean_progress": 0.9976202617055698,
+        "mean_race_s": 24.958571428571428,
+        "best_race_s": 24.85,
+        "terminations": [
+          "finish",
+          "timeout"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 0.875,
+        "mean_progress": 0.9977145333438067,
+        "mean_race_s": 25.49285714285714,
+        "best_race_s": 24.99,
+        "terminations": [
+          "finish",
+          "stuck"
+        ]
+      }
+    },
+    "obs_dropout_30pct": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 0,
+        "jitter_prob": 0.0,
+        "jitter_max_ticks": 1,
+        "input_drop_prob": 0.0,
+        "obs_delay_ticks": 0,
+        "obs_dropout_prob": 0.3,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 0.875,
+        "mean_progress": 0.9977021908750792,
+        "mean_race_s": 24.927142857142858,
+        "best_race_s": 24.78,
+        "terminations": [
+          "finish",
+          "stuck"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 26.240000000000002,
+        "best_race_s": 25.03,
+        "terminations": [
+          "finish"
+        ]
+      }
+    },
+    "combo_guess": {
+      "cfg": {
+        "hold_ticks": 5,
+        "action_delay_ticks": 3,
+        "jitter_prob": 0.2,
+        "jitter_max_ticks": 2,
+        "input_drop_prob": 0.02,
+        "obs_delay_ticks": 2,
+        "obs_dropout_prob": 0.05,
+        "steer_noise_std": 0.0
+      },
+      "greedy": {
+        "finish_rate": 0.875,
+        "mean_progress": 0.9976611642332192,
+        "mean_race_s": 25.25142857142857,
+        "best_race_s": 24.8,
+        "terminations": [
+          "finish",
+          "stuck"
+        ]
+      },
+      "sampled": {
+        "finish_rate": 1.0,
+        "mean_progress": 1.0,
+        "mean_race_s": 26.825,
+        "best_race_s": 25.13,
+        "terminations": [
+          "finish"
+        ]
+      }
+    }
+  }
+}

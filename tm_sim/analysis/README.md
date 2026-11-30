@@ -16,5 +16,8 @@ Numbers in the comments below were measured on the Windows-on-ARM laptop (Snapdr
 | `bench_light_vec.py` | `vec.LightSubprocVecEnv`: torch-free workers, ~350 MB per 4-env worker vs ~370 MB per env before |
 | `bench_fast_vec.py`, `bench_fast_ppo_threads.py` | `fast_vec.FastTmnfVecEnv`: 70–107k env decisions/s; PPO 13.8k/s with 3 torch threads |
 | `snapshot_pool_check.py` | Snapshot starts fill the pool with real mid-track states |
+| `bench_fast_vec_delay.py` | `FastTmnfVecEnv` with per-tick action delay: ~36k env decisions/s (5 native ticks per decision) |
+| `arm_physics_gap.py` | Next-steps item 7: live-game A01 captures replayed through TMNF-C; bit-identical 2–3 s, ≤ 9 cm without contact, 37 m after a wall contact |
+| `live_obs_from_capture.py` | The live-game observation (`code/tmnf/live.py`) built from a game capture matches TMNF-C's within 2e-5; confirms the field mapping |
 
 The run launchers that produced each result set are in `tm_sim/runs/`.

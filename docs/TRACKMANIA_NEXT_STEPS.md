@@ -4,6 +4,22 @@ As of 2026-11-30, after `bf3e9eb`. This file is a review of `docs/TRACKMANIA_VS_
 ranked list of what to do next. Nominal training (TM Exp 1) and the source-side interface gap (TM Exp 2) are done. Nothing
 has run on the live game, and H2–H4 have not started on Trackmania.
 
+## Status (updated 2026-11-30)
+
+Results for finished items are in `docs/TRACKMANIA_ROUND3.md`.
+
+| # | Status |
+| --- | --- |
+| 1 | Running: drone students on the Trackmania delay grid (`real_sim/exp4c_delay_grid_vs_tm.py`). Correction to the text below: our nominal policies are trained at d = 0, so the like-for-like drone policy is `nominal_d0_buffer16` (crash 1.00 at 120 ms in the source), not the fixed-d `buffer16` |
+| 2 | Done |
+| 3 | Done (all six seeds at 2 cm; gap ladder rerun) |
+| 4 | Done: tracks indistinguishable to 200 ms, separate at 300 ms |
+| 5 | Done: latency DR 0.87 vs nominal 0.17 finish at 300 ms; 6% slower at 0 ms. The a_{t-1} ablation is running |
+| 6 | Prepared: observation from game state validated on a capture (≤ 2e-5); client written, not yet run |
+| 7 | Done: bit-identical for 2–3 s; ≤ 9 cm over 12 s without contact; 37 m after a wall contact |
+| 8, 9 | Not started |
+| Housekeeping | `codex/report-audit-repairs` merged; stale `TRACKMANIA_VS_DRONE.md` items marked |
+
 ## Summary
 
 Fix two things in the H1 comparison before anything else, because the report's headline rests on it. Then run H2 on A01,

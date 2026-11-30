@@ -1,0 +1,175 @@
+# Trackmania Round 3: Results for the Next-Steps Recommendations
+
+As of 2026-11-30. This reports the items of `docs/TRACKMANIA_NEXT_STEPS.md` that are finished. Scripts are in `tm_sim/`,
+results in `results/tm_sim/`. Everything below is source-side (TMNF-C with a simulated interface) except item 7 and
+the live-observation check, which use captures from the live game on the Windows-on-ARM laptop.
+
+## Summary for the group
+
+- **H2 works on Trackmania (A01).** Training with an action delay drawn per episode from 0–300 ms, plus the 8-step
+  commanded history, keeps the finish rate at 0.87–1.00 from 100 to 300 ms. The nominal policies fall to 0.17 at 300 ms,
+  and the CIs separate from 150 ms on. The price is at 0 ms: finish 0.92 vs 0.98 (CIs overlap) and races about 6%
+  slower. That is the same conservatism as the drone's Exp 4b.
+- **The H1 track contrast was noise.** With 30 episodes per policy and CIs, A01 and A02 lose the same amount up to
+  200 ms (both 0.84 at 100 ms). They separate only at 300 ms: A01 0.17 [0.00, 0.32] vs A02 0.73 [0.60, 0.87]. The earlier
+  "A01 0.92 vs A02 0.81 at 100 ms" came from 8 episodes and a mixed set of policies.
+- **"Nearly lossless to 100 ms" no longer holds.** With all six policies on one recipe and 30 episodes per cell, the
+  finish rate at 100 ms is 0.84 on both tracks, mostly from one weak seed per track. Race time rises by under 10% up
+  to 100 ms.
+- **The ARM physics gap is small and grows with contact.** The live game on this laptop matches TMNF-C bit for bit
+  for the first 2–3 s of a drive. On a smooth drive the position error stays under 9 cm over 12 s. After a wall contact
+  it passes 1 m within 2 s of the contact and reaches 37 m. The drone's L2F → PyBullet gap is 0.83 m at 1 s.
+- **The live-game observation path is ready.** Building the policy observation from TMInterface game state, with
+  TMNF-C's own route tracker called through ctypes, reproduces TMNF-C's observation within 2e-5 on every feature of a
+  real game capture. The paused-lockstep client (`tm_sim/live_lockstep.py`) is written but not yet run.
+
+## Item 3: one recipe for all six seeds
+
+A01 s0, A01 s2 and A02 s0 were retrained with the 2 cm stuck rule (fast trainer, 20M decisions, recipe v1), so all six
+nominal policies now share one recipe (`tm_sim/runs/round3_queue.sh`).
+
+| Run | First finishing evaluation | Evaluations that finished | Best greedy (step) | Sampled finish of best |
+| --- | --- | --- | --- | --- |
+| A01 s0 | 9M (11M at 1 mm) | 11 / 20 | 25.15 s (20M) | 10 / 10 |
+| A01 s2 | 1M (12M at 1 mm) | 14 / 20 | 24.85 s (20M) | 10 / 10 |
+| A02 s0 | 2M (3M at 1 mm) | 19 / 20 | 15.84 s (19M) | 10 / 10 |
+
+The final times are about the same as with the 1 mm rule (24.99 s, 24.84 s, 15.90 s); the 2 cm rule mainly makes
+learning start earlier.
+
+## Item 2: gap ladder with one policy per seed
+
+`tm_sim/summarize_exp2.py` now uses exactly the six 2 cm policies, three per track (the old set counted A02 seed 0 twice;
+it is kept as `results/tm_sim/exp2_summary_mixed_recipes.json`). Sampled finish rate over 8 episodes.
+
+| Condition | A01 finish (mean / worst of 3) | A01 time cost | A02 finish (mean / worst of 3) | A02 time cost |
+| --- | --- | --- | --- | --- |
+| none | 1.00 / 1.00 | +0% | 1.00 / 1.00 | +0% |
+| action delay 50 ms | 1.00 / 1.00 | +2% | 1.00 / 1.00 | +2% |
+| 100 ms | 0.75 / 0.38 | +7% | 0.83 / 0.50 | +3% |
+| 150 ms | 0.79 / 0.75 | +23% | 0.75 / 0.50 | +14% |
+| 200 ms | 0.46 / 0.25 | +41% | 0.71 / 0.50 | +18% |
+| 300 ms | 0.25 / 0.00 | +61% | 0.71 / 0.62 | +44% |
+| jitter (50 ms + up to 30 ms) | 0.88 / 0.75 | +5% | 0.92 / 0.88 | +3% |
+| input loss 20% | 0.79 / 0.62 | +7% | 0.92 / 0.75 | +9% |
+| obs delay 100 ms | 0.92 / 0.88 | +7% | 0.79 / 0.38 | +3% |
+| obs dropout 30% | 0.92 / 0.75 | +2% | 1.00 / 1.00 | +4% |
+| guessed live-game combination | 1.00 / 1.00 | +7% | 0.83 / 0.62 | +2% |
+
+Full table: `results/tm_sim/logs/summarize_exp2.txt`. At 8 episodes per policy these rows are noisy; the cited delay
+cells are measured properly in item 4.
+
+## Item 4: the cited delay cells with confidence intervals (TM Exp 3)
+
+`tm_sim/exp3_delay_cells.py`: 30 sampled episodes per policy and delay, 3 seeds, evaluated on the per-env stack with
+the lenient 1 mm stuck rule (as in Exp 2 and closer to the live game). Sampled, not greedy: a greedy run is one
+deterministic trajectory and flips on small timing changes on A01. 95% CIs are a two-level bootstrap (seeds, then
+episodes within seed; `tm_sim/summarize_exp3.py`).
+
+| Finish rate [95% CI] | 0 ms | 100 ms | 150 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- |
+| A01 nominal | 0.98 [0.92, 1.00] | 0.84 [0.67, 0.98] | 0.67 [0.46, 0.92] | 0.56 [0.29, 0.86] | 0.17 [0.00, 0.32] |
+| A02 nominal | 1.00 [1.00, 1.00] | 0.84 [0.56, 1.00] | 0.76 [0.43, 0.98] | 0.72 [0.53, 0.92] | 0.73 [0.60, 0.87] |
+
+| Race time of finished runs (s) | 0 ms | 100 ms | 150 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- |
+| A01 nominal | 26.61 | 28.78 | 32.35 | 37.07 | 46.15 |
+| A02 nominal | 17.23 | 18.44 | 19.78 | 20.00 | 25.27 |
+
+Per seed, most of the loss comes from one policy per track: A01 s0 (0.67 at 100 ms) and A02 s0 (0.53 at 100 ms) vs
+0.90–1.00 for the others. Seed-to-seed variation is as large as the track difference, which is why the CIs are wide.
+
+## Item 5: H2 on A01 (latency randomization + action history)
+
+`--train-delay-ticks 0 30`: each training episode draws an action delay d ~ U{0..30} ticks (0–300 ms); the policy
+sees the 8-step commanded history but not d. Same recipe and budget as the nominal seeds (2 cm, 20M decisions, 3
+seeds). The fast trainer gained per-tick delay for this (`tm_sim/fast_vec.py`). Tests check it against
+`InterfaceGapWrapper` at 30 and 130 ms, through episode ends inside a hold. Training ran at about 9–11k decisions/s.
+
+| Finish rate [95% CI] | 0 ms | 100 ms | 150 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- |
+| A01 nominal | 0.98 [0.92, 1.00] | 0.84 [0.67, 0.98] | 0.67 [0.46, 0.92] | 0.56 [0.29, 0.86] | 0.17 [0.00, 0.32] |
+| **A01 latency DR** | 0.92 [0.77, 1.00] | **1.00** [1.00, 1.00] | **0.99** [0.96, 1.00] | **0.96** [0.88, 1.00] | **0.87** [0.76, 0.97] |
+
+| Race time of finished runs (s) [95% CI] | 0 ms | 100 ms | 150 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- |
+| A01 nominal | 26.61 [25.15, 29.19] | 28.78 [26.82, 31.11] | 32.35 [30.25, 33.49] | 37.07 [32.82, 39.73] | 46.15 [40.29, 50.86] |
+| A01 latency DR | 28.25 [27.69, 28.82] | 27.53 [26.84, 28.18] | 27.41 [26.88, 27.95] | 27.39 [27.21, 27.60] | 28.87 [28.11, 29.86] |
+
+- **Gain:** from 150 ms on, the CIs do not overlap; at 300 ms the finish rate goes from 0.17 to 0.87, and the DR
+  policies race at a nearly constant 27.4–28.9 s at every delay, where nominal slows from 26.6 to 46.2 s.
+- **Cost at 0 ms:** finish 0.92 vs 0.98 (one DR seed finishes 0.77 at 0 ms, the other two 1.00), and races are 1.6 s
+  (6%) slower. The DR policy is tuned for the average delay it trained on, and with no delay it is slightly too early.
+  This matches the drone (Exp 4b: latency-randomized students give up some d = 0 performance).
+- **Checkpoint choice:** both arms use each run's best checkpoint by greedy race time at 0 ms, which if anything
+  favours the nominal arm at 0 ms.
+- **Still running:** the Theorem 2.2 ablation (same DR, but only a_{t-1} in the observation, `_h2dr30_h1`). Its
+  result will be added here.
+
+Drone comparison (Exp 30): latency-only DR is also the drone's best target-agnostic method (target clean completion
+0.80 vs 0.49 nominal). H2's latency half now holds on both platforms. The dynamics-DR half needs a nonzero physics
+gap on Trackmania, which only the ARM live game has.
+
+## Item 7: the ARM physics gap over a trajectory
+
+`tm_sim/analysis/arm_physics_gap.py` replays the two A01 reference drives captured from the live game on this laptop
+through TMNF-C, open loop with the same per-tick inputs, from the same start. It reports |p_game − p_TMNF-C|.
+
+| Drive (12–14 s, ~30 km/h mean) | Bit-identical positions until | > 1 mm | > 1 cm | > 10 cm | > 1 m | Max |
+| --- | --- | --- | --- | --- | --- | --- |
+| mixed (steering, braking, no wall) | ~2 s | 4.6 s | 6.1 s | never | never | 0.09 m |
+| wall contact | ~3 s | 3.3 s | 3.4 s | 3.7 s | 5.0 s | 37 m |
+
+For comparison, the drone's open-loop gap (Exp 1, L2F → PyBullet) is 0.21 m at 0.5 s, 0.83 m at 1 s and 4.8 m at 3 s.
+Positions agree exactly even though internal wheel state already differs at tick 1 (the earlier finding). Smooth
+driving damps the rounding difference; contact amplifies it, as expected of a chaotic collision response. So the ARM
+target is a "middle level" of Δf: small during closed-loop driving, but large in any policy that touches walls. For
+H4, a residual model on the ARM target has a real but contact-dominated signal to learn.
+
+## Item 6 (prepared): live-game observation from game state
+
+`code/tmnf/live.py` builds the policy observation from TMInterface's `SimStateData`:
+
+- The vehicle block (attitude, velocities, wheels, engine) is read directly from the game state.
+- The route block (progress, lateral offset, half-width, centerline lookahead) comes from TMNF-C's own
+  `TmnfRace_Reset`/`TmnfRace_Step`, called through ctypes on the game's car transform.
+
+Trigger contacts only gate checkpoints and the finish, which the game reports itself.
+
+Checks:
+
+- `tm_sim/analysis/live_obs_from_capture.py` builds the observation from the bytes of a real game capture over the
+  ticks where game and TMNF-C positions are identical. It compares the result with TMNF-C's native observation.
+  - The maximum difference over all 61 features is 2e-5 (damper), 1.4e-5 (centerline) and below 5e-6 elsewhere.
+  - Progress, lateral offset and half-width are exact.
+  - It also confirmed the field mapping: engine rpm is `clamped_rpm`, not `actual_rpm`; wheel speed is
+    `real_time_state.field_108`; the quaternion order is the same as TMNF-C's.
+- `test_live_route_tracker_matches_native_env`: the tracker reproduces the native race block exactly over a 15 s drive.
+
+The paused-lockstep client `tm_sim/live_lockstep.py` and its launcher `tm_sim/runs/live_rung_a.sh` run the same policy
+greedily in TMNF-C and then in the live game. They report both race times, the first decision where the two runs
+differ, and the position gap. Not run yet.
+
+## Also in this round
+
+- **Merged `codex/report-audit-repairs`** (audited drone report, Exp 31/32, theory repair; no conflicts). Its tests pass
+  on Linux too. Note for the report: the audit withdrew the general Theorem 1.2 return-gap bound
+  (`docs/THEORY_BOUND_REPAIR.md`). `TRACKMANIA_VS_DRONE.md` cited it in its theory check; that paragraph is now
+  marked accordingly.
+- **Drone sims on Linux/ARM:** `code/tools/setup_drone_sims_linux.sh` installs l2f, gym-pybullet-drones, PyBullet and
+  MuJoCo into a uv venv on this laptop (pinned commits as in `setup_sims.sh`).
+- **Operational lessons:**
+  - Three fast-trainer runs plus a drone evaluation exceeded WSL's 7.7 GB and the kernel OOM killer stopped a run.
+    The drone evaluation leaks a PyBullet client per episode; Exp 4c now closes them.
+  - Background jobs in WSL are stopped when no `wsl.exe` client is attached (the distro is shut down), so long runs
+    now go through a held session (`tm_sim/runs/round3_all.sh`).
+  - Runs resumed from their per-evaluation checkpoints (`--resume`); the laptop also slept for about 10 hours mid-run.
+
+## Still running or not started
+
+- Item 1: drone students on the Trackmania delay grid (`real_sim/exp4c_delay_grid_vs_tm.py`), running. The
+  like-for-like drone policy for our nominal Trackmania policies is Exp 4b's `nominal_d0_buffer16` (trained at d = 0,
+  16-step buffer, evaluated at every d). That student crashed 1.00 at 120 ms in the source. The fixed-d `buffer16` was
+  trained at each test delay.
+- Item 5 ablation (a_{t-1} only), running.
+- Item 6: run the live client. Item 8 (live real time) and item 9 (H3, H4) not started.

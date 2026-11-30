@@ -1,0 +1,3209 @@
+{
+  "args": {
+    "models": [
+      "results/tm_sim/exp1_a02_s0_fast20m_eps02_best.zip",
+      "results/tm_sim/exp1_a02_s1_fast20m_eps02_best.zip",
+      "results/tm_sim/exp1_a02_s2_fast20m_eps02_best.zip"
+    ],
+    "track": "a02",
+    "name": "a02_nominal",
+    "delays_ms": [
+      0,
+      100,
+      150,
+      200,
+      300
+    ],
+    "episodes": 30,
+    "workers": 2,
+    "stuck_epsilon": 0.001
+  },
+  "results": {
+    "exp1_a02_s0_fast20m_eps02_best.zip": {
+      "0": [
+        {
+          "finished": true,
+          "race_s": 16.02,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 321
+        },
+        {
+          "finished": true,
+          "race_s": 16.49,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 330
+        },
+        {
+          "finished": true,
+          "race_s": 15.91,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 319
+        },
+        {
+          "finished": true,
+          "race_s": 15.95,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 319
+        },
+        {
+          "finished": true,
+          "race_s": 16.15,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 323
+        },
+        {
+          "finished": true,
+          "race_s": 16.02,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 321
+        },
+        {
+          "finished": true,
+          "race_s": 16.1,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 322
+        },
+        {
+          "finished": true,
+          "race_s": 15.96,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 320
+        },
+        {
+          "finished": true,
+          "race_s": 15.93,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 319
+        },
+        {
+          "finished": true,
+          "race_s": 16.07,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 322
+        },
+        {
+          "finished": true,
+          "race_s": 16.13,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 323
+        },
+        {
+          "finished": true,
+          "race_s": 15.85,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 317
+        },
+        {
+          "finished": true,
+          "race_s": 16.18,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 324
+        },
+        {
+          "finished": true,
+          "race_s": 15.96,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 320
+        },
+        {
+          "finished": true,
+          "race_s": 15.92,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 319
+        },
+        {
+          "finished": true,
+          "race_s": 16.28,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 326
+        },
+        {
+          "finished": true,
+          "race_s": 16.18,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 324
+        },
+        {
+          "finished": true,
+          "race_s": 15.89,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 318
+        },
+        {
+          "finished": true,
+          "race_s": 17.26,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 346
+        },
+        {
+          "finished": true,
+          "race_s": 15.96,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 320
+        },
+        {
+          "finished": true,
+          "race_s": 16.45,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 329
+        },
+        {
+          "finished": true,
+          "race_s": 16.11,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 323
+        },
+        {
+          "finished": true,
+          "race_s": 15.99,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 320
+        },
+        {
+          "finished": true,
+          "race_s": 15.94,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 319
+        },
+        {
+          "finished": true,
+          "race_s": 16.91,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 339
+        },
+        {
+          "finished": true,
+          "race_s": 15.94,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 319
+        },
+        {
+          "finished": true,
+          "race_s": 16.06,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 322
+        },
+        {
+          "finished": true,
+          "race_s": 15.9,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 318
+        },
+        {
+          "finished": true,
+          "race_s": 15.97,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 320
+        },
+        {
+          "finished": true,
+          "race_s": 17.15,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 343
+        }
+      ],
+      "100": [
+        {
+          "finished": true,
+          "race_s": 16.87,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 338
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.906016005911622,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.7859753247990551,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.827483995629655,
+          "termination": "stuck",
+          "policy_steps": 629
+        },
+        {
+          "finished": true,
+          "race_s": 16.17,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 324
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9059099803856361,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 17.33,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 347
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8391473769865538,
+          "termination": "stuck",
+          "policy_steps": 391
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8465841464525787,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 17.65,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 353
+        },
+        {
+          "finished": true,
+          "race_s": 16.26,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 326
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.877352266620003,
+          "termination": "stuck",
+          "policy_steps": 544
+        },
+        {
+          "finished": true,
+          "race_s": 22.26,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 446
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9097866148472583,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 16.69,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 334
+        },
+        {
+          "finished": true,
+          "race_s": 17.34,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 347
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8275123838029413,
+          "termination": "stuck",
+          "policy_steps": 388
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8245786524808002,
+          "termination": "stuck",
+          "policy_steps": 473
+        },
+        {
+          "finished": true,
+          "race_s": 23.75,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 475
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8408075116253513,
+          "termination": "stuck",
+          "policy_steps": 425
+        },
+        {
+          "finished": true,
+          "race_s": 16.21,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 325
+        },
+        {
+          "finished": true,
+          "race_s": 16.59,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 332
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8469236575351137,
+          "termination": "stuck",
+          "policy_steps": 462
+        },
+        {
+          "finished": true,
+          "race_s": 17.58,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 352
+        },
+        {
+          "finished": true,
+          "race_s": 16.2,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 324
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.3943625532466428,
+          "termination": "stuck",
+          "policy_steps": 387
+        },
+        {
+          "finished": true,
+          "race_s": 16.58,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 332
+        },
+        {
+          "finished": true,
+          "race_s": 16.61,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 333
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8087167606570888,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 16.23,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 325
+        }
+      ],
+      "150": [
+        {
+          "finished": true,
+          "race_s": 16.43,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 329
+        },
+        {
+          "finished": true,
+          "race_s": 19.06,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 382
+        },
+        {
+          "finished": true,
+          "race_s": 24.48,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 490
+        },
+        {
+          "finished": true,
+          "race_s": 22.14,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 443
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8203304627107365,
+          "termination": "stuck",
+          "policy_steps": 391
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8302646028655853,
+          "termination": "stuck",
+          "policy_steps": 389
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8203450869212173,
+          "termination": "stuck",
+          "policy_steps": 397
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8467055130621083,
+          "termination": "stuck",
+          "policy_steps": 561
+        },
+        {
+          "finished": true,
+          "race_s": 18.43,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 369
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8388291570339835,
+          "termination": "stuck",
+          "policy_steps": 393
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8330976852097115,
+          "termination": "stuck",
+          "policy_steps": 404
+        },
+        {
+          "finished": true,
+          "race_s": 16.9,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 338
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8401684192898784,
+          "termination": "stuck",
+          "policy_steps": 470
+        },
+        {
+          "finished": true,
+          "race_s": 17.02,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 341
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8222883864198147,
+          "termination": "stuck",
+          "policy_steps": 396
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8438680577922991,
+          "termination": "stuck",
+          "policy_steps": 404
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8415960719944147,
+          "termination": "stuck",
+          "policy_steps": 393
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.892509257161078,
+          "termination": "stuck",
+          "policy_steps": 480
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8240437934886563,
+          "termination": "stuck",
+          "policy_steps": 436
+        },
+        {
+          "finished": true,
+          "race_s": 19.55,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 391
+        },
+        {
+          "finished": true,
+          "race_s": 16.98,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 340
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8264891191931221,
+          "termination": "stuck",
+          "policy_steps": 408
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8562255873358925,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 18.07,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 362
+        },
+        {
+          "finished": true,
+          "race_s": 20.48,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 410
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8067751816538419,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 18.63,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 373
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8284030985834516,
+          "termination": "stuck",
+          "policy_steps": 400
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8263911226454393,
+          "termination": "stuck",
+          "policy_steps": 421
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8203746937787103,
+          "termination": "stuck",
+          "policy_steps": 397
+        }
+      ],
+      "200": [
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8262815844414458,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 18.04,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 361
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8339027336592191,
+          "termination": "stuck",
+          "policy_steps": 397
+        },
+        {
+          "finished": true,
+          "race_s": 19.54,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 391
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8230465513710161,
+          "termination": "stuck",
+          "policy_steps": 393
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.3889067549586647,
+          "termination": "stuck",
+          "policy_steps": 416
+        },
+        {
+          "finished": true,
+          "race_s": 16.86,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 338
+        },
+        {
+          "finished": true,
+          "race_s": 17.12,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 343
+        },
+        {
+          "finished": true,
+          "race_s": 17.23,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 345
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8338437350061518,
+          "termination": "stuck",
+          "policy_steps": 402
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.7842063688293269,
+          "termination": "stuck",
+          "policy_steps": 489
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9250778757129929,
+          "termination": "stuck",
+          "policy_steps": 630
+        },
+        {
+          "finished": true,
+          "race_s": 17.15,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 343
+        },
+        {
+          "finished": true,
+          "race_s": 19.66,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 394
+        },
+        {
+          "finished": true,
+          "race_s": 17.14,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 343
+        },
+        {
+          "finished": true,
+          "race_s": 16.98,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 340
+        },
+        {
+          "finished": true,
+          "race_s": 20.25,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 405
+        },
+        {
+          "finished": true,
+          "race_s": 17.25,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 345
+        },
+        {
+          "finished": true,
+          "race_s": 20.62,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 413
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8435719892173689,
+          "termination": "stuck",
+          "policy_steps": 426
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9055530492876755,
+          "termination": "stuck",
+          "policy_steps": 500
+        },
+        {
+          "finished": true,
+          "race_s": 16.68,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 334
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.3803138126169802,
+          "termination": "stuck",
+          "policy_steps": 339
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.393069385928685,
+          "termination": "stuck",
+          "policy_steps": 389
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.3578155401018433,
+          "termination": "stuck",
+          "policy_steps": 314
+        },
+        {
+          "finished": true,
+          "race_s": 18.75,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 375
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.38025269918837784,
+          "termination": "stuck",
+          "policy_steps": 413
+        },
+        {
+          "finished": true,
+          "race_s": 19.22,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 385
+        },
+        {
+          "finished": true,
+          "race_s": 17.09,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 342
+        },
+        {
+          "finished": true,
+          "race_s": 17.11,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 343
+        }
+      ],
+      "300": [
+        {
+          "finished": true,
+          "race_s": 22.65,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 453
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.3651781848931762,
+          "termination": "stuck",
+          "policy_steps": 439
+        },
+        {
+          "finished": true,
+          "race_s": 32.96,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 660
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.3790233335730079,
+          "termination": "stuck",
+          "policy_steps": 484
+        },
+        {
+          "finished": true,
+          "race_s": 21.4,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 428
+        },
+        {
+          "finished": true,
+          "race_s": 26.3,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 526
+        },
+        {
+          "finished": true,
+          "race_s": 20.32,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 407
+        },
+        {
+          "finished": true,
+          "race_s": 26.68,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 534
+        },
+        {
+          "finished": true,
+          "race_s": 23.2,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 464
+        },
+        {
+          "finished": true,
+          "race_s": 28.51,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 571
+        },
+        {
+          "finished": true,
+          "race_s": 20.51,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 411
+        },
+        {
+          "finished": true,
+          "race_s": 22.97,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 460
+        },
+        {
+          "finished": true,
+          "race_s": 19.53,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 391
+        },
+        {
+          "finished": true,
+          "race_s": 22.54,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 451
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9372128161705917,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 21.03,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 421
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8458869873990204,
+          "termination": "stuck",
+          "policy_steps": 436
+        },
+        {
+          "finished": true,
+          "race_s": 21.14,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 423
+        },
+        {
+          "finished": true,
+          "race_s": 27.71,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 555
+        },
+        {
+          "finished": true,
+          "race_s": 18.78,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 376
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8194977429610055,
+          "termination": "stuck",
+          "policy_steps": 450
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8472578637569841,
+          "termination": "stuck",
+          "policy_steps": 488
+        },
+        {
+          "finished": true,
+          "race_s": 19.78,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 396
+        },
+        {
+          "finished": true,
+          "race_s": 26.85,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 537
+        },
+        {
+          "finished": true,
+          "race_s": 27.98,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 560
+        },
+        {
+          "finished": true,
+          "race_s": 18.97,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 380
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8340632415379766,
+          "termination": "stuck",
+          "policy_steps": 419
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8465502383567091,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 24.97,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 500
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9409011280786204,
+          "termination": "stuck",
+          "policy_steps": 619
+        }
+      ]
+    },
+    "exp1_a02_s1_fast20m_eps02_best.zip": {
+      "0": [
+        {
+          "finished": true,
+          "race_s": 16.07,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 322
+        },
+        {
+          "finished": true,
+          "race_s": 16.15,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 323
+        },
+        {
+          "finished": true,
+          "race_s": 17.08,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 342
+        },
+        {
+          "finished": true,
+          "race_s": 16.02,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 321
+        },
+        {
+          "finished": true,
+          "race_s": 16.02,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 321
+        },
+        {
+          "finished": true,
+          "race_s": 16.53,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 331
+        },
+        {
+          "finished": true,
+          "race_s": 15.93,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 319
+        },
+        {
+          "finished": true,
+          "race_s": 16.18,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 324
+        },
+        {
+          "finished": true,
+          "race_s": 16.02,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 321
+        },
+        {
+          "finished": true,
+          "race_s": 16.0,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 320
+        },
+        {
+          "finished": true,
+          "race_s": 16.2,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 324
+        },
+        {
+          "finished": true,
+          "race_s": 15.93,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 319
+        },
+        {
+          "finished": true,
+          "race_s": 15.89,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 318
+        },
+        {
+          "finished": true,
+          "race_s": 16.16,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 324
+        },
+        {
+          "finished": true,
+          "race_s": 16.12,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 323
+        },
+        {
+          "finished": true,
+          "race_s": 16.26,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 326
+        },
+        {
+          "finished": true,
+          "race_s": 16.01,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 321
+        },
+        {
+          "finished": true,
+          "race_s": 16.13,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 323
+        },
+        {
+          "finished": true,
+          "race_s": 16.1,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 322
+        },
+        {
+          "finished": true,
+          "race_s": 16.13,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 323
+        },
+        {
+          "finished": true,
+          "race_s": 16.14,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 323
+        },
+        {
+          "finished": true,
+          "race_s": 16.02,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 321
+        },
+        {
+          "finished": true,
+          "race_s": 16.06,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 322
+        },
+        {
+          "finished": true,
+          "race_s": 15.88,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 318
+        },
+        {
+          "finished": true,
+          "race_s": 15.99,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 320
+        },
+        {
+          "finished": true,
+          "race_s": 15.91,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 319
+        },
+        {
+          "finished": true,
+          "race_s": 16.04,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 321
+        },
+        {
+          "finished": true,
+          "race_s": 15.96,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 320
+        },
+        {
+          "finished": true,
+          "race_s": 16.52,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 331
+        },
+        {
+          "finished": true,
+          "race_s": 15.99,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 320
+        }
+      ],
+      "100": [
+        {
+          "finished": true,
+          "race_s": 16.39,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 328
+        },
+        {
+          "finished": true,
+          "race_s": 16.41,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 329
+        },
+        {
+          "finished": true,
+          "race_s": 16.73,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 335
+        },
+        {
+          "finished": true,
+          "race_s": 16.95,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 339
+        },
+        {
+          "finished": true,
+          "race_s": 16.26,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 326
+        },
+        {
+          "finished": true,
+          "race_s": 16.12,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 323
+        },
+        {
+          "finished": true,
+          "race_s": 16.35,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 327
+        },
+        {
+          "finished": true,
+          "race_s": 16.48,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 330
+        },
+        {
+          "finished": true,
+          "race_s": 16.1,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 322
+        },
+        {
+          "finished": true,
+          "race_s": 16.32,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 327
+        },
+        {
+          "finished": true,
+          "race_s": 16.28,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 326
+        },
+        {
+          "finished": true,
+          "race_s": 16.2,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 324
+        },
+        {
+          "finished": true,
+          "race_s": 18.42,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 369
+        },
+        {
+          "finished": true,
+          "race_s": 16.2,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 324
+        },
+        {
+          "finished": true,
+          "race_s": 16.31,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 327
+        },
+        {
+          "finished": true,
+          "race_s": 16.31,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 327
+        },
+        {
+          "finished": true,
+          "race_s": 16.26,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 326
+        },
+        {
+          "finished": true,
+          "race_s": 16.23,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 325
+        },
+        {
+          "finished": true,
+          "race_s": 16.61,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 333
+        },
+        {
+          "finished": true,
+          "race_s": 16.21,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 325
+        },
+        {
+          "finished": true,
+          "race_s": 16.06,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 322
+        },
+        {
+          "finished": true,
+          "race_s": 16.46,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 330
+        },
+        {
+          "finished": true,
+          "race_s": 16.19,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 324
+        },
+        {
+          "finished": true,
+          "race_s": 16.4,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 328
+        },
+        {
+          "finished": true,
+          "race_s": 16.4,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 328
+        },
+        {
+          "finished": true,
+          "race_s": 16.89,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 338
+        },
+        {
+          "finished": true,
+          "race_s": 16.29,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 326
+        },
+        {
+          "finished": true,
+          "race_s": 16.15,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 323
+        },
+        {
+          "finished": true,
+          "race_s": 16.87,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 338
+        },
+        {
+          "finished": true,
+          "race_s": 16.37,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 328
+        }
+      ],
+      "150": [
+        {
+          "finished": true,
+          "race_s": 16.7,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 334
+        },
+        {
+          "finished": true,
+          "race_s": 17.66,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 354
+        },
+        {
+          "finished": true,
+          "race_s": 16.84,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 337
+        },
+        {
+          "finished": true,
+          "race_s": 16.44,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 329
+        },
+        {
+          "finished": true,
+          "race_s": 16.93,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 339
+        },
+        {
+          "finished": true,
+          "race_s": 16.58,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 332
+        },
+        {
+          "finished": true,
+          "race_s": 16.78,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 336
+        },
+        {
+          "finished": true,
+          "race_s": 16.5,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 330
+        },
+        {
+          "finished": true,
+          "race_s": 16.6,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 332
+        },
+        {
+          "finished": true,
+          "race_s": 17.49,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 350
+        },
+        {
+          "finished": true,
+          "race_s": 16.72,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 335
+        },
+        {
+          "finished": true,
+          "race_s": 16.5,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 330
+        },
+        {
+          "finished": true,
+          "race_s": 20.9,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 418
+        },
+        {
+          "finished": true,
+          "race_s": 16.91,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 339
+        },
+        {
+          "finished": true,
+          "race_s": 17.38,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 348
+        },
+        {
+          "finished": true,
+          "race_s": 16.64,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 333
+        },
+        {
+          "finished": true,
+          "race_s": 17.77,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 356
+        },
+        {
+          "finished": true,
+          "race_s": 16.81,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 337
+        },
+        {
+          "finished": true,
+          "race_s": 16.51,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 331
+        },
+        {
+          "finished": true,
+          "race_s": 16.98,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 340
+        },
+        {
+          "finished": true,
+          "race_s": 16.74,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 335
+        },
+        {
+          "finished": true,
+          "race_s": 16.9,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 338
+        },
+        {
+          "finished": true,
+          "race_s": 16.51,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 331
+        },
+        {
+          "finished": true,
+          "race_s": 16.76,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 336
+        },
+        {
+          "finished": true,
+          "race_s": 16.55,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 331
+        },
+        {
+          "finished": true,
+          "race_s": 16.55,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 331
+        },
+        {
+          "finished": true,
+          "race_s": 16.57,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 332
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.5284871734562551,
+          "termination": "stuck",
+          "policy_steps": 420
+        },
+        {
+          "finished": true,
+          "race_s": 17.55,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 351
+        },
+        {
+          "finished": true,
+          "race_s": 16.52,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 331
+        }
+      ],
+      "200": [
+        {
+          "finished": true,
+          "race_s": 17.19,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 344
+        },
+        {
+          "finished": true,
+          "race_s": 19.78,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 396
+        },
+        {
+          "finished": true,
+          "race_s": 17.63,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 353
+        },
+        {
+          "finished": true,
+          "race_s": 17.3,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 346
+        },
+        {
+          "finished": true,
+          "race_s": 18.77,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 376
+        },
+        {
+          "finished": true,
+          "race_s": 17.08,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 342
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.4078104467187322,
+          "termination": "stuck",
+          "policy_steps": 432
+        },
+        {
+          "finished": true,
+          "race_s": 17.2,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 344
+        },
+        {
+          "finished": true,
+          "race_s": 17.01,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 341
+        },
+        {
+          "finished": true,
+          "race_s": 16.96,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 340
+        },
+        {
+          "finished": true,
+          "race_s": 17.54,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 351
+        },
+        {
+          "finished": true,
+          "race_s": 16.9,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 338
+        },
+        {
+          "finished": true,
+          "race_s": 17.08,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 342
+        },
+        {
+          "finished": true,
+          "race_s": 17.87,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 358
+        },
+        {
+          "finished": true,
+          "race_s": 17.38,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 348
+        },
+        {
+          "finished": true,
+          "race_s": 17.16,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 344
+        },
+        {
+          "finished": true,
+          "race_s": 17.26,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 346
+        },
+        {
+          "finished": true,
+          "race_s": 17.07,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 342
+        },
+        {
+          "finished": true,
+          "race_s": 19.86,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 398
+        },
+        {
+          "finished": true,
+          "race_s": 17.77,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 356
+        },
+        {
+          "finished": true,
+          "race_s": 16.95,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 339
+        },
+        {
+          "finished": true,
+          "race_s": 18.82,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 377
+        },
+        {
+          "finished": true,
+          "race_s": 17.65,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 353
+        },
+        {
+          "finished": true,
+          "race_s": 17.04,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 341
+        },
+        {
+          "finished": true,
+          "race_s": 17.27,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 346
+        },
+        {
+          "finished": true,
+          "race_s": 17.3,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 346
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8486656590776811,
+          "termination": "stuck",
+          "policy_steps": 505
+        },
+        {
+          "finished": true,
+          "race_s": 18.45,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 369
+        },
+        {
+          "finished": true,
+          "race_s": 17.61,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 353
+        },
+        {
+          "finished": true,
+          "race_s": 17.34,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 347
+        }
+      ],
+      "300": [
+        {
+          "finished": true,
+          "race_s": 21.78,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 436
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8057177221989278,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 26.68,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 534
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.847601747765202,
+          "termination": "stuck",
+          "policy_steps": 639
+        },
+        {
+          "finished": true,
+          "race_s": 22.86,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 458
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.19645436733765748,
+          "termination": "stuck",
+          "policy_steps": 365
+        },
+        {
+          "finished": true,
+          "race_s": 24.57,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 492
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.1957625669102434,
+          "termination": "stuck",
+          "policy_steps": 266
+        },
+        {
+          "finished": true,
+          "race_s": 22.82,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 457
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8319764240522096,
+          "termination": "stuck",
+          "policy_steps": 587
+        },
+        {
+          "finished": true,
+          "race_s": 21.93,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 439
+        },
+        {
+          "finished": true,
+          "race_s": 21.58,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 432
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.1894049064656287,
+          "termination": "stuck",
+          "policy_steps": 386
+        },
+        {
+          "finished": true,
+          "race_s": 22.45,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 449
+        },
+        {
+          "finished": true,
+          "race_s": 21.35,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 427
+        },
+        {
+          "finished": true,
+          "race_s": 20.33,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 407
+        },
+        {
+          "finished": true,
+          "race_s": 21.89,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 438
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8270165943927192,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 21.83,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 437
+        },
+        {
+          "finished": true,
+          "race_s": 20.35,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 407
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.18071611819544986,
+          "termination": "stuck",
+          "policy_steps": 295
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9090003484719958,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 27.32,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 547
+        },
+        {
+          "finished": true,
+          "race_s": 19.09,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 382
+        },
+        {
+          "finished": true,
+          "race_s": 22.09,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 442
+        },
+        {
+          "finished": true,
+          "race_s": 21.43,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 429
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.18791538761577412,
+          "termination": "stuck",
+          "policy_steps": 330
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9486650784105003,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 26.35,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 527
+        },
+        {
+          "finished": true,
+          "race_s": 25.25,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 505
+        }
+      ]
+    },
+    "exp1_a02_s2_fast20m_eps02_best.zip": {
+      "0": [
+        {
+          "finished": true,
+          "race_s": 19.31,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 387
+        },
+        {
+          "finished": true,
+          "race_s": 19.74,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 395
+        },
+        {
+          "finished": true,
+          "race_s": 19.31,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 387
+        },
+        {
+          "finished": true,
+          "race_s": 19.76,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 396
+        },
+        {
+          "finished": true,
+          "race_s": 19.41,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 389
+        },
+        {
+          "finished": true,
+          "race_s": 20.71,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 415
+        },
+        {
+          "finished": true,
+          "race_s": 19.29,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 386
+        },
+        {
+          "finished": true,
+          "race_s": 19.42,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 389
+        },
+        {
+          "finished": true,
+          "race_s": 19.35,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 387
+        },
+        {
+          "finished": true,
+          "race_s": 19.34,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 387
+        },
+        {
+          "finished": true,
+          "race_s": 19.36,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 388
+        },
+        {
+          "finished": true,
+          "race_s": 19.29,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 386
+        },
+        {
+          "finished": true,
+          "race_s": 19.3,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 386
+        },
+        {
+          "finished": true,
+          "race_s": 19.26,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 386
+        },
+        {
+          "finished": true,
+          "race_s": 19.36,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 388
+        },
+        {
+          "finished": true,
+          "race_s": 19.31,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 387
+        },
+        {
+          "finished": true,
+          "race_s": 19.32,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 387
+        },
+        {
+          "finished": true,
+          "race_s": 19.25,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 385
+        },
+        {
+          "finished": true,
+          "race_s": 19.33,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 387
+        },
+        {
+          "finished": true,
+          "race_s": 19.3,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 386
+        },
+        {
+          "finished": true,
+          "race_s": 19.84,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 397
+        },
+        {
+          "finished": true,
+          "race_s": 19.51,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 391
+        },
+        {
+          "finished": true,
+          "race_s": 19.24,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 385
+        },
+        {
+          "finished": true,
+          "race_s": 19.43,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 389
+        },
+        {
+          "finished": true,
+          "race_s": 19.32,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 387
+        },
+        {
+          "finished": true,
+          "race_s": 19.22,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 385
+        },
+        {
+          "finished": true,
+          "race_s": 19.45,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 389
+        },
+        {
+          "finished": true,
+          "race_s": 19.22,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 385
+        },
+        {
+          "finished": true,
+          "race_s": 19.81,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 397
+        },
+        {
+          "finished": true,
+          "race_s": 19.23,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 385
+        }
+      ],
+      "100": [
+        {
+          "finished": true,
+          "race_s": 21.18,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 424
+        },
+        {
+          "finished": true,
+          "race_s": 20.22,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 405
+        },
+        {
+          "finished": true,
+          "race_s": 22.05,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 441
+        },
+        {
+          "finished": true,
+          "race_s": 20.25,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 405
+        },
+        {
+          "finished": true,
+          "race_s": 20.81,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 417
+        },
+        {
+          "finished": true,
+          "race_s": 20.2,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 404
+        },
+        {
+          "finished": true,
+          "race_s": 20.63,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 413
+        },
+        {
+          "finished": true,
+          "race_s": 21.06,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 422
+        },
+        {
+          "finished": true,
+          "race_s": 20.42,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 409
+        },
+        {
+          "finished": true,
+          "race_s": 20.27,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 406
+        },
+        {
+          "finished": true,
+          "race_s": 20.12,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 403
+        },
+        {
+          "finished": true,
+          "race_s": 20.72,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 415
+        },
+        {
+          "finished": true,
+          "race_s": 21.62,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 433
+        },
+        {
+          "finished": true,
+          "race_s": 19.89,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 398
+        },
+        {
+          "finished": true,
+          "race_s": 20.46,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 410
+        },
+        {
+          "finished": true,
+          "race_s": 20.7,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 414
+        },
+        {
+          "finished": true,
+          "race_s": 19.9,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 398
+        },
+        {
+          "finished": true,
+          "race_s": 21.57,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 432
+        },
+        {
+          "finished": true,
+          "race_s": 20.92,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 419
+        },
+        {
+          "finished": true,
+          "race_s": 20.13,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 403
+        },
+        {
+          "finished": true,
+          "race_s": 20.58,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 412
+        },
+        {
+          "finished": true,
+          "race_s": 20.87,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 418
+        },
+        {
+          "finished": true,
+          "race_s": 20.09,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 402
+        },
+        {
+          "finished": true,
+          "race_s": 31.15,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 623
+        },
+        {
+          "finished": true,
+          "race_s": 20.06,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 402
+        },
+        {
+          "finished": true,
+          "race_s": 20.11,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 403
+        },
+        {
+          "finished": true,
+          "race_s": 20.24,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 405
+        },
+        {
+          "finished": true,
+          "race_s": 21.04,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 421
+        },
+        {
+          "finished": true,
+          "race_s": 19.95,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 399
+        },
+        {
+          "finished": true,
+          "race_s": 20.31,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 407
+        }
+      ],
+      "150": [
+        {
+          "finished": true,
+          "race_s": 21.21,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 425
+        },
+        {
+          "finished": true,
+          "race_s": 28.03,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 561
+        },
+        {
+          "finished": true,
+          "race_s": 20.61,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 413
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9465503028752846,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9468586299795885,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 29.89,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 598
+        },
+        {
+          "finished": true,
+          "race_s": 27.69,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 554
+        },
+        {
+          "finished": true,
+          "race_s": 29.56,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 592
+        },
+        {
+          "finished": true,
+          "race_s": 24.1,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 482
+        },
+        {
+          "finished": true,
+          "race_s": 21.13,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 423
+        },
+        {
+          "finished": true,
+          "race_s": 21.45,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 429
+        },
+        {
+          "finished": true,
+          "race_s": 21.2,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 424
+        },
+        {
+          "finished": true,
+          "race_s": 21.64,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 433
+        },
+        {
+          "finished": true,
+          "race_s": 21.39,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 428
+        },
+        {
+          "finished": true,
+          "race_s": 21.68,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 434
+        },
+        {
+          "finished": true,
+          "race_s": 22.1,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 442
+        },
+        {
+          "finished": true,
+          "race_s": 22.56,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 452
+        },
+        {
+          "finished": true,
+          "race_s": 20.83,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 417
+        },
+        {
+          "finished": true,
+          "race_s": 21.07,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 422
+        },
+        {
+          "finished": true,
+          "race_s": 20.65,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 413
+        },
+        {
+          "finished": true,
+          "race_s": 31.57,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 632
+        },
+        {
+          "finished": true,
+          "race_s": 20.91,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 419
+        },
+        {
+          "finished": true,
+          "race_s": 20.77,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 416
+        },
+        {
+          "finished": true,
+          "race_s": 22.36,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 448
+        },
+        {
+          "finished": true,
+          "race_s": 21.47,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 430
+        },
+        {
+          "finished": true,
+          "race_s": 21.6,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 432
+        },
+        {
+          "finished": true,
+          "race_s": 21.26,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 426
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9469291702889665,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 21.65,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 433
+        },
+        {
+          "finished": true,
+          "race_s": 26.1,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 522
+        }
+      ],
+      "200": [
+        {
+          "finished": true,
+          "race_s": 23.64,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 473
+        },
+        {
+          "finished": true,
+          "race_s": 22.3,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 446
+        },
+        {
+          "finished": true,
+          "race_s": 22.14,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 443
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.8019784406161352,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 22.66,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 454
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9861678625662579,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9464772535101869,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 22.94,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 459
+        },
+        {
+          "finished": true,
+          "race_s": 24.93,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 499
+        },
+        {
+          "finished": true,
+          "race_s": 23.36,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 468
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.7950068500805515,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 23.02,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 461
+        },
+        {
+          "finished": true,
+          "race_s": 31.41,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 629
+        },
+        {
+          "finished": true,
+          "race_s": 25.04,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 501
+        },
+        {
+          "finished": true,
+          "race_s": 31.11,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 623
+        },
+        {
+          "finished": true,
+          "race_s": 23.1,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 462
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.7813283385441642,
+          "termination": "stuck",
+          "policy_steps": 680
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.7965450446113691,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 23.72,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 475
+        },
+        {
+          "finished": true,
+          "race_s": 22.6,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 452
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9367502179831766,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 22.62,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 453
+        },
+        {
+          "finished": true,
+          "race_s": 28.76,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 576
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.7784462937698498,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9939533190900214,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 21.52,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 431
+        },
+        {
+          "finished": true,
+          "race_s": 22.64,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 453
+        },
+        {
+          "finished": true,
+          "race_s": 31.68,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 634
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.7071187143942591,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 30.72,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 615
+        }
+      ],
+      "300": [
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9422777394210863,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 28.33,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 567
+        },
+        {
+          "finished": true,
+          "race_s": 26.78,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 536
+        },
+        {
+          "finished": true,
+          "race_s": 29.34,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 587
+        },
+        {
+          "finished": true,
+          "race_s": 27.59,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 552
+        },
+        {
+          "finished": true,
+          "race_s": 28.16,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 564
+        },
+        {
+          "finished": true,
+          "race_s": 28.93,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 579
+        },
+        {
+          "finished": true,
+          "race_s": 28.45,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 569
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.6570842005406513,
+          "termination": "stuck",
+          "policy_steps": 516
+        },
+        {
+          "finished": true,
+          "race_s": 25.8,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 516
+        },
+        {
+          "finished": true,
+          "race_s": 27.24,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 545
+        },
+        {
+          "finished": true,
+          "race_s": 26.65,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 533
+        },
+        {
+          "finished": true,
+          "race_s": 31.23,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 625
+        },
+        {
+          "finished": true,
+          "race_s": 28.02,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 561
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.9785314439522473,
+          "termination": "timeout",
+          "policy_steps": 682
+        },
+        {
+          "finished": true,
+          "race_s": 27.51,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 551
+        },
+        {
+          "finished": true,
+          "race_s": 28.95,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 579
+        },
+        {
+          "finished": true,
+          "race_s": 27.37,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 548
+        },
+        {
+          "finished": true,
+          "race_s": 29.52,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 591
+        },
+        {
+          "finished": true,
+          "race_s": 32.06,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 642
+        },
+        {
+          "finished": true,
+          "race_s": 26.94,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 539
+        },
+        {
+          "finished": true,
+          "race_s": 27.29,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 546
+        },
+        {
+          "finished": true,
+          "race_s": 30.11,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 603
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "progress": 0.7870775888203932,
+          "termination": "stuck",
+          "policy_steps": 662
+        },
+        {
+          "finished": true,
+          "race_s": 28.05,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 561
+        },
+        {
+          "finished": true,
+          "race_s": 30.43,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 609
+        },
+        {
+          "finished": true,
+          "race_s": 28.35,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 567
+        },
+        {
+          "finished": true,
+          "race_s": 26.95,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 539
+        },
+        {
+          "finished": true,
+          "race_s": 31.83,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 637
+        },
+        {
+          "finished": true,
+          "race_s": 28.91,
+          "progress": 1.0,
+          "termination": "finish",
+          "policy_steps": 579
+        }
+      ]
+    }
+  }
+}

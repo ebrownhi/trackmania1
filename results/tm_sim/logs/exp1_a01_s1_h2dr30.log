@@ -1,0 +1,21 @@
+[exp1_a01_s1_h2dr30] 1,000,000 steps     80s  greedy    309 m (0.14) stuck     race None  train ret -40.5
+[exp1_a01_s1_h2dr30] 2,000,000 steps    159s  greedy    351 m (0.16) stuck     race None  train ret -34.4
+[exp1_a01_s1_h2dr30] 3,000,000 steps    238s  greedy    622 m (0.28) stuck     race None  train ret -34.3
+[exp1_a01_s1_h2dr30] 4,000,000 steps    316s  greedy   1720 m (0.78) off_track race None  train ret -34.8
+[exp1_a01_s1_h2dr30] 5,000,000 steps    396s  greedy      0 m (0.00) stuck     race None  train ret -38.9
+[exp1_a01_s1_h2dr30] 6,000,000 steps    477s  greedy   1538 m (0.70) stuck     race None  train ret -32.7
+[exp1_a01_s1_h2dr30] 7,000,000 steps    557s  greedy   1250 m (0.57) stuck     race None  train ret -39.2
+[exp1_a01_s1_h2dr30] 8,000,000 steps    640s  greedy   1889 m (0.85) stuck     race None  train ret -29.1
+[exp1_a01_s1_h2dr30] 9,000,000 steps    729s  greedy   1851 m (0.84) stuck     race None  train ret -27.9
+[exp1_a01_s1_h2dr30] 10,000,000 steps    821s  greedy   1884 m (0.85) stuck     race None  train ret -1.8
+[exp1_a01_s1_h2dr30] 11,000,000 steps    916s  greedy   2213 m (1.00) finish    race 36.31  train ret -0.5
+[exp1_a01_s1_h2dr30] 12,000,000 steps   1013s  greedy   1842 m (0.83) stuck     race None  train ret 8.4
+[exp1_a01_s1_h2dr30] 13,000,000 steps   1098s  greedy   2213 m (1.00) finish    race 33.95  train ret 10.1
+[exp1_a01_s1_h2dr30] 14,000,000 steps   1186s  greedy   2213 m (1.00) finish    race 33.87  train ret 10.4
+[exp1_a01_s1_h2dr30] 15,000,000 steps   1327s  greedy   2213 m (1.00) finish    race 28.96  train ret 14.7
+[exp1_a01_s1_h2dr30] 16,000,000 steps   1485s  greedy   2173 m (0.98) stuck     race None  train ret 17.7
+[exp1_a01_s1_h2dr30] 17,000,000 steps   1636s  greedy   2213 m (1.00) finish    race 30.55  train ret 15.5
+[exp1_a01_s1_h2dr30] 18,000,000 steps   1777s  greedy   2213 m (1.00) finish    race 25.88  train ret 20.5
+[exp1_a01_s1_h2dr30] 19,000,000 steps   1930s  greedy   2213 m (1.00) finish    race 28.11  train ret 16.2
+[exp1_a01_s1_h2dr30] 20,000,000 steps   2075s  greedy   2213 m (1.00) finish    race 27.34  train ret 23.0
+[exp1_a01_s1_h2dr30] final {'last': {'greedy': {'progress_m': 2212.947265625, 'progress': 1.0, 'finished': True, 'termination': 'finish', 'ticks': 2774, 'race_s': 27.74, 'return': 23.939206674695015, 'policy_steps': 555, 'action_changes': 180}, 'sampled_finish_rate': 1.0, 'sampled_mean_progress': 1.0}, 'best': {'greedy': {'progress_m': 2212.947265625, 'progress': 1.0, 'finished': True, 'termination': 'finish', 'ticks': 2588, 'race_s': 25.88, 'return': 25.178532473742962, 'policy_steps': 518, 'action_changes': 177}, 'sampled_finish_rate': 0.9, 'sampled_mean_progress': 0.9978804712853775}}

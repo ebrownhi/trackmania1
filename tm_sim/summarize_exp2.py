@@ -17,16 +17,11 @@ import numpy as np
 import common  # noqa: F401
 from common import OUT, save_json
 
-# Fully trained policies only (the 12M A01 s2 checkpoint and the invalid pilot are excluded).
-POLICIES = {
-    "A01 s0": "exp2_exp1_a01_s0_fast20m_best_a01.json",
-    "A01 s1": "exp2_exp1_a01_s1_fast20m_eps02_best_a01.json",
-    "A01 s2": "exp2_exp1_a01_s2_fast20m_best_a01_at20M.json",
-    "A02 s0 (3M)": "exp2_exp1_a02_s0_n12_a02.json",
-    "A02 s0": "exp2_exp1_a02_s0_fast20m_at10M_best_a02.json",
-    "A02 s1": "exp2_exp1_a02_s1_fast20m_eps02_best_a02.json",
-    "A02 s2": "exp2_exp1_a02_s2_fast20m_eps02_best_a02.json",
-}
+# One policy per seed (3 per track), all trained on one recipe: fast trainer, 20M decisions, 2 cm stuck rule.
+POLICIES = {f"{t.upper()} s{s}": f"exp2_exp1_{t}_s{s}_fast20m_eps02_best_{t}.json"
+            for t in ("a01", "a02") for s in range(3)}
+# The earlier mixed set (1 mm and 2 cm rules; A02 seed 0 counted twice, at 3M and at 10M) is kept for reference in
+# results/tm_sim/exp2_summary_mixed_recipes.json.
 
 
 def main():
@@ -47,7 +42,7 @@ def main():
                           "greedy_finish_mean": float(np.mean(greedy)), "n_policies": len(pols)}
         rows[c] = row
     save_json("exp2_summary.json", {"policies": POLICIES, "rows": rows})
-    print("| Condition | A01 sampled finish (mean / worst of 3) | A01 time cost | A02 sampled finish (mean / worst of 4) | A02 time cost |")
+    print("| Condition | A01 sampled finish (mean / worst of 3) | A01 time cost | A02 sampled finish (mean / worst of 3) | A02 time cost |")
     print("| --- | --- | --- | --- | --- |")
     for c, r in rows.items():
         a, b = r["A01"], r["A02"]

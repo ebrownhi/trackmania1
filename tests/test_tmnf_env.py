@@ -213,6 +213,76 @@ def test_fast_batched_env_matches_per_env_stack():
         fast.close()
 
 
+@pytest.mark.parametrize("delay", [3, 13])
+def test_fast_batched_env_delay_matches_interface_gap_wrapper(delay):
+    """fast_vec with a fixed per-tick action delay == per-env stack with InterfaceGapWrapper(action_delay_ticks),
+    through an episode end that falls inside a hold."""
+    pytest.importorskip("stable_baselines3")
+    sys.path.insert(0, str(ROOT / "tm_sim"))
+    from common import HOLD_TICKS
+    from common import make_env as make_tm_env
+    from fast_vec import FastTmnfVecEnv
+
+    slow = make_tm_env("a01", cfg=InterfaceGapConfig(hold_ticks=HOLD_TICKS, action_delay_ticks=delay), seed=0)
+    fast = FastTmnfVecEnv("a01", num_envs=2, thread_count=1, delay_ticks=(delay, delay))
+    try:
+        o_slow, _ = slow.reset(seed=0)
+        o_fast = fast.reset()
+        np.testing.assert_allclose(o_fast[0], o_slow, atol=1e-6)
+        rng = np.random.default_rng(1)
+        ends = 0
+        for _ in range(2500):
+            a = GAS if rng.random() < 0.9 else int(rng.integers(DISCRETE_ACTION_COUNT))
+            o_slow, r_slow, term, trunc, info = slow.step(a)
+            fast.step_async(np.array([a, a]))
+            o_fast, r_fast, done, infos = fast.step_wait()
+            assert bool(done[0]) == (term or trunc)
+            np.testing.assert_allclose(r_fast[0], r_slow, rtol=1e-5, atol=1e-6)
+            if term or trunc:
+                ends += 1
+                assert infos[0]["termination"] == info["termination"]
+                assert infos[0]["episode_ticks"] == info["episode_ticks"]
+                np.testing.assert_allclose(infos[0]["terminal_observation"], o_slow, atol=1e-6)
+                o_slow, _ = slow.reset(seed=0)
+            np.testing.assert_allclose(o_fast[0], o_slow, atol=1e-6)
+        assert ends >= 1
+    finally:
+        slow.close()
+        fast.close()
+
+
+def test_live_route_tracker_matches_native_env():
+    """tmnf.live.RouteTracker (TMNF-C's race tracker on external car positions, the live-game route block) reproduces
+    the native env's progress, lateral offset and half width exactly over a drive. Projection uses only the
+    position; the centerline's car-frame rotation is checked against a game capture by
+    tm_sim/analysis/live_obs_from_capture.py."""
+    from tmnf.env import DEFAULT_TMNF_ROOT, _import_native
+    from tmnf.live import RouteTracker
+
+    native = _import_native(DEFAULT_TMNF_ROOT)
+    env = native.TmnfVectorEnv(1, track="a01", thread_count=1, action_repeat=1, action_space="discrete",
+                               stuck_grace_ticks=100_000, off_track_grace_ticks=100_000)
+    tracker = RouteTracker("a01")
+    try:
+        obs, _ = env.reset(seed=0)
+        eye = np.eye(3)
+        tracker.reset(eye, obs["vehicle"][0, :3])
+        for tick in range(1500):
+            a = GAS if tick < 1200 else GAS_LEFT
+            obs, _, term, trunc, _ = env.step(np.array([a]))
+            if term[0] or trunc[0]:
+                break
+            tracker.step(eye, obs["vehicle"][0, :3])
+            race = obs["race"][0]
+            assert np.float32(tracker.state.unwrapped_progress) == race[4]
+            assert np.float32(tracker.state.lateral_offset) == race[5]
+            assert np.float32(tracker.state.half_width) == race[6]
+        assert tick > 500
+    finally:
+        tracker.close()
+        env.close()
+
+
 def test_action_history_is_commanded_and_outside_delay(make_env):
     inner = InterfaceGapWrapper(make_env(), InterfaceGapConfig(hold_ticks=5, action_delay_ticks=9), seed=0)
     env = ActionHistoryWrapper(inner, history=4)

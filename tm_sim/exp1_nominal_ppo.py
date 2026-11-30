@@ -42,6 +42,12 @@ def main():
     p.add_argument("--resume", action="store_true", help="continue from the newest checkpoint of this run name")
     p.add_argument("--snapshot-starts", action="store_true",
                    help="TMNF-C recipe: half of training resets start from the agent's own earlier states")
+    p.add_argument("--train-delay-ticks", type=int, nargs=2, metavar=("LO", "HI"), default=None,
+                   help="H2 latency randomization (--fast only): each training episode draws an action delay "
+                        "d ~ U{LO..HI} ticks (10 ms each). Evaluation during training stays at 0 ms")
+    p.add_argument("--hist", type=int, default=8,
+                   help="commanded-action history length in the observation (8 = default; 1 = a_{t-1} only, "
+                        "the H2 ablation of Theorem 2.2)")
     args = p.parse_args()
 
     from stable_baselines3 import PPO
@@ -57,10 +63,14 @@ def main():
             raise SystemExit("--snapshot-starts is not supported with --fast")
         from fast_vec import FastTmnfVecEnv
 
-        venv = VecMonitor(FastTmnfVecEnv(args.track, args.n_envs, thread_count=args.env_threads,
-                                         stuck_progress_epsilon=args.stuck_epsilon))
+        venv = VecMonitor(FastTmnfVecEnv(args.track, args.n_envs, thread_count=args.env_threads, hist=args.hist,
+                                         stuck_progress_epsilon=args.stuck_epsilon,
+                                         delay_ticks=tuple(args.train_delay_ticks) if args.train_delay_ticks else None,
+                                         seed=args.seed))
         kw.update(n_steps=128, batch_size=2048)
     else:
+        if args.train_delay_ticks:
+            raise SystemExit("--train-delay-ticks needs --fast")
         env_kw = {"snapshot_starts": True} if args.snapshot_starts else {}
         env_kw["stuck_progress_epsilon"] = args.stuck_epsilon
         venv = VecMonitor(LightSubprocVecEnv([(args.track, 1000 * args.seed + i, env_kw)
@@ -70,7 +80,9 @@ def main():
         venv = VecNormalize(venv, norm_obs=False, norm_reward=True, gamma=kw["gamma"])
         lr0 = kw["learning_rate"]
         kw["learning_rate"] = lambda frac: lr0 * frac  # frac goes 1 -> 0 over training
-    eval_env = make_env(args.track, seed=99, stuck_progress_epsilon=args.stuck_epsilon)
+    if args.hist != 8 and not args.fast:
+        raise SystemExit("--hist other than 8 needs --fast")
+    eval_env = make_env(args.track, seed=99, stuck_progress_epsilon=args.stuck_epsilon, hist=args.hist)
     ckpt_dir = os.path.join(OUT, "checkpoints", name)
     os.makedirs(ckpt_dir, exist_ok=True)
     best = {"key": None}

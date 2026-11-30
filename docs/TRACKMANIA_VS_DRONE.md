@@ -4,6 +4,14 @@ As of 2026-11-30. Trackmania numbers come from `results/tm_sim/` (scripts in `tm
 `docs/TRACKMANIA_SIM.md`). Drone numbers come from `docs/REAL_SIM_RESULTS.md` and `docs/WORK_WRITEUP.md`. Trackmania so far is
 **source-side only**: TMNF-C with a simulated interface. Nothing has run against the live game yet.
 
+> **Superseded in part by `docs/TRACKMANIA_ROUND3.md` (2026-11-30, later).** With all six seeds on one recipe and 30
+> episodes per cell with CIs: Trackmania is *not* nearly lossless to 100 ms (finish 0.84 on both tracks); A01 and A02
+> do not differ until 300 ms; H2 latency DR on A01 holds 0.87–1.00 finish to 300 ms vs 0.17 nominal. The drone
+> comparison below uses fixed-d drone students; the like-for-like one is `nominal_d0_buffer16` (Exp 4c, running).
+> Theorem 1.2, cited in the theory check below, was withdrawn by the report audit (`docs/THEORY_BOUND_REPAIR.md`).
+> Stale items in this file: the setup-table budget row, the H1/H2 rows of the hypothesis table and "Next" item 1-2
+> (done).
+
 ## Status for the group (2026-11-30)
 
 - **Trackmania trains reliably now: all 6 seeds learn.** Every seed (A01 and A02 × 3) ends 20M decisions with a policy
