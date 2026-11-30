@@ -1,0 +1,18 @@
+{
+  "exp1_replay_divergence": {
+    "wall_s": 2.4555609226226807,
+    "differences": []
+  },
+  "exp2_delay_stability": {
+    "wall_s": 40.941067934036255,
+    "differences": []
+  },
+  "exp3_dropout_zoh": {
+    "wall_s": 20.984571933746338,
+    "differences": []
+  },
+  "exp6_knn_residual": {
+    "wall_s": 64.9380841255188,
+    "differences": []
+  }
+}

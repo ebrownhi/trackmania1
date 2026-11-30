@@ -1,0 +1,2 @@
+{"accepted":true,"episode":0,"iteration":0,"seed":1000000,"steps":132,"teacher_probability":1.0,"terminated":true,"truncated":false}
+{"accepted":true,"episode":1,"iteration":0,"seed":1000001,"steps":600,"teacher_probability":1.0,"terminated":false,"truncated":true}

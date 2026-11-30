@@ -1,5 +1,7 @@
 # Real-Simulator Results: L2F → gym-pybullet-drones (Drone Branch)
 
+> **Post-audit status (2026-11-28):** This is a historical experiment/work record. The [revised report](FINAL_REPORT_DRAFT.md) and [audit](FINAL_REPORT_AUDIT.md) correct interpretations of gate clearance versus physical contact, separately adapted target conditions, legacy thrust randomization, uncertainty and the withdrawn return-gap theorem. New Exp 31/32 protocols and completed evidence are in [POST_AUDIT_EXPERIMENTS.md](POST_AUDIT_EXPERIMENTS.md) and [REPORT_EVIDENCE.md](REPORT_EVIDENCE.md). Original numerical tables below are retained.
+
 **Date:** 2026-11-25 (round 2 same day) · **Scope:** drone only (Trackmania paused) · **Code:** `real_sim/`, `code/sims/drone_pair.py` · **Outputs:** `results/real_sim/` (JSON + PNG per experiment)
 
 All experiments use the *real* simulators: `rl-tools/l2f` 2.0.18 (source, Crazyflie preset, dt = 2 ms) and `gym-pybullet-drones` CF2X (target, `PYB_GND_DRAG_DW`, 500 Hz, + 30 ms motor lag). Both are driven by one shared 500 Hz CTBR rate loop calibrated to the source airframe; the policy runs at 100 Hz. The gap is real: 12% mass mismatch, different inertia / thrust map / yaw torque, motor lag 55/249 ms vs 30 ms, drag only in the target. Students are DAgger-distilled from a privileged geometric expert unless stated; PPO only in Exp 7. Error bars are **std across seeds** (not SEM).

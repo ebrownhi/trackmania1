@@ -1,0 +1,23 @@
+Exp 32 run: /Users/ebrownhi/Desktop/Robot Learning/Final Project/results/exp32/a7f23a4b1449b623
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+exact_s1: done in 430s
+exact_s0: done in 450s
+exact_s2: done in 465s
+exact_s3: done in 481s
+exact_s4: done in 406s
+student_hard_s0: done in 627s
+student_clean_s1: done in 629s
+student_mid_s0: done in 629s
+student_clean_s0: done in 632s
+student_mid_s1: done in 506s
+student_hard_s1: done in 510s
+student_clean_s2: done in 550s
+student_mid_s2: done in 558s
+student_clean_s3: done in 413s
+student_mid_s3: done in 390s
+student_hard_s2: done in 444s
+student_hard_s3: done in 392s
+Exp 32 complete: /Users/ebrownhi/Desktop/Robot Learning/Final Project/results/exp32/a7f23a4b1449b623

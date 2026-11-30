@@ -1,0 +1,23 @@
+[
+  {
+    "level": "clean",
+    "seed": 0,
+    "n_eval": 30,
+    "wall_s": 173.1896471977234,
+    "differences": []
+  },
+  {
+    "level": "mid",
+    "seed": 0,
+    "n_eval": 30,
+    "wall_s": 173.82117915153503,
+    "differences": []
+  },
+  {
+    "level": "hard",
+    "seed": 0,
+    "n_eval": 30,
+    "wall_s": 164.30401802062988,
+    "differences": []
+  }
+]

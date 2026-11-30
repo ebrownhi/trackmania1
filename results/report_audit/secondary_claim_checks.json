@@ -1,0 +1,102 @@
+{
+  "privileged_critic_gate_fraction_pairs": {
+    "wins": 64,
+    "ties": 0,
+    "losses": 2
+  },
+  "exp28_levels": [
+    "mid",
+    "hard"
+  ],
+  "student_ft_clean_pairs": {
+    "worse": 11,
+    "same": 7,
+    "better": 6,
+    "n": 24
+  },
+  "gru_minus_ff_gate_fraction_12cells": {
+    "min": -0.09166666666666679,
+    "max": 0.47222222222222215,
+    "all_positive": false
+  },
+  "budget_clean": {
+    "none": {
+      "550000": {
+        "target_nominal": 0.39999999999999997,
+        "target_perturbed": 0.39999999999999997
+      },
+      "1100000": {
+        "target_nominal": 1.0,
+        "target_perturbed": 0.8666666666666667
+      },
+      "2200000": {
+        "target_nominal": 1.0,
+        "target_perturbed": 1.0
+      }
+    },
+    "full": {
+      "550000": {
+        "target_nominal": 0.0,
+        "target_perturbed": 0.0
+      },
+      "1100000": {
+        "target_nominal": 1.0,
+        "target_perturbed": 1.0
+      },
+      "2200000": {
+        "target_nominal": 1.0,
+        "target_perturbed": 1.0
+      }
+    },
+    "latency_only": {
+      "550000": {
+        "target_nominal": 0.6666666666666666,
+        "target_perturbed": 0.3333333333333333
+      },
+      "1100000": {
+        "target_nominal": 0.6666666666666666,
+        "target_perturbed": 0.6666666666666666
+      },
+      "2200000": {
+        "target_nominal": 1.0,
+        "target_perturbed": 0.7666666666666666
+      }
+    },
+    "no_mass": {
+      "550000": {
+        "target_nominal": 0.3333333333333333,
+        "target_perturbed": 0.0
+      },
+      "1100000": {
+        "target_nominal": 0.6666666666666666,
+        "target_perturbed": 0.6666666666666666
+      },
+      "2200000": {
+        "target_nominal": 0.6666666666666666,
+        "target_perturbed": 0.3333333333333333
+      }
+    }
+  },
+  "lap_time_2p2m": {
+    "none": 4.205000000000001,
+    "full": 5.6000000000000005
+  },
+  "student_gp_target_completion_values": {
+    "student_f3_clean": {
+      "target_nominal": 0.8933333333333333,
+      "target_perturbed": 0.7266666666666668
+    },
+    "student_f3_mid": {
+      "target_nominal": 0.6533333333333333,
+      "target_perturbed": 0.6066666666666667
+    },
+    "student_f3_hard": {
+      "target_nominal": 0.7,
+      "target_perturbed": 0.62
+    }
+  },
+  "all_json_summary_checks": {
+    "count": 10882,
+    "inconsistencies": []
+  }
+}

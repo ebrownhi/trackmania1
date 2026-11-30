@@ -124,7 +124,7 @@ class AlphaBeta:
 
 def distill_kin(teacher, recurrent: bool, obs_delay: int, p_drop: float, seed: int, dyn_sampler=None,
                 delays=(0,), iters: int = 6, eps: int = 10, steps: int = 800, act_noise: float = 0.0,
-                courses=None) -> nn.Module:
+                courses=None, archive_dir=None) -> nn.Module:
     """On-policy DAgger for the velocity estimator: label = true 0.33 v_B, executed action = teacher (prob beta)
     or the student (teacher on the estimate). `act_noise` > 0 adds AR(1) exploration noise (std `act_noise` on
     collective thrust, half that on body rates) to every executed action, widening the velocity states the
@@ -132,6 +132,11 @@ def distill_kin(teacher, recurrent: bool, obs_delay: int, p_drop: float, seed: i
     (course, centerline) pairs; each episode flies one drawn at random (the estimator is track-free, so this widens
     its velocity distribution without exposing it to any track geometry)."""
     torch.manual_seed(seed)
+    if archive_dir is not None:
+        from pathlib import Path
+        from provenance import atomic_json, EpisodeLog
+        archive_dir = Path(archive_dir)
+        archive_dir.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(seed)
     est = KinGRU() if recurrent else KinFF()
     opt = torch.optim.Adam(est.parameters(), lr=2e-3)
@@ -139,6 +144,7 @@ def distill_kin(teacher, recurrent: bool, obs_delay: int, p_drop: float, seed: i
                              dyn_sampler=dyn_sampler, max_ep_s=6.0, seed=10_000 + seed)
     pol = KinStudent(est, teacher)
     SX, SY = [], []
+    commands, counts, records, actual_steps = [], [], [], 0
     for it in range(iters):
         beta = 1.0 if it == 0 else max(0.0, 0.5 - 0.1 * it)
         for ep in range(eps):
@@ -148,6 +154,7 @@ def distill_kin(teacher, recurrent: bool, obs_delay: int, p_drop: float, seed: i
             o, _ = env.reset(seed=10_000 * seed + 100 * it + ep)
             pol.reset_episode()
             X, Y = [], []
+            A = []
             n = np.zeros(4)
             sig = act_noise * np.array([1.0, 0.5, 0.5, 0.5])
             while True:
@@ -162,11 +169,21 @@ def distill_kin(teacher, recurrent: bool, obs_delay: int, p_drop: float, seed: i
                     n = 0.9 * n + np.sqrt(1.0 - 0.81) * sig * rng.standard_normal(4)
                     a = np.clip(a + n, -1.0, 1.0)
                 o, _, term, trunc, _ = env.step(a)
+                actual_steps += 1
+                if archive_dir is not None:
+                    A.append(np.asarray(a).copy())
                 if term or trunc:
                     break
             if len(X) >= 40:
                 SX.append(np.array(X, np.float32))
                 SY.append(np.array(Y, np.float32))
+                if archive_dir is not None:
+                    commands.append(np.asarray(A, np.float32))
+                    counts.append(len(X))
+            if archive_dir is not None:
+                records.append({'iteration': it, 'episode': ep, 'seed': 10_000 * seed + 100 * it + ep,
+                                'steps': len(X), 'accepted': len(X) >= 40, 'teacher_probability': beta,
+                                'terminated': bool(term), 'truncated': bool(trunc)})
         W, B, BURN = 80, 32, 20
         for _ in range(steps):
             xb, yb = [], []
@@ -185,5 +202,18 @@ def distill_kin(teacher, recurrent: bool, obs_delay: int, p_drop: float, seed: i
             loss.backward()
             nn.utils.clip_grad_norm_(est.parameters(), 2.0)
             opt.step()
+    if archive_dir is not None:
+        np.savez_compressed(archive_dir/'dagger_data.npz', features=np.concatenate(SX),
+                            labels=np.concatenate(SY), commands=np.concatenate(commands),
+                            lengths=np.array(counts))
+        with EpisodeLog(archive_dir/'dagger_episodes.jsonl') as sink:
+            for r in records:
+                sink(r)
+        est.audit_training_stats = {'source_steps': actual_steps, 'rollouts': iters*eps,
+                'accepted_sequences': len(SX), 'iterations': iters, 'optimizer_steps_per_iteration': steps,
+                'window': W, 'burn_in': BURN, 'batch': B, 'obs_delay': obs_delay,
+                'dropout': p_drop, 'seed': seed, 'delays': list(delays)}
+        atomic_json(archive_dir/'training.json', est.audit_training_stats)
+    env.close()
     return est
 

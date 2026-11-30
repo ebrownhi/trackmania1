@@ -1,0 +1,18 @@
+{
+  "promotions": [
+    {
+      "job": "student_clean_s4",
+      "promoted_without_replacement": true
+    },
+    {
+      "job": "student_mid_s4",
+      "promoted_without_replacement": true
+    },
+    {
+      "job": "student_hard_s4",
+      "promoted_without_replacement": true
+    }
+  ],
+  "run_id": "a7f23a4b1449b6232ad371260fb9ffb05e4fbe7edd177bb5f93f694b91a9c70b",
+  "same_worker_and_protocol": true
+}

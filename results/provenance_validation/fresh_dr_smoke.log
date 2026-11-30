@@ -1,0 +1,8 @@
+Exp 31 run: /Users/ebrownhi/Desktop/Robot Learning/Final Project/results/reproduction_smoke/exp31/85c0d2f6f2ee7287
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+latency_dr_s0: 4s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+nominal_s0: 4s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+legacy_full_dr_s0: 3s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+corrected_full_dr_s0: 3s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+Exp 31 complete: /Users/ebrownhi/Desktop/Robot Learning/Final Project/results/reproduction_smoke/exp31/85c0d2f6f2ee7287

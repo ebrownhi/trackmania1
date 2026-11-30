@@ -1,0 +1,25 @@
+✨ Pixi task (test): python -m pytest -q ../tests
+.........................................                                [100%]
+=============================== warnings summary ===============================
+tests/test_drone_pair.py::test_body_rate_sign_convention[pybullet-0]
+tests/test_drone_pair.py::test_target_airframe_gap_sign
+tests/test_drone_pair.py::test_prop_2_1_delay_limit_pybullet
+tests/test_drone_pair.py::test_step0_scripted_sysid_perturbed_target
+tests/test_hover_norm.py::test_zero_action_hovers_on_heavier_source_and_on_target
+  /Users/ebrownhi/Desktop/Robot Learning/Final Project/code/.pixi/envs/default/lib/python3.12/site-packages/gymnasium/spaces/box.py:231: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+    gym.logger.warn(
+
+tests/test_drone_pair.py::test_body_rate_sign_convention[pybullet-0]
+tests/test_drone_pair.py::test_target_airframe_gap_sign
+tests/test_drone_pair.py::test_prop_2_1_delay_limit_pybullet
+tests/test_drone_pair.py::test_step0_scripted_sysid_perturbed_target
+tests/test_hover_norm.py::test_zero_action_hovers_on_heavier_source_and_on_target
+  /Users/ebrownhi/Desktop/Robot Learning/Final Project/code/.pixi/envs/default/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+    gym.logger.warn(
+
+tests/test_report_repairs.py::test_saved_gp_reproduces_sklearn_posterior
+  /Users/ebrownhi/Desktop/Robot Learning/Final Project/code/.pixi/envs/default/lib/python3.12/site-packages/sklearn/gaussian_process/kernels.py:445: ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-05. Decreasing the bound and calling fit again may find a better value.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 11 warnings in 9.58s

@@ -1,0 +1,17 @@
+Test project /Users/ebrownhi/Desktop/Robot Learning/Final Project/code/external/TMNF-C/build
+    Start 1: physics_smoke
+1/6 Test #1: physics_smoke ....................   Passed    0.00 sec
+    Start 2: vehicle_compute_smoke
+2/6 Test #2: vehicle_compute_smoke ............   Passed    0.05 sec
+    Start 3: gate_observation
+3/6 Test #3: gate_observation .................   Passed    0.00 sec
+    Start 4: synthetic_track_generate
+4/6 Test #4: synthetic_track_generate .........   Passed    0.06 sec
+    Start 5: synthetic_track_load
+5/6 Test #5: synthetic_track_load .............   Passed    0.00 sec
+    Start 6: local_asset_tools
+6/6 Test #6: local_asset_tools ................   Passed    0.15 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   0.27 sec

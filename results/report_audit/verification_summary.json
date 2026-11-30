@@ -1,0 +1,22 @@
+{
+  "audit_date": "2026-11-28",
+  "original_input_hashes_still_match": true,
+  "regression_tests_passed": 31,
+  "tmnf_ctests_passed": 6,
+  "exp30_metric_summaries_checked": 924,
+  "report_table_cells_checked": 22,
+  "saved_policy_recheck_jobs": 40,
+  "saved_policy_evaluation_cells": 120,
+  "saved_policy_evaluation_episodes": 3600,
+  "regenerated_student_jobs": 3,
+  "regenerated_student_evaluation_cells": 18,
+  "regenerated_student_evaluation_episodes": 540,
+  "all_checked_metrics_match": true,
+  "theory_reruns": [
+    "exp1",
+    "exp2",
+    "exp3",
+    "exp6"
+  ],
+  "full_64_subset_shapley_reproduced": true
+}

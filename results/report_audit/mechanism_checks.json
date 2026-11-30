@@ -1,0 +1,79 @@
+{
+  "source_thrust_scale_cancellation": [
+    {
+      "thrust_scale": 0.82,
+      "requested_N": [
+        0.04,
+        0.05,
+        0.06,
+        0.07
+      ],
+      "normalized_rpm_setpoint": [
+        0.6268871636942066,
+        0.7151615635967857,
+        0.794549817913227,
+        0.8672936218582338
+      ],
+      "equilibrium_delivered_N": [
+        0.04,
+        0.05000000000000002,
+        0.059999999999999984,
+        0.07
+      ],
+      "f_max_N": 0.09030496
+    },
+    {
+      "thrust_scale": 1.0,
+      "requested_N": [
+        0.04,
+        0.05,
+        0.06,
+        0.07
+      ],
+      "normalized_rpm_setpoint": [
+        0.5557604899535451,
+        0.6362058022947048,
+        0.708464351778787,
+        0.7746203379255912
+      ],
+      "equilibrium_delivered_N": [
+        0.04,
+        0.05,
+        0.06,
+        0.07
+      ],
+      "f_max_N": 0.110128
+    },
+    {
+      "thrust_scale": 1.22,
+      "requested_N": [
+        0.04,
+        0.05,
+        0.06,
+        0.07
+      ],
+      "normalized_rpm_setpoint": [
+        0.49071254828652683,
+        0.5641202544651922,
+        0.6299559719202468,
+        0.6901692444110439
+      ],
+      "equilibrium_delivered_N": [
+        0.039999999999999994,
+        0.05000000000000001,
+        0.06,
+        0.07
+      ],
+      "f_max_N": 0.13435616000000003
+    }
+  ],
+  "return_bound_initial_lag_counterexample": {
+    "beta": 0.5,
+    "gamma": 0.9,
+    "z0": 1.0,
+    "all_actions_and_action_increments": 0,
+    "four_term_claimed_rhs": 0,
+    "actual_absolute_discounted_return_gap": 0.8181818181818181,
+    "finite_200_step_gap": 0.818181818181818
+  }
+}

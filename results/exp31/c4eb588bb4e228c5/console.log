@@ -1,0 +1,50 @@
+Exp 31 run: /Users/ebrownhi/Desktop/Robot Learning/Final Project/results/exp31/c4eb588bb4e228c5
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+pybullet build time: Nov 21 2026 21:18:51
+nominal_s1: 303s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.36666666666666664, 'target_perturbed': 0.2}
+nominal_s0: 312s, held-out clean {'source_l2f': 0.3, 'target_nominal': 0.0, 'target_perturbed': 0.2}
+latency_dr_s1: 319s, held-out clean {'source_l2f': 1.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+latency_dr_s0: 322s, held-out clean {'source_l2f': 1.0, 'target_nominal': 1.0, 'target_perturbed': 0.0}
+corrected_full_dr_s0: 337s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+legacy_full_dr_s1: 338s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+corrected_full_dr_s1: 340s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+legacy_full_dr_s0: 341s, held-out clean {'source_l2f': 0.9666666666666667, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+nominal_s2: 295s, held-out clean {'source_l2f': 1.0, 'target_nominal': 1.0, 'target_perturbed': 0.9666666666666667}
+latency_dr_s2: 301s, held-out clean {'source_l2f': 1.0, 'target_nominal': 1.0, 'target_perturbed': 1.0}
+nominal_s3: 295s, held-out clean {'source_l2f': 1.0, 'target_nominal': 1.0, 'target_perturbed': 0.43333333333333335}
+latency_dr_s3: 295s, held-out clean {'source_l2f': 1.0, 'target_nominal': 1.0, 'target_perturbed': 0.0}
+legacy_full_dr_s2: 314s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+corrected_full_dr_s2: 317s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+legacy_full_dr_s3: 316s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+corrected_full_dr_s3: 319s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+nominal_s4: 292s, held-out clean {'source_l2f': 0.9333333333333333, 'target_nominal': 0.06666666666666667, 'target_perturbed': 0.06666666666666667}
+latency_dr_s4: 308s, held-out clean {'source_l2f': 1.0, 'target_nominal': 1.0, 'target_perturbed': 1.0}
+nominal_s5: 292s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+latency_dr_s5: 304s, held-out clean {'source_l2f': 1.0, 'target_nominal': 0.8666666666666667, 'target_perturbed': 0.0}
+corrected_full_dr_s4: 328s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+legacy_full_dr_s4: 330s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+legacy_full_dr_s5: 333s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+corrected_full_dr_s5: 339s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+nominal_s6: 335s, held-out clean {'source_l2f': 1.0, 'target_nominal': 1.0, 'target_perturbed': 1.0}
+latency_dr_s6: 349s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+legacy_full_dr_s6: 355s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+nominal_s7: 324s, held-out clean {'source_l2f': 0.0, 'target_nominal': 1.0, 'target_perturbed': 1.0}
+latency_dr_s7: 325s, held-out clean {'source_l2f': 0.0, 'target_nominal': 1.0, 'target_perturbed': 0.0}
+corrected_full_dr_s6: 358s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+legacy_full_dr_s7: 358s, held-out clean {'source_l2f': 0.3, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+corrected_full_dr_s7: 360s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+nominal_s8: 325s, held-out clean {'source_l2f': 1.0, 'target_nominal': 1.0, 'target_perturbed': 1.0}
+nominal_s9: 310s, held-out clean {'source_l2f': 0.0, 'target_nominal': 1.0, 'target_perturbed': 1.0}
+latency_dr_s8: 331s, held-out clean {'source_l2f': 1.0, 'target_nominal': 1.0, 'target_perturbed': 0.7333333333333333}
+legacy_full_dr_s8: 344s, held-out clean {'source_l2f': 1.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+corrected_full_dr_s8: 347s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+latency_dr_s9: 338s, held-out clean {'source_l2f': 1.0, 'target_nominal': 1.0, 'target_perturbed': 0.4666666666666667}
+legacy_full_dr_s9: 345s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+corrected_full_dr_s9: 337s, held-out clean {'source_l2f': 0.0, 'target_nominal': 0.0, 'target_perturbed': 0.0}
+Exp 31 complete: /Users/ebrownhi/Desktop/Robot Learning/Final Project/results/exp31/c4eb588bb4e228c5

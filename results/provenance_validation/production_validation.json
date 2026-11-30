@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "validation_scope": "independent arithmetic from sealed fresh-run records",
+  "exp31": {
+    "jobs": 40,
+    "episodes": 7200,
+    "run": "c4eb588bb4e228c5",
+    "all_job_seals_and_statistics_match": true
+  },
+  "exp32": {
+    "jobs": 20,
+    "episodes": 12600,
+    "run": "a7f23a4b1449b623",
+    "all_job_seals_and_statistics_match": true,
+    "student_training_jobs_checked": 15,
+    "fitted_gp_posteriors_checked": 30,
+    "known_condition_exact_controls_match_original": true
+  },
+  "original_draft_archive_matches_audit_hash": true
+}

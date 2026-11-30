@@ -1,0 +1,2275 @@
+{
+  "arm": "motor_sysid",
+  "seed": 1,
+  "n_eval": 30,
+  "cells": {
+    "source_l2f": {
+      "actual": {
+        "completion": 0.0,
+        "clean_completion": 0.0,
+        "gate_frac": 0.24166666666666667,
+        "clean_gate_frac": 0.2138888888888889,
+        "median_lap_s": NaN,
+        "p90_lap_s": NaN,
+        "track_err_m": 0.3779716504356429,
+        "gate_err_m": 0.33223688156190706,
+        "crash_rate": 1.0,
+        "smoothness": 0.11685979440426382,
+        "return": 275.13957878124376
+      },
+      "differences": {},
+      "episodes": [
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 3,
+          "lap_times": [],
+          "gate_errors": [
+            0.043994745109180895,
+            0.05396775867875928,
+            0.18359681041888798,
+            0.4278668761566018
+          ],
+          "steps": 396,
+          "frame_grazes": 0,
+          "reset_seed": 30000
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 3,
+          "lap_times": [],
+          "gate_errors": [
+            0.04487637188311003,
+            0.04933249950192892,
+            0.768925504248168,
+            0.19303755991872787,
+            1.0207522111799343,
+            0.38836796995986633,
+            0.5760565247798708,
+            0.5013414060174243
+          ],
+          "steps": 732,
+          "frame_grazes": 0,
+          "reset_seed": 30001
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 4,
+          "clean_gates_passed": 3,
+          "lap_times": [],
+          "gate_errors": [
+            0.04773891909776269,
+            0.04565484118326513,
+            0.7714489508380478,
+            0.19053572873387564,
+            0.9910731730737955,
+            0.33108028449759747,
+            0.3991066160438818,
+            0.4821780315976694
+          ],
+          "steps": 710,
+          "frame_grazes": 1,
+          "reset_seed": 30002
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 2,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.05485093146324748,
+            0.04371150803682457,
+            0.9982640174146028,
+            0.6033361226717663
+          ],
+          "steps": 359,
+          "frame_grazes": 0,
+          "reset_seed": 30003
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 2,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.058188161396027505,
+            0.04497076624023662,
+            1.0240845929655955,
+            0.6775886587468932
+          ],
+          "steps": 341,
+          "frame_grazes": 0,
+          "reset_seed": 30004
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 2,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.0565862994425992,
+            0.048404509688059136,
+            1.0551705286214912
+          ],
+          "steps": 289,
+          "frame_grazes": 0,
+          "reset_seed": 30005
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 4,
+          "clean_gates_passed": 4,
+          "lap_times": [],
+          "gate_errors": [
+            0.033737165332038514,
+            0.05473546610264396,
+            0.0550724009820757,
+            0.2398798635286204
+          ],
+          "steps": 614,
+          "frame_grazes": 0,
+          "reset_seed": 30006
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 2,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.0432996878461122,
+            0.04290858735894754,
+            0.938831867664299,
+            0.44385599232226586
+          ],
+          "steps": 383,
+          "frame_grazes": 0,
+          "reset_seed": 30007
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.03335897909073552,
+            0.050277326850291446,
+            0.8818089667630434,
+            0.292598047439528
+          ],
+          "steps": 444,
+          "frame_grazes": 1,
+          "reset_seed": 30008
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 2,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.08037671868127638,
+            0.04022923854993306,
+            1.0756354352482211
+          ],
+          "steps": 288,
+          "frame_grazes": 0,
+          "reset_seed": 30009
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 2,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.04623050881016547,
+            0.046435650521985415,
+            0.9289767744673857,
+            0.41458226116631547
+          ],
+          "steps": 398,
+          "frame_grazes": 0,
+          "reset_seed": 30010
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 3,
+          "lap_times": [],
+          "gate_errors": [
+            0.05896948470337116,
+            0.05416958387318994,
+            0.01941039367665687,
+            0.3696262557288886
+          ],
+          "steps": 370,
+          "frame_grazes": 0,
+          "reset_seed": 30011
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 3,
+          "lap_times": [],
+          "gate_errors": [
+            0.05022300033898292,
+            0.05587921418358678,
+            0.03365816630212766,
+            0.4083157266481817
+          ],
+          "steps": 383,
+          "frame_grazes": 0,
+          "reset_seed": 30012
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 4,
+          "clean_gates_passed": 3,
+          "lap_times": [],
+          "gate_errors": [
+            0.06666439130624856,
+            0.05372039019346633,
+            0.3498743080425105,
+            0.1998094038653794
+          ],
+          "steps": 385,
+          "frame_grazes": 1,
+          "reset_seed": 30013
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.059558635734124184,
+            0.046666176220282664,
+            0.5831727952987653,
+            0.31820108658640917,
+            1.360032616262205
+          ],
+          "steps": 409,
+          "frame_grazes": 1,
+          "reset_seed": 30014
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 2,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.05271921358470552,
+            0.04478436096240481,
+            0.9783417667568792,
+            0.6048619128036908
+          ],
+          "steps": 352,
+          "frame_grazes": 0,
+          "reset_seed": 30015
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 3,
+          "lap_times": [],
+          "gate_errors": [
+            0.046926715498878106,
+            0.05048750034952871,
+            0.39707233528725316,
+            0.24443698430656888
+          ],
+          "steps": 424,
+          "frame_grazes": 0,
+          "reset_seed": 30016
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 2,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.06742673214162774,
+            0.04568597531398602,
+            0.981443852265749,
+            0.5248345316213191
+          ],
+          "steps": 396,
+          "frame_grazes": 0,
+          "reset_seed": 30017
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 3,
+          "lap_times": [],
+          "gate_errors": [
+            0.009172753947285044,
+            0.043514033569552475,
+            0.4677269527999006,
+            0.21675616352850025,
+            1.2882121241733393
+          ],
+          "steps": 463,
+          "frame_grazes": 0,
+          "reset_seed": 30018
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.03482312872829879,
+            0.047547130204994,
+            0.3624663535193018,
+            0.2511798291733976
+          ],
+          "steps": 374,
+          "frame_grazes": 1,
+          "reset_seed": 30019
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 2,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.044203258240285224,
+            0.03896929796743985,
+            1.0515917579543643,
+            0.6533839568859958
+          ],
+          "steps": 488,
+          "frame_grazes": 0,
+          "reset_seed": 30020
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.034834996260515554,
+            0.04352686447134518,
+            0.6217674819381206,
+            0.3206539047487232,
+            1.1211634614170982
+          ],
+          "steps": 438,
+          "frame_grazes": 1,
+          "reset_seed": 30021
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 3,
+          "lap_times": [],
+          "gate_errors": [
+            0.049505778673994597,
+            0.05369939439465523,
+            0.3803553886276834,
+            0.23821380110397586
+          ],
+          "steps": 405,
+          "frame_grazes": 0,
+          "reset_seed": 30022
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.03846229450058036,
+            0.04583416292027819,
+            0.5446468758805364,
+            0.38306009694210597,
+            0.6159434854651582,
+            0.3831377219661318,
+            0.8184083872407125,
+            0.2661901472118553
+          ],
+          "steps": 753,
+          "frame_grazes": 1,
+          "reset_seed": 30023
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 2,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.052082170028355315,
+            0.04138048441599573,
+            1.0881220217748055
+          ],
+          "steps": 301,
+          "frame_grazes": 0,
+          "reset_seed": 30024
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 4,
+          "clean_gates_passed": 4,
+          "lap_times": [],
+          "gate_errors": [
+            0.01622908477882049,
+            0.046454991471027315,
+            0.03566407688076681,
+            0.19966802034999195
+          ],
+          "steps": 394,
+          "frame_grazes": 0,
+          "reset_seed": 30025
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.04565605194827532,
+            0.05604824303057153,
+            0.9009936821909081,
+            0.34145256102168436
+          ],
+          "steps": 425,
+          "frame_grazes": 1,
+          "reset_seed": 30026
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 6,
+          "clean_gates_passed": 6,
+          "lap_times": [],
+          "gate_errors": [
+            0.03275525166889047,
+            0.054207359443666274,
+            0.05831263781695374,
+            0.381922846883032,
+            1.2148630392176676,
+            0.20377099038273985,
+            0.05727302045453284,
+            0.04798542773053272,
+            1.3009608498296907
+          ],
+          "steps": 758,
+          "frame_grazes": 0,
+          "reset_seed": 30027
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.05440288930192927,
+            0.04569280233033989,
+            0.6279901566141157,
+            0.290373045986588,
+            0.9397068789869996
+          ],
+          "steps": 464,
+          "frame_grazes": 1,
+          "reset_seed": 30028
+        },
+        {
+          "completed": false,
+          "collision_free": false,
+          "crashed": true,
+          "gates_passed": 3,
+          "clean_gates_passed": 2,
+          "lap_times": [],
+          "gate_errors": [
+            0.06383413576944781,
+            0.0519750323702586,
+            0.6341567015482956,
+            0.26260070932404217,
+            0.41699311591129584,
+            0.43479082656009205
+          ],
+          "steps": 557,
+          "frame_grazes": 1,
+          "reset_seed": 30029
+        }
+      ],
+      "checkpoint_sha256": "6fcd9ab8fb43909d159ab7fd98f3ac15eac5e1aee6877700ff9af47c893d9af3"
+    },
+    "target_nominal": {
+      "actual": {
+        "completion": 1.0,
+        "clean_completion": 1.0,
+        "gate_frac": 1.0,
+        "clean_gate_frac": 1.0,
+        "median_lap_s": 5.1899999999999995,
+        "p90_lap_s": 5.43,
+        "track_err_m": 0.10391174699171639,
+        "gate_err_m": 0.1141392683831968,
+        "crash_rate": 0.0,
+        "smoothness": 0.05269357166771978,
+        "return": 1080.4681175691726
+      },
+      "differences": {},
+      "episodes": [
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.42
+          ],
+          "gate_errors": [
+            0.004818174631087972,
+            0.11049302202236358,
+            0.09204407582138677,
+            0.18519493591800978,
+            0.048835198832348166,
+            0.20454266109519173,
+            0.09560838203422138,
+            0.1016518623083387,
+            0.08662199204203537,
+            0.18915159601519901,
+            0.05079400451624255,
+            0.1931008596258095
+          ],
+          "steps": 1035,
+          "frame_grazes": 0,
+          "reset_seed": 30000
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.96,
+            5.42
+          ],
+          "gate_errors": [
+            0.005811632131694475,
+            0.10984834860297245,
+            0.09122987886193301,
+            0.18554851717801774,
+            0.048776757180884145,
+            0.20439642892232293,
+            0.097680908839369,
+            0.10130460564217533,
+            0.08551345845998598,
+            0.1904319478784764,
+            0.05104996124102425,
+            0.19211249002203834
+          ],
+          "steps": 1038,
+          "frame_grazes": 0,
+          "reset_seed": 30001
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.91,
+            5.42
+          ],
+          "gate_errors": [
+            0.001788116164706756,
+            0.11005356057649276,
+            0.09192868990308778,
+            0.1840746811967407,
+            0.04859345652542963,
+            0.20258782532451342,
+            0.09589650499223679,
+            0.10180331896919262,
+            0.08645715516273966,
+            0.19083403162039983,
+            0.05073639456421801,
+            0.19290082649934304
+          ],
+          "steps": 1033,
+          "frame_grazes": 0,
+          "reset_seed": 30002
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.91,
+            5.43
+          ],
+          "gate_errors": [
+            0.009871157580336302,
+            0.11049745835584142,
+            0.0918166833985065,
+            0.18561057651522989,
+            0.049506604062443234,
+            0.20347561920039758,
+            0.0962981102439362,
+            0.1017496272542162,
+            0.08557462733019464,
+            0.19042472340925606,
+            0.051001118140946204,
+            0.1924407239401484
+          ],
+          "steps": 1034,
+          "frame_grazes": 0,
+          "reset_seed": 30003
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.92,
+            5.43
+          ],
+          "gate_errors": [
+            0.007577532864000228,
+            0.10894626257253757,
+            0.0922245758991278,
+            0.1848673280630748,
+            0.04872130513411456,
+            0.20515642793769828,
+            0.09295881996792492,
+            0.10212611631453519,
+            0.08720527528523231,
+            0.1902371258318677,
+            0.050670227904386377,
+            0.19514587309782683
+          ],
+          "steps": 1035,
+          "frame_grazes": 0,
+          "reset_seed": 30004
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.88,
+            5.42
+          ],
+          "gate_errors": [
+            0.02159944634736248,
+            0.10973746485188722,
+            0.09204122892430842,
+            0.18533847278036333,
+            0.04941182950657701,
+            0.2025557996324145,
+            0.10133189626476902,
+            0.10109579689248782,
+            0.08573263713351285,
+            0.19176386284111116,
+            0.05053277771562842,
+            0.1910450176605749
+          ],
+          "steps": 1030,
+          "frame_grazes": 0,
+          "reset_seed": 30005
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.94,
+            5.42
+          ],
+          "gate_errors": [
+            0.011397484237033826,
+            0.10944482912919896,
+            0.09155138218363724,
+            0.18471586116352554,
+            0.048599838266886616,
+            0.20260305024927094,
+            0.09607017673777465,
+            0.10179028314126166,
+            0.08641848874354123,
+            0.19105946427177528,
+            0.05094557563908101,
+            0.19269590477842946
+          ],
+          "steps": 1036,
+          "frame_grazes": 0,
+          "reset_seed": 30006
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.42
+          ],
+          "gate_errors": [
+            0.006339619624606568,
+            0.10902243300533805,
+            0.09191222347590255,
+            0.1845171261156538,
+            0.04856876004322261,
+            0.2027164908273403,
+            0.09520358616433998,
+            0.10211940153439797,
+            0.08616433718865685,
+            0.19111102736520752,
+            0.05094489638979979,
+            0.19265477068919187
+          ],
+          "steps": 1035,
+          "frame_grazes": 0,
+          "reset_seed": 30007
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.42
+          ],
+          "gate_errors": [
+            0.008770298947602773,
+            0.1103518407754014,
+            0.09156994097213955,
+            0.18458830993009862,
+            0.048634574155034783,
+            0.2025813275759902,
+            0.09616433938566092,
+            0.10178186819036414,
+            0.08639939898618505,
+            0.19106420403141905,
+            0.05094980589041655,
+            0.19267336654186326
+          ],
+          "steps": 1035,
+          "frame_grazes": 0,
+          "reset_seed": 30008
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.92,
+            5.42
+          ],
+          "gate_errors": [
+            0.03363605675353179,
+            0.1101151200089973,
+            0.09244177490258795,
+            0.18492088251357444,
+            0.048628655130084825,
+            0.20535540061049992,
+            0.0933726161057492,
+            0.10208663273133481,
+            0.08711722901789487,
+            0.19026234836463765,
+            0.050693521766046225,
+            0.19502278417116453
+          ],
+          "steps": 1034,
+          "frame_grazes": 0,
+          "reset_seed": 30009
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.94,
+            5.42
+          ],
+          "gate_errors": [
+            0.0031327596924733635,
+            0.11025988476979656,
+            0.09104142816483485,
+            0.18456215003198523,
+            0.0485942243207157,
+            0.20260893729968785,
+            0.09582635017829916,
+            0.10181080297403144,
+            0.08647050394071298,
+            0.19083073922092145,
+            0.050733483081245326,
+            0.19291707934536484
+          ],
+          "steps": 1036,
+          "frame_grazes": 0,
+          "reset_seed": 30010
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.43
+          ],
+          "gate_errors": [
+            0.014938474532532579,
+            0.10976084033944657,
+            0.09192579919303265,
+            0.1854658527067689,
+            0.04949690950600018,
+            0.20346628957166074,
+            0.09630320054893186,
+            0.1017490095109726,
+            0.08557379763792348,
+            0.1904249086427786,
+            0.051001310134961376,
+            0.19243960288350723
+          ],
+          "steps": 1036,
+          "frame_grazes": 0,
+          "reset_seed": 30011
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.94,
+            5.42
+          ],
+          "gate_errors": [
+            0.002937506773621015,
+            0.11014732182598864,
+            0.09128743604419771,
+            0.18547139943848856,
+            0.048782201385059586,
+            0.2044155929315653,
+            0.09749537438225221,
+            0.10147202831947055,
+            0.08579153890136541,
+            0.19012402988558286,
+            0.05081558339287484,
+            0.19202185736088542
+          ],
+          "steps": 1036,
+          "frame_grazes": 0,
+          "reset_seed": 30012
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.92,
+            5.43
+          ],
+          "gate_errors": [
+            0.020617992495176304,
+            0.11074089631107983,
+            0.0916931899590441,
+            0.18579999756953947,
+            0.04955989814162291,
+            0.20390663421144953,
+            0.09509786194300524,
+            0.10180138830769142,
+            0.08558484000901258,
+            0.19046788593650318,
+            0.05102383944801861,
+            0.1923198764024381
+          ],
+          "steps": 1035,
+          "frame_grazes": 0,
+          "reset_seed": 30013
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.96,
+            5.43
+          ],
+          "gate_errors": [
+            0.008266423803963583,
+            0.10983098977401382,
+            0.09150428953279828,
+            0.18483673543286971,
+            0.049710408039422525,
+            0.20351572039280885,
+            0.09351187806745145,
+            0.10196317448247748,
+            0.08584959197640374,
+            0.19040083727415874,
+            0.05085626384862934,
+            0.19244767086309733
+          ],
+          "steps": 1039,
+          "frame_grazes": 0,
+          "reset_seed": 30014
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.43
+          ],
+          "gate_errors": [
+            0.005662605343236219,
+            0.10892321686161834,
+            0.09161288404502581,
+            0.18380767032530446,
+            0.04882289160301632,
+            0.202552485159365,
+            0.09452335540385905,
+            0.10191092760180395,
+            0.08566279543251093,
+            0.19035478215484214,
+            0.05098836204938858,
+            0.1923621937721312
+          ],
+          "steps": 1036,
+          "frame_grazes": 0,
+          "reset_seed": 30015
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.43
+          ],
+          "gate_errors": [
+            0.0028695857460785848,
+            0.10989080624459766,
+            0.09167585781874842,
+            0.18611281046869663,
+            0.04931078802041076,
+            0.20421429104201266,
+            0.09507551539273786,
+            0.10165651537088675,
+            0.08557926423158992,
+            0.19036927590846014,
+            0.050907443347499054,
+            0.19262945930034356
+          ],
+          "steps": 1036,
+          "frame_grazes": 0,
+          "reset_seed": 30016
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.43
+          ],
+          "gate_errors": [
+            0.019383928536881697,
+            0.10924825633932268,
+            0.09189616903798722,
+            0.18546887600458256,
+            0.049458622628377545,
+            0.2040077093536458,
+            0.09536252025403842,
+            0.10164134333796764,
+            0.0855077060055435,
+            0.19038885997878596,
+            0.050922723591373634,
+            0.192540986894522
+          ],
+          "steps": 1036,
+          "frame_grazes": 0,
+          "reset_seed": 30017
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.42
+          ],
+          "gate_errors": [
+            0.03432571240341511,
+            0.10924548698100912,
+            0.091047849712296,
+            0.18592563310978683,
+            0.049690795042518915,
+            0.20309345501166243,
+            0.09795087068401184,
+            0.10138954292219311,
+            0.08558258282247395,
+            0.1914071420474958,
+            0.05118753051950944,
+            0.19145801094604567
+          ],
+          "steps": 1035,
+          "frame_grazes": 0,
+          "reset_seed": 30018
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.95,
+            5.43
+          ],
+          "gate_errors": [
+            0.016253247198008434,
+            0.10858769560570468,
+            0.0914085615463889,
+            0.18603197799494917,
+            0.049254839382749833,
+            0.2046674496344715,
+            0.09518961022214784,
+            0.10189629466499486,
+            0.08628259947200922,
+            0.19032357282655826,
+            0.050785997397222976,
+            0.1926819377845389
+          ],
+          "steps": 1038,
+          "frame_grazes": 0,
+          "reset_seed": 30019
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.89,
+            5.43
+          ],
+          "gate_errors": [
+            0.008160421186597914,
+            0.11075914600407775,
+            0.0922614044128966,
+            0.18564616027180858,
+            0.04960999029716202,
+            0.20348325323298835,
+            0.0981122232092441,
+            0.10134528315579897,
+            0.08531588373571153,
+            0.19086919058996893,
+            0.05089129802887417,
+            0.19158301385371598
+          ],
+          "steps": 1032,
+          "frame_grazes": 0,
+          "reset_seed": 30020
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.94,
+            5.43
+          ],
+          "gate_errors": [
+            0.01708865587155736,
+            0.10869940094284528,
+            0.09160616417450329,
+            0.18628565677302933,
+            0.049298072903874265,
+            0.2041541989209617,
+            0.09555889912582259,
+            0.10171708431168078,
+            0.08550855890686762,
+            0.19044401196002003,
+            0.05091896926537823,
+            0.1924873050696675
+          ],
+          "steps": 1037,
+          "frame_grazes": 0,
+          "reset_seed": 30021
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.43
+          ],
+          "gate_errors": [
+            0.005288091130823117,
+            0.11020810947424342,
+            0.09142071322730833,
+            0.18607569300525711,
+            0.04934486544749664,
+            0.20414989158243219,
+            0.09544794281029335,
+            0.10172576983973479,
+            0.08553243181216111,
+            0.19043747449870577,
+            0.05091367594756698,
+            0.19251871597280856
+          ],
+          "steps": 1036,
+          "frame_grazes": 0,
+          "reset_seed": 30022
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.95,
+            5.42
+          ],
+          "gate_errors": [
+            0.030974190220379047,
+            0.1069173639527966,
+            0.0922743038528397,
+            0.18447426462229477,
+            0.04852509949898699,
+            0.20271644353475154,
+            0.0952635088232832,
+            0.10211397580693868,
+            0.08615242838290192,
+            0.19111428000513017,
+            0.05094750939736597,
+            0.1926406681226502
+          ],
+          "steps": 1037,
+          "frame_grazes": 0,
+          "reset_seed": 30023
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.42
+          ],
+          "gate_errors": [
+            0.003874856952664675,
+            0.10846842315686087,
+            0.09219400533511615,
+            0.18422587401776744,
+            0.04854590345080266,
+            0.2026922777068216,
+            0.09530076984084698,
+            0.10210969181765644,
+            0.08614688669619965,
+            0.19111532022843597,
+            0.05094889285903943,
+            0.19263368300336528
+          ],
+          "steps": 1035,
+          "frame_grazes": 0,
+          "reset_seed": 30024
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.42
+          ],
+          "gate_errors": [
+            0.03115447557162505,
+            0.10948986975764659,
+            0.09157867991420784,
+            0.18436124149660577,
+            0.04858809588149683,
+            0.20259090621423498,
+            0.09595268531795897,
+            0.1017993797088998,
+            0.08644478629322887,
+            0.19083734807185623,
+            0.05073895463132518,
+            0.19288663743750287
+          ],
+          "steps": 1035,
+          "frame_grazes": 0,
+          "reset_seed": 30025
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.93,
+            5.42
+          ],
+          "gate_errors": [
+            0.0083457061048777,
+            0.11078216623122088,
+            0.09105375590445099,
+            0.18417375395227426,
+            0.04892634883391356,
+            0.20237690521561796,
+            0.09570569612274722,
+            0.10182862621279512,
+            0.08648707638373458,
+            0.19082579295811328,
+            0.05072959756992746,
+            0.1929415212813322
+          ],
+          "steps": 1035,
+          "frame_grazes": 0,
+          "reset_seed": 30026
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.94,
+            5.43
+          ],
+          "gate_errors": [
+            0.015324387899314718,
+            0.10863996074925594,
+            0.09147714113718279,
+            0.18616372033866052,
+            0.04947692136944619,
+            0.2037163322415867,
+            0.09799824065147544,
+            0.10134255182542976,
+            0.08535580741743512,
+            0.1908579386521438,
+            0.05088328313423832,
+            0.19162800809224734
+          ],
+          "steps": 1037,
+          "frame_grazes": 0,
+          "reset_seed": 30027
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.95,
+            5.42
+          ],
+          "gate_errors": [
+            0.005241569941403461,
+            0.10896458225452128,
+            0.09108866827269736,
+            0.185396602917152,
+            0.048871615618823847,
+            0.20442151111375562,
+            0.09598317030873264,
+            0.10159370504988482,
+            0.08597036766663374,
+            0.19034587785161822,
+            0.05084882594817684,
+            0.19234044435139164
+          ],
+          "steps": 1037,
+          "frame_grazes": 0,
+          "reset_seed": 30028
+        },
+        {
+          "completed": true,
+          "collision_free": true,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 12,
+          "lap_times": [
+            4.92,
+            5.43
+          ],
+          "gate_errors": [
+            0.01908080186184934,
+            0.11111525410617284,
+            0.09162109255217477,
+            0.18581387864951085,
+            0.049493279225832604,
+            0.20405654785433422,
+            0.09507641970456676,
+            0.10189231384593381,
+            0.08576997371151836,
+            0.19036839204745584,
+            0.05084384022082491,
+            0.19260326582775622
+          ],
+          "steps": 1035,
+          "frame_grazes": 0,
+          "reset_seed": 30029
+        }
+      ],
+      "checkpoint_sha256": "6fcd9ab8fb43909d159ab7fd98f3ac15eac5e1aee6877700ff9af47c893d9af3"
+    },
+    "target_perturbed": {
+      "actual": {
+        "completion": 1.0,
+        "clean_completion": 0.0,
+        "gate_frac": 1.0,
+        "clean_gate_frac": 0.6666666666666669,
+        "median_lap_s": 5.055,
+        "p90_lap_s": 5.28,
+        "track_err_m": 0.13225698092968305,
+        "gate_err_m": 0.14630068986182826,
+        "crash_rate": 0.0,
+        "smoothness": 0.05487647479689686,
+        "return": 1025.8601417184639
+      },
+      "differences": {},
+      "episodes": [
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.28
+          ],
+          "gate_errors": [
+            0.028239015715197,
+            0.16041804065333415,
+            0.07529767227971408,
+            0.2557031920230812,
+            0.09198830012240916,
+            0.2680710086024618,
+            0.02387013650554734,
+            0.1606998904160285,
+            0.07311307133507686,
+            0.25421904874526796,
+            0.09217254702083766,
+            0.2677938205212092
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30000
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.84,
+            5.2700000000000005
+          ],
+          "gate_errors": [
+            0.027644720482042764,
+            0.1594682048747048,
+            0.07326450027892795,
+            0.25156291307685846,
+            0.09256349391144861,
+            0.2635223514517284,
+            0.02483475571816146,
+            0.16016952159292622,
+            0.0726774192278472,
+            0.25481236116449485,
+            0.09241867240898362,
+            0.26734716775442374
+          ],
+          "steps": 1011,
+          "frame_grazes": 4,
+          "reset_seed": 30001
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.78,
+            5.28
+          ],
+          "gate_errors": [
+            0.025596324797299837,
+            0.16001839333001766,
+            0.07434235474529624,
+            0.25373562271573946,
+            0.09214058986638873,
+            0.26836697575694113,
+            0.024441247905895518,
+            0.1595137870668401,
+            0.07357041408320071,
+            0.25666310267004094,
+            0.09264502760038684,
+            0.26771915931217477
+          ],
+          "steps": 1006,
+          "frame_grazes": 4,
+          "reset_seed": 30002
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.79,
+            5.28
+          ],
+          "gate_errors": [
+            0.03612766426538753,
+            0.15946777155188563,
+            0.07524010572823683,
+            0.2563352910768677,
+            0.09173366334877628,
+            0.26896489782100974,
+            0.02279429174994339,
+            0.16005921557467287,
+            0.07419998560142435,
+            0.2564905254221277,
+            0.0920612629788637,
+            0.2687686345993455
+          ],
+          "steps": 1007,
+          "frame_grazes": 4,
+          "reset_seed": 30003
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.2700000000000005
+          ],
+          "gate_errors": [
+            0.03990907991694248,
+            0.1595922138366018,
+            0.07509437653804893,
+            0.252274565820387,
+            0.09261218028513528,
+            0.2639355234118039,
+            0.024807690526977524,
+            0.16021973146526397,
+            0.07289031107359467,
+            0.25499574624301236,
+            0.09249018141148774,
+            0.26871352556622996
+          ],
+          "steps": 1008,
+          "frame_grazes": 4,
+          "reset_seed": 30004
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.76,
+            5.28
+          ],
+          "gate_errors": [
+            0.04777680300544787,
+            0.15926930893316396,
+            0.07571544973396378,
+            0.2552838627962531,
+            0.09332741055718687,
+            0.2643638208214273,
+            0.033762429919192094,
+            0.15720769761223422,
+            0.07215528851842455,
+            0.2587767405633184,
+            0.09370133909102965,
+            0.26348550640028456
+          ],
+          "steps": 1004,
+          "frame_grazes": 4,
+          "reset_seed": 30005
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.82,
+            5.28
+          ],
+          "gate_errors": [
+            0.02063091772343793,
+            0.15916041544602158,
+            0.07516950269735474,
+            0.25590917439515043,
+            0.0920758838624012,
+            0.26796546297543933,
+            0.023883020543049253,
+            0.16057266028000647,
+            0.07296658863193457,
+            0.25430988006318933,
+            0.09225759572858844,
+            0.26835883540459854
+          ],
+          "steps": 1010,
+          "frame_grazes": 4,
+          "reset_seed": 30006
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8,
+            5.28
+          ],
+          "gate_errors": [
+            0.025665176747241142,
+            0.1589880960759369,
+            0.07408266145654753,
+            0.25385759024996024,
+            0.09194503511946384,
+            0.268516325638921,
+            0.023441622818639183,
+            0.16065514026386576,
+            0.07270358440937469,
+            0.2520319941653249,
+            0.09281169636046602,
+            0.26223191055002404
+          ],
+          "steps": 1008,
+          "frame_grazes": 4,
+          "reset_seed": 30007
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8,
+            5.28
+          ],
+          "gate_errors": [
+            0.021158277717861745,
+            0.16026377398019231,
+            0.07477981535227715,
+            0.2523330161927675,
+            0.09240952423943298,
+            0.26786127766015577,
+            0.024963250789138674,
+            0.16009378182945547,
+            0.07358010442456887,
+            0.256002248439958,
+            0.09216886004210922,
+            0.26869021241198043
+          ],
+          "steps": 1008,
+          "frame_grazes": 4,
+          "reset_seed": 30008
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.79,
+            5.2700000000000005
+          ],
+          "gate_errors": [
+            0.06797265205754326,
+            0.15955896896724375,
+            0.07384574419013941,
+            0.2538641954484018,
+            0.09203682281277566,
+            0.2684415110660041,
+            0.02345337953952798,
+            0.16063622516985107,
+            0.07285089697532376,
+            0.25381244754417503,
+            0.09231174376571995,
+            0.2681171460229603
+          ],
+          "steps": 1006,
+          "frame_grazes": 4,
+          "reset_seed": 30009
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.82,
+            5.28
+          ],
+          "gate_errors": [
+            0.03476651801645986,
+            0.15971960143116343,
+            0.07488798593535162,
+            0.25528202115806714,
+            0.09189536689517183,
+            0.2686267198319327,
+            0.022680959148008096,
+            0.16094870715567233,
+            0.07342240238561029,
+            0.25474287894623887,
+            0.09213125374611618,
+            0.26854533108278633
+          ],
+          "steps": 1010,
+          "frame_grazes": 4,
+          "reset_seed": 30010
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.28
+          ],
+          "gate_errors": [
+            0.04684683509741586,
+            0.1599247751440712,
+            0.07601316154959194,
+            0.2560444864820754,
+            0.09214856391154012,
+            0.26782582375563085,
+            0.023387126866931857,
+            0.15994809599811805,
+            0.07366233879478594,
+            0.25726098092541533,
+            0.09205097400018958,
+            0.26853330450367224
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30011
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.82,
+            5.2700000000000005
+          ],
+          "gate_errors": [
+            0.02868591486234871,
+            0.16041511073408496,
+            0.07398808450904319,
+            0.2518146366624941,
+            0.09253303872842777,
+            0.2635531422958147,
+            0.02424613456126479,
+            0.16047900605961565,
+            0.07296964366057046,
+            0.2546308188650113,
+            0.09224074241367008,
+            0.26802295125652775
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30012
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8,
+            5.28
+          ],
+          "gate_errors": [
+            0.05027404926714118,
+            0.1596967404464486,
+            0.07512239925933309,
+            0.25633615025756584,
+            0.09160108226376025,
+            0.2692079321302235,
+            0.02265185448512262,
+            0.16077148604145333,
+            0.07423002292210934,
+            0.2564304835432336,
+            0.09188183773763163,
+            0.26907793469329033
+          ],
+          "steps": 1008,
+          "frame_grazes": 4,
+          "reset_seed": 30013
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.84,
+            5.28
+          ],
+          "gate_errors": [
+            0.04629218427837776,
+            0.16031348935564926,
+            0.07587581939502748,
+            0.25414498404873154,
+            0.09178188022201833,
+            0.26879021326784075,
+            0.02445154751086085,
+            0.16142011722036212,
+            0.0735687642566417,
+            0.2540242178683916,
+            0.09219238490762059,
+            0.2689892980185362
+          ],
+          "steps": 1012,
+          "frame_grazes": 4,
+          "reset_seed": 30014
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.2700000000000005
+          ],
+          "gate_errors": [
+            0.03898423241318165,
+            0.1592618067310089,
+            0.07523838414396425,
+            0.252194883968023,
+            0.09260112812919084,
+            0.2639392449874364,
+            0.024777318292326832,
+            0.1602334546275171,
+            0.0729061552462995,
+            0.25498643857323494,
+            0.09248137349556662,
+            0.2687292913994417
+          ],
+          "steps": 1008,
+          "frame_grazes": 4,
+          "reset_seed": 30015
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.28
+          ],
+          "gate_errors": [
+            0.032785263746051875,
+            0.1590228041389674,
+            0.07544241640934717,
+            0.2558819039107713,
+            0.09174623557207727,
+            0.26912895615912646,
+            0.022719386193629162,
+            0.16053583147012293,
+            0.07419824202882125,
+            0.2564739517321657,
+            0.09198300772798751,
+            0.2688887426346846
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30016
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.28
+          ],
+          "gate_errors": [
+            0.05323093679597937,
+            0.15880030289496716,
+            0.07385582537338752,
+            0.25412983500609676,
+            0.09206653624836397,
+            0.2679980579031541,
+            0.024538947052700214,
+            0.1606303174080725,
+            0.07288359219948946,
+            0.25200429538140134,
+            0.09277944208274574,
+            0.2622799758563234
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30017
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.28
+          ],
+          "gate_errors": [
+            0.02408694246121323,
+            0.15927228110355995,
+            0.07364121546336215,
+            0.25386452946798505,
+            0.09225978145960226,
+            0.26882358992485983,
+            0.023969567487942434,
+            0.16023788255710125,
+            0.0740076934313011,
+            0.25643285362538526,
+            0.09257472256229533,
+            0.26748710071935855
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30018
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.83,
+            5.28
+          ],
+          "gate_errors": [
+            0.028311603668650567,
+            0.15851466861001304,
+            0.0753191448638776,
+            0.2559103303667142,
+            0.09148165514501526,
+            0.26957024621731435,
+            0.02298925361212737,
+            0.1610554510515995,
+            0.07365194352417895,
+            0.2538236521045376,
+            0.09192091114275677,
+            0.2696476400272939
+          ],
+          "steps": 1011,
+          "frame_grazes": 4,
+          "reset_seed": 30019
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.7700000000000005,
+            5.28
+          ],
+          "gate_errors": [
+            0.03463107395967311,
+            0.15962379808072433,
+            0.07649729208249557,
+            0.2565470589675837,
+            0.0922847237730354,
+            0.2670729665065087,
+            0.02638306350593456,
+            0.15864378387738856,
+            0.07251294738935979,
+            0.25755707347086304,
+            0.09235796025565127,
+            0.26632271856016393
+          ],
+          "steps": 1005,
+          "frame_grazes": 4,
+          "reset_seed": 30020
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.82,
+            5.28
+          ],
+          "gate_errors": [
+            0.02180083503257823,
+            0.1582830944488507,
+            0.0750700812356858,
+            0.25534639324040803,
+            0.09210105038015749,
+            0.2679171007839233,
+            0.02387728374860351,
+            0.16063783250532182,
+            0.07303694727022811,
+            0.2542659071672589,
+            0.09221524044975102,
+            0.2677290889026935
+          ],
+          "steps": 1010,
+          "frame_grazes": 4,
+          "reset_seed": 30021
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.28
+          ],
+          "gate_errors": [
+            0.032827221186482555,
+            0.15920478766080057,
+            0.07550536161022384,
+            0.2558018291017484,
+            0.091791465018396,
+            0.269071654835436,
+            0.02275056998876774,
+            0.16048869779993993,
+            0.0741433920544472,
+            0.25650620897729476,
+            0.09201415046359437,
+            0.2688321009906903
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30022
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.83,
+            5.28
+          ],
+          "gate_errors": [
+            0.02616294845300385,
+            0.15757903535213055,
+            0.07543681820830803,
+            0.25502182675888757,
+            0.09222361265299941,
+            0.26749807530062975,
+            0.023459024560340935,
+            0.1598890962431395,
+            0.07359936221920116,
+            0.257293835014415,
+            0.09208714661910056,
+            0.2684673946324695
+          ],
+          "steps": 1011,
+          "frame_grazes": 4,
+          "reset_seed": 30023
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.28
+          ],
+          "gate_errors": [
+            0.03423285583369748,
+            0.15866273382631202,
+            0.07518305660243188,
+            0.2524915023189828,
+            0.0929773549582382,
+            0.2663988693361383,
+            0.02513524171574279,
+            0.15961151961570536,
+            0.07341100980182123,
+            0.2575731367073439,
+            0.09225071639281078,
+            0.2679803830762447
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30024
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.28
+          ],
+          "gate_errors": [
+            0.024058938195094862,
+            0.15923790737520158,
+            0.07531595439154085,
+            0.255957600433163,
+            0.09156908458288872,
+            0.26949325169608535,
+            0.022806496524678352,
+            0.16099069914461525,
+            0.0734815953065332,
+            0.2547188814442908,
+            0.0921013553108647,
+            0.26859383945806065
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30025
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.28
+          ],
+          "gate_errors": [
+            0.026825022476100604,
+            0.16020630409386066,
+            0.0750603086348275,
+            0.2560316179933908,
+            0.09209895523772696,
+            0.2679171591609192,
+            0.023928971168295066,
+            0.16049484599438685,
+            0.07330281864994133,
+            0.25422825572954727,
+            0.09229196178528117,
+            0.2677488436988549
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30026
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.82,
+            5.2700000000000005
+          ],
+          "gate_errors": [
+            0.018453372466737672,
+            0.15900188613026378,
+            0.07494746686124797,
+            0.25239999257060486,
+            0.09243146606063299,
+            0.26826367763080616,
+            0.024847987352677934,
+            0.16100322566092898,
+            0.0731742833486529,
+            0.25416974497887385,
+            0.09203285369370058,
+            0.26853744918163547
+          ],
+          "steps": 1009,
+          "frame_grazes": 4,
+          "reset_seed": 30027
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.83,
+            5.2700000000000005
+          ],
+          "gate_errors": [
+            0.03799441950815893,
+            0.1589343357514383,
+            0.07389689566862337,
+            0.251707037991409,
+            0.09243222247408897,
+            0.26386399303037633,
+            0.024239087054169755,
+            0.16059422704763734,
+            0.07287790296137911,
+            0.25433878699316975,
+            0.09226726276256529,
+            0.26835876487003707
+          ],
+          "steps": 1010,
+          "frame_grazes": 4,
+          "reset_seed": 30028
+        },
+        {
+          "completed": true,
+          "collision_free": false,
+          "crashed": false,
+          "gates_passed": 12,
+          "clean_gates_passed": 8,
+          "lap_times": [
+            4.8100000000000005,
+            5.2700000000000005
+          ],
+          "gate_errors": [
+            0.046401177467111594,
+            0.16100272537957022,
+            0.07492901218732664,
+            0.2520405828607692,
+            0.09252978677207084,
+            0.26394456938630684,
+            0.024607729550235446,
+            0.16031504550759398,
+            0.07276660127528524,
+            0.25426745909657333,
+            0.0924714396797742,
+            0.26764284203151034
+          ],
+          "steps": 1008,
+          "frame_grazes": 4,
+          "reset_seed": 30029
+        }
+      ],
+      "checkpoint_sha256": "6fcd9ab8fb43909d159ab7fd98f3ac15eac5e1aee6877700ff9af47c893d9af3"
+    }
+  },
+  "wall_s": 33.946500062942505
+}

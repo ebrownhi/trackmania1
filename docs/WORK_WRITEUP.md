@@ -1,5 +1,7 @@
 # Drone Sim-to-Sim: Audit & Rounds 5–6 Write-up
 
+> **Post-audit status (2026-11-28):** This is a historical experiment/work record. The [revised report](FINAL_REPORT_DRAFT.md) and [audit](FINAL_REPORT_AUDIT.md) correct interpretations of gate clearance versus physical contact, separately adapted target conditions, legacy thrust randomization, uncertainty and the withdrawn return-gap theorem. New Exp 31/32 protocols and completed evidence are in [POST_AUDIT_EXPERIMENTS.md](POST_AUDIT_EXPERIMENTS.md) and [REPORT_EVIDENCE.md](REPORT_EVIDENCE.md). Original numerical tables below are retained.
+
 As of 2026-11-27. Also published as a Claude Doc: https://claude.ai/artifact/2wU1Kkw6ug4a9N2WvB26UE
 
 The drone branch (L2F source → PyBullet target) now has a documented result for every proposal hypothesis, ablation and
