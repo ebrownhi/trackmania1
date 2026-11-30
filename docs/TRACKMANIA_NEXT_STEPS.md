@@ -4,6 +4,8 @@ As of 2026-11-30, after `bf3e9eb`. This file is a review of `docs/TRACKMANIA_VS_
 ranked list of what to do next. Nominal training (TM Exp 1) and the source-side interface gap (TM Exp 2) are done. Nothing
 has run on the live game, and H2–H4 have not started on Trackmania.
 
+> **Superseded by `docs/TRACKMANIA_NEXT_STEPS_ROUND4.md`** (after `cc33616`) for what to do next.
+
 ## Status (updated 2026-11-30)
 
 Results for finished items are in `docs/TRACKMANIA_ROUND3.md`.
