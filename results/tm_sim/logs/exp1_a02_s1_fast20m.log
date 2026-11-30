@@ -1,0 +1,12 @@
+[exp1_a02_s1_fast20m] 1,000,000 steps     88s  greedy     10 m (0.01) timeout   race None  train ret -26.6
+[exp1_a02_s1_fast20m] 2,000,000 steps    179s  greedy     65 m (0.08) timeout   race None  train ret -27.1
+[exp1_a02_s1_fast20m] 3,000,000 steps    271s  greedy     65 m (0.08) timeout   race None  train ret -27.3
+[exp1_a02_s1_fast20m] 4,000,000 steps    363s  greedy     65 m (0.08) timeout   race None  train ret -27.3
+[exp1_a02_s1_fast20m] 5,000,000 steps    454s  greedy     66 m (0.08) timeout   race None  train ret -27.4
+[exp1_a02_s1_fast20m] 6,000,000 steps    544s  greedy     68 m (0.08) timeout   race None  train ret -27.4
+[exp1_a02_s1_fast20m] 7,000,000 steps    634s  greedy     64 m (0.08) timeout   race None  train ret -27.4
+[exp1_a02_s1_fast20m] 8,000,000 steps    724s  greedy     64 m (0.08) timeout   race None  train ret -27.4
+[exp1_a02_s1_fast20m] 9,000,000 steps    814s  greedy     64 m (0.08) timeout   race None  train ret -27.4
+[exp1_a02_s1_fast20m] 10,000,000 steps    904s  greedy     64 m (0.07) timeout   race None  train ret -27.4
+[exp1_a02_s1_fast20m] 11,000,000 steps    996s  greedy     64 m (0.07) timeout   race None  train ret -27.4
+[exp1_a02_s1_fast20m] 12,000,000 steps   1086s  greedy     64 m (0.08) timeout   race None  train ret -27.4
