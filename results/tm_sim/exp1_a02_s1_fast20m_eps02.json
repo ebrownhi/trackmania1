@@ -127,6 +127,76 @@
       "return": 2.4331256970763206,
       "policy_steps": 325,
       "action_changes": 106
+    },
+    {
+      "steps": 8000000,
+      "wall_s": 760.5,
+      "train_ep_return": 2.2484352588653564,
+      "progress_m": 851.4081420898438,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 1639,
+      "race_s": 16.39,
+      "return": 2.264984793961048,
+      "policy_steps": 328,
+      "action_changes": 142
+    },
+    {
+      "steps": 9000000,
+      "wall_s": 857.1,
+      "train_ep_return": 2.203584909439087,
+      "progress_m": 851.4081420898438,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 1600,
+      "race_s": 16.0,
+      "return": 2.6358365640044212,
+      "policy_steps": 320,
+      "action_changes": 117
+    },
+    {
+      "steps": 10000000,
+      "wall_s": 954.1,
+      "train_ep_return": 2.5070366859436035,
+      "progress_m": 851.4081420898438,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 1609,
+      "race_s": 16.09,
+      "return": 2.5505641251802444,
+      "policy_steps": 322,
+      "action_changes": 133
+    },
+    {
+      "steps": 11000000,
+      "wall_s": 1051.8,
+      "train_ep_return": 2.4511351585388184,
+      "progress_m": 851.4081420898438,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 1599,
+      "race_s": 15.99,
+      "return": 2.6402121484279633,
+      "policy_steps": 320,
+      "action_changes": 110
+    },
+    {
+      "steps": 12000000,
+      "wall_s": 1148.8,
+      "train_ep_return": 2.332366466522217,
+      "progress_m": 851.4081420898438,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 1654,
+      "race_s": 16.54,
+      "return": 2.107575736939907,
+      "policy_steps": 331,
+      "action_changes": 99
     }
   ]
 }
