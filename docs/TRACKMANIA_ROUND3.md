@@ -19,9 +19,9 @@ the live-observation check, which use captures from the live game on the Windows
 - **The ARM physics gap is small and grows with contact.** The live game on this laptop matches TMNF-C bit for bit
   for the first 2–3 s of a drive. On a smooth drive the position error stays under 9 cm over 12 s. After a wall contact
   it passes 1 m within 2 s of the contact and reaches 37 m. The drone's L2F → PyBullet gap is 0.83 m at 1 s.
-- **The live-game observation path is ready.** Building the policy observation from TMInterface game state, with
-  TMNF-C's own route tracker called through ctypes, reproduces TMNF-C's observation within 2e-5 on every feature of a
-  real game capture. The paused-lockstep client (`tm_sim/live_lockstep.py`) is written but not yet run.
+- **A trained policy finishes the live game.** The A02 policy (15.84 s in TMNF-C) finishes the real game in 15.85 s
+  in paused lockstep and 15.90 s in real time. The measured live action delay is about 10 ms. The observation comes
+  from game state through TMNF-C's own route tracker, and matches TMNF-C within 2e-5 on a real game capture.
 
 ## Item 3: one recipe for all six seeds
 
@@ -106,9 +106,13 @@ seeds). The fast trainer gained per-tick delay for this (`tm_sim/fast_vec.py`). 
 - **Still running:** the Theorem 2.2 ablation (same DR, but only a_{t-1} in the observation, `_h2dr30_h1`). Its
   result will be added here.
 
-Drone comparison (Exp 30): latency-only DR is also the drone's best target-agnostic method (target clean completion
-0.80 vs 0.49 nominal). H2's latency half now holds on both platforms. The dynamics-DR half needs a nonzero physics
-gap on Trackmania, which only the ARM live game has.
+Drone comparison: the audited report (`docs/FINAL_REPORT_DRAFT.md`) rates the drone's latency-DR benefit as
+unresolved. Exp 30 had 0.80 vs 0.49 strict clearance in the nominal target, but the ten-seed Exp 31 gives 0.79 vs
+0.64, with a paired interval crossing zero, and the perturbed target reverses. The drone's targets only add 20–30 ms of
+delay, though. On Trackmania we test the delay range directly (100–300 ms), where the nominal policy clearly fails,
+and there latency DR gives a large, CI-separated gain. So H2's latency half has clear support on Trackmania under
+large delays, and remains unresolved on the drone at its small target delays. The dynamics-DR half needs a nonzero
+physics gap on Trackmania, which only the ARM live game has.
 
 ## Item 7: the ARM physics gap over a trajectory
 
@@ -126,7 +130,38 @@ driving damps the rounding difference; contact amplifies it, as expected of a ch
 target is a "middle level" of Δf: small during closed-loop driving, but large in any policy that touches walls. For
 H4, a residual model on the ARM target has a real but contact-dominated signal to learn.
 
-## Item 6 (prepared): live-game observation from game state
+## Items 6 and 8: a trained policy drives the live game
+
+The A02 s0 policy (2 cm recipe, 15.84 s in TMNF-C) raced the real game on this laptop through TMInterface
+(`tm_sim/live_lockstep.py`, launched by `tm_sim/runs/live_rung_a.sh`). The comparison is with the same policy's greedy
+run in TMNF-C, results in `results/tm_sim/live_rung_{a,c}_*.json`.
+
+| | TMNF-C | Live, paused lockstep (rung a) | Live, real time (rung c) |
+| --- | --- | --- | --- |
+| Finished / race time | yes / 15.84 s | yes / 15.85 s | yes / 15.90 s |
+| First decision with different keys | — | 15 of 317 | 25 of 317 |
+| Position difference at 1 / 2 / 5 / 10 s | — | 0.15 / 0.28 / 0.33 / 2.0 m | 0.33 / 0.86 / 1.6 / 4.7 m |
+| Action delay | 0 | 0 (the game waits for each decision) | 1 tick (10 ms) for 310 of 318 decisions, 2–4 ticks for 8 |
+
+- **Rung (a) isolates the ARM physics gap.** The interface is exact, so the only difference from TMNF-C is the game's
+  physics under Prism. The rung was run twice with identical results; the run is deterministic. The keys first
+  differ after 0.75 s, well before positions diverge in the open-loop replays (2–3 s). The policy reads internal
+  wheel state, which already differs at tick 1, and a near-tie between two actions flips. From there the two runs
+  take slightly different lines, up to 2.7 m apart, and still finish 10 ms apart. On A02 the closed-loop policy
+  absorbs the ARM physics gap almost entirely.
+- **Rung (c) measures the live interface gap.**
+  - The game ran at 100 Hz wall clock and the policy computed in a worker thread.
+  - Measured action delay: one tick for 97% of decisions, at most 4 ticks (40 ms).
+  - 389 of about 1,590 ticks started late (WSL scheduling stalls, tick work p99 69 ms) and were caught up, so the
+    game clock jitters around wall-clock 100 Hz.
+  - Race time cost: 0.06 s (0.4%).
+  - On this setup, the real live interface gap is about 10 ms of delay plus some timing jitter. That is far below the
+    100–300 ms where TM Exp 3 sees losses.
+- **H1 on the live game:** nominal PPO transfers to the live game with no loss on A02 at both rungs, consistent with
+  the source-side ladder (lossless at ≤ 50 ms). This is one policy and one run per rung: a demonstration, not a rate.
+  Sampled runs, A01 and the DR policies are the natural next runs.
+
+## Item 6: live-game observation from game state
 
 `code/tmnf/live.py` builds the policy observation from TMInterface's `SimStateData`:
 
@@ -146,9 +181,8 @@ Checks:
     `real_time_state.field_108`; the quaternion order is the same as TMNF-C's.
 - `test_live_route_tracker_matches_native_env`: the tracker reproduces the native race block exactly over a 15 s drive.
 
-The paused-lockstep client `tm_sim/live_lockstep.py` and its launcher `tm_sim/runs/live_rung_a.sh` run the same policy
-greedily in TMNF-C and then in the live game. They report both race times, the first decision where the two runs
-differ, and the position gap. Not run yet.
+The client `tm_sim/live_lockstep.py` and its launcher `tm_sim/runs/live_rung_a.sh` run the same policy greedily in
+TMNF-C and then in the live game, paused lockstep by default and real time with `--realtime` (results above).
 
 ## Also in this round
 
@@ -172,4 +206,4 @@ differ, and the position gap. Not run yet.
   16-step buffer, evaluated at every d). That student crashed 1.00 at 120 ms in the source. The fixed-d `buffer16` was
   trained at each test delay.
 - Item 5 ablation (a_{t-1} only), running.
-- Item 6: run the live client. Item 8 (live real time) and item 9 (H3, H4) not started.
+- Live rungs on A01, with sampled runs and the DR policies; item 9 (H3, H4) not started.

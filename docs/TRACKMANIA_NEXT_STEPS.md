@@ -15,9 +15,10 @@ Results for finished items are in `docs/TRACKMANIA_ROUND3.md`.
 | 3 | Done (all six seeds at 2 cm; gap ladder rerun) |
 | 4 | Done: tracks indistinguishable to 200 ms, separate at 300 ms |
 | 5 | Done: latency DR 0.87 vs nominal 0.17 finish at 300 ms; 6% slower at 0 ms. The a_{t-1} ablation is running |
-| 6 | Prepared: observation from game state validated on a capture (≤ 2e-5); client written, not yet run |
+| 6 | Done (A02, one greedy run): live game 15.85 s vs TMNF-C 15.84 s in paused lockstep |
 | 7 | Done: bit-identical for 2–3 s; ≤ 9 cm over 12 s without contact; 37 m after a wall contact |
-| 8, 9 | Not started |
+| 8 | Done (A02, one greedy run): 15.90 s in real time; measured action delay 10 ms (max 40 ms) |
+| 9 | Not started |
 | Housekeeping | `codex/report-audit-repairs` merged; stale `TRACKMANIA_VS_DRONE.md` items marked |
 
 ## Summary

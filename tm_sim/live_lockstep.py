@@ -117,6 +117,114 @@ def live_rollout(model, track, map_name, port, hist, max_ticks):
             "decide_ms_mean": 1000.0 * float(np.mean(decide_s)) if decide_s else None}
 
 
+def live_realtime(model, track, map_name, port, hist, max_ticks, deterministic=True):
+    """Rung (c): the game advances at 100 Hz wall clock regardless of the policy. The main loop answers every tick
+    within its 10 ms slot with the newest available keys; every 5 ticks it hands the current observation to a worker
+    thread, and the worker's action is applied from the first tick after it is ready. The realized action delay
+    (ticks between the observed state and the first tick the resulting keys are applied) and the achieved tick rate
+    are recorded, so the interface gap is measured, not assumed."""
+    import queue
+    import threading
+
+    sys.path[:0] = [ORACLE, TMI_SITE]
+    from determinism_test import TICK_MS, map_command, wait_for_race_start
+    from tmi_client import MessageType, TMInterface
+
+    from tmnf.live import RouteTracker, car_state_from_game, game_transform
+
+    builder, tracker = ObservationBuilder("exact"), RouteTracker(track)
+    history = np.zeros((hist, 12), np.float32)
+    history[:, NEUTRAL_DISCRETE_ACTION] = 1.0
+    jobs, done = queue.Queue(maxsize=1), queue.Queue()
+
+    def worker():
+        while True:
+            item = jobs.get()
+            if item is None:
+                return
+            obs, tick = item
+            done.put((int(model.predict(obs, deterministic=deterministic)[0]), tick))
+
+    thread = threading.Thread(target=worker, daemon=True)
+    thread.start()
+    iface = TMInterface(port, timeout=60)
+    keys = (False, False, False, False)
+    actions, delays, tick_wall_ms, positions = [], [], [], []
+    finish_ms, ticks, busy, late_ticks = None, 0, False, 0
+    try:
+        msg = iface.read_message_type()
+        if msg != MessageType.SC_ON_CONNECT_SYNC:
+            raise RuntimeError(f"expected connect sync, got {msg.name}")
+        iface.set_timeout(300_000)
+        iface.set_on_step_period(TICK_MS)
+        iface.set_speed(1.0)
+        for cmd in ("set countdown_speed 5", "set autorewind false", "set use_valseed false", map_command(map_name)):
+            iface.execute_command(cmd)
+        iface.respond(msg)
+        msg, state = wait_for_race_start(iface)
+        tracker.reset(*game_transform(state))
+        positions.append(np.asarray(game_transform(state)[1]))
+        t_start = time.perf_counter()
+        while finish_ms is None and ticks < max_ticks:
+            t_tick = time.perf_counter()
+            if ticks % HOLD_TICKS == 0 and not busy:
+                obs = np.concatenate([builder.build(car_state_from_game(state, tracker)), history.ravel()])
+                jobs.put((obs, ticks))
+                busy = True
+            try:
+                a, obs_tick = done.get_nowait()
+                busy = False
+                keys = discrete_to_keys(a)
+                actions.append(a)
+                delays.append(ticks - obs_tick)
+                history = np.roll(history, -1, axis=0)
+                history[-1] = 0.0
+                history[-1, a] = 1.0
+            except queue.Empty:
+                pass
+            left, right, gas, brake = keys
+            iface.set_input_state(left=left, right=right, accelerate=gas, brake=brake)
+            iface.respond(msg)
+            while True:
+                msg = iface.read_message_type()
+                if msg == MessageType.SC_RUN_STEP_SYNC:
+                    iface.read_run_step()
+                    break
+                if msg in (MessageType.SC_CHECKPOINT_COUNT_CHANGED_SYNC, MessageType.SC_LAP_COUNT_CHANGED_SYNC):
+                    current, target = iface.read_count_change()
+                    if msg == MessageType.SC_CHECKPOINT_COUNT_CHANGED_SYNC and current == target:
+                        finish_ms = int(iface.get_simulation_state().race_time)
+                        iface.prevent_simulation_finish()
+                    iface.respond(msg)
+                    continue
+                raise RuntimeError(f"unexpected TMInterface message {msg.name}")
+            ticks += 1
+            state = iface.get_simulation_state()
+            R, p = game_transform(state)
+            tracker.step(R, p)
+            positions.append(np.asarray(p))
+            elapsed = time.perf_counter() - t_tick
+            tick_wall_ms.append(1000.0 * elapsed)
+            slack = t_start + ticks * TICK_MS / 1000.0 - time.perf_counter()
+            if slack > 0:
+                time.sleep(slack)  # hold the game to wall-clock 100 Hz
+            else:
+                late_ticks += 1
+        iface.set_input_state(left=False, right=False, accelerate=False, brake=False)
+        iface.respond(msg)
+    finally:
+        jobs.put(None)
+        progress_m = float(tracker.state.unwrapped_progress)
+        iface.close()
+        tracker.close()
+    wall_s = time.perf_counter() - t_start
+    return {"actions": actions, "positions": np.array(positions), "finished": finish_ms is not None,
+            "race_s": finish_ms / 1000.0 if finish_ms is not None else None, "ticks": ticks, "progress_m": progress_m,
+            "achieved_tick_hz": ticks / wall_s, "late_ticks": late_ticks,
+            "tick_work_ms_mean": float(np.mean(tick_wall_ms)), "tick_work_ms_p99": float(np.percentile(tick_wall_ms, 99)),
+            "action_delay_ticks": {str(k): int(v) for k, v in zip(*np.unique(delays, return_counts=True))}}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--model", required=True)
@@ -125,6 +233,8 @@ def main():
     p.add_argument("--port", type=int, default=8479)
     p.add_argument("--max-ticks", type=int, default=6000)
     p.add_argument("--tag", default="")
+    p.add_argument("--realtime", action="store_true",
+                   help="rung (c): game at 100 Hz wall clock, policy in a worker thread, measured action delay")
     args = p.parse_args()
     setup_torch()
     from stable_baselines3 import PPO
@@ -133,24 +243,33 @@ def main():
     hist = (model.observation_space.shape[0] - 61) // 12
     src = source_rollout(model, args.track, hist)
     print(f"TMNF-C: {src['termination']} race {src['race_s']} s, {len(src['actions'])} decisions", flush=True)
-    live = live_rollout(model, args.track, args.map or f"{args.track.upper()}-Race", args.port, hist, args.max_ticks)
-    print(f"live game: finished {live['finished']} race {live['race_s']} s, {len(live['actions'])} decisions, "
-          f"policy {live['decide_ms_mean']:.2f} ms/decision", flush=True)
+    map_name = args.map or f"{args.track.upper()}-Race"
+    if args.realtime:
+        live = live_realtime(model, args.track, map_name, args.port, hist, args.max_ticks)
+        print(f"live game (real time): finished {live['finished']} race {live['race_s']} s, "
+              f"{live['achieved_tick_hz']:.1f} Hz achieved, {live['late_ticks']} late ticks, tick work "
+              f"{live['tick_work_ms_mean']:.2f} ms mean / {live['tick_work_ms_p99']:.2f} p99, "
+              f"action delay ticks {live['action_delay_ticks']}", flush=True)
+    else:
+        live = live_rollout(model, args.track, map_name, args.port, hist, args.max_ticks)
+        print(f"live game: finished {live['finished']} race {live['race_s']} s, {len(live['actions'])} decisions, "
+              f"policy {live['decide_ms_mean']:.2f} ms/decision", flush=True)
     n = min(len(src["actions"]), len(live["actions"]))
     diff = [i for i in range(n) if src["actions"][i] != live["actions"][i]]
-    m = min(len(src["positions"]), len(live["positions"]))
-    err = np.linalg.norm(src["positions"][:m] - live["positions"][:m], axis=1)
+    live_pos = live["positions"][::HOLD_TICKS]  # source positions are per decision (every 5 ticks)
+    m = min(len(src["positions"]), len(live_pos))
+    err = np.linalg.norm(src["positions"][:m] - live_pos[:m], axis=1)
     first_decision = diff[0] if diff else None
     print(f"first decision with different keys: {first_decision} (of {n}); position difference "
           f"max {err.max():.3g} m, at 1/2/5/10 s: "
-          + ", ".join(f"{err[k]:.3g}" if k < m else "-" for k in (100, 200, 500, 1000)), flush=True)
+          + ", ".join(f"{err[k]:.3g}" if k < m else "-" for k in (20, 40, 100, 200)), flush=True)
     stem = os.path.splitext(os.path.basename(args.model))[0]
-    save_json(f"live_rung_a_{stem}{args.tag}.json", {
+    save_json(f"live_rung_{'c' if args.realtime else 'a'}_{stem}{args.tag}.json", {
         "args": vars(args),
         "source": {k: v for k, v in src.items() if k not in ("positions",)},
         "live": {k: v for k, v in live.items() if k not in ("positions",)},
         "first_different_decision": first_decision, "different_decisions": len(diff),
-        "position_error_m_every_10_ticks": err[::10].round(5).tolist(),
+        "position_error_m_every_decision": err.round(5).tolist(),
     })
 
 
