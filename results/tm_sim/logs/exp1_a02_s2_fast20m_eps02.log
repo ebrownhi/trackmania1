@@ -1,1 +1,3 @@
 [exp1_a02_s2_fast20m_eps02] 1,000,000 steps     87s  greedy    139 m (0.16) stuck     race None  train ret -25.8
+[exp1_a02_s2_fast20m_eps02] 2,000,000 steps    176s  greedy     67 m (0.08) stuck     race None  train ret -25.9
+[exp1_a02_s2_fast20m_eps02] 3,000,000 steps    268s  greedy    851 m (1.00) finish    race 26.31  train ret -6.5

@@ -239,6 +239,34 @@
       "return": 23.612099543213844,
       "policy_steps": 562,
       "action_changes": 210
+    },
+    {
+      "steps": 16000000,
+      "wall_s": 1448.5,
+      "train_ep_return": 22.733871459960938,
+      "progress_m": 2212.947265625,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 2981,
+      "race_s": 29.81,
+      "return": 22.388127513229847,
+      "policy_steps": 597,
+      "action_changes": 205
+    },
+    {
+      "steps": 17000000,
+      "wall_s": 1543.8,
+      "train_ep_return": 20.898059844970703,
+      "progress_m": 2168.652099609375,
+      "progress": 0.9799836323695157,
+      "finished": false,
+      "termination": "timeout",
+      "ticks": 8852,
+      "race_s": null,
+      "return": -37.82032084465027,
+      "policy_steps": 1771,
+      "action_changes": 758
     }
   ]
 }

@@ -14,8 +14,9 @@ As of 2026-11-29. Trackmania numbers come from `results/tm_sim/` (scripts in `tm
   action delay.
 - **Bug found in our setup, not TMNF-C:** our env used the library's 1 mm/tick "stuck" threshold instead of the
   TMNF-C recipe's 2 cm. Policies learned to dither in place and never got cut off as stuck, which is why A02 seeds 1
-  and 2 failed. Early sign that the fix works: A02 seed 1 reached 79% at 1M decisions with 2 cm, vs 8% at 14M with
-  1 mm. Those runs are still training. Earlier results used 1 mm.
+  and 2 failed. **With 2 cm both now finish A02:** seed 1 at 2M decisions (19.85 s), seed 2 at 3M (26.31 s). With 1 mm
+  they were still stuck below 20% at 14M. The runs continue to 20M, and A01 seed 1 (never past 1711 m with 1 mm) is
+  queued with 2 cm. Earlier results used 1 mm.
 - **Not done yet:** anything on the live game, H2 (latency randomization), H3 (sensor-limited students) and H4
   (residuals) on Trackmania.
 - **Where to react:** the H1 reading ("nearly lossless" only on forgiving tracks), and whether A01 should be the

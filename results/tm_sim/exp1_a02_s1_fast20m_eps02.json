@@ -43,6 +43,34 @@
       "return": -16.784177780151367,
       "policy_steps": 682,
       "action_changes": 59
+    },
+    {
+      "steps": 2000000,
+      "wall_s": 184.2,
+      "train_ep_return": -3.3024041652679443,
+      "progress_m": 851.4081420898438,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 1985,
+      "race_s": 19.85,
+      "return": -0.9850686304271221,
+      "policy_steps": 397,
+      "action_changes": 129
+    },
+    {
+      "steps": 3000000,
+      "wall_s": 279.1,
+      "train_ep_return": 0.7674018144607544,
+      "progress_m": 851.4081420898438,
+      "progress": 1.0,
+      "finished": true,
+      "termination": "finish",
+      "ticks": 1688,
+      "race_s": 16.88,
+      "return": 1.818801410496235,
+      "policy_steps": 338,
+      "action_changes": 111
     }
   ]
 }

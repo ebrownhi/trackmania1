@@ -14,3 +14,5 @@
 [exp1_a01_s2_fast20m] 13,000,000 steps   1174s  greedy   2213 m (1.00) finish    race 33.28  train ret 6.8
 [exp1_a01_s2_fast20m] 14,000,000 steps   1261s  greedy   2213 m (1.00) finish    race 30.83  train ret 17.3
 [exp1_a01_s2_fast20m] 15,000,000 steps   1354s  greedy   2213 m (1.00) finish    race 28.1  train ret 22.2
+[exp1_a01_s2_fast20m] 16,000,000 steps   1448s  greedy   2213 m (1.00) finish    race 29.81  train ret 22.7
+[exp1_a01_s2_fast20m] 17,000,000 steps   1544s  greedy   2169 m (0.98) timeout   race None  train ret 20.9
