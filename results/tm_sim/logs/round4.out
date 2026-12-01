@@ -1,0 +1,17 @@
+round4 start Mon Nov 30 15:39:26 EST 2026
+15:39:26 exp3 --name
+15:39:26 exp3 --name
+15:39:26 start exp1_a01_s3_h2dr30 
+15:39:45 start exp1_a01_s4_h2dr30 
+11:02:39 end exp1_a01_s3_h2dr30 exit 0
+11:02:57 end exp1_a01_s4_h2dr30 exit 0
+11:03:11 start exp1_a01_s5_h2dr30 
+11:03:34 start exp1_a01_s3_h2dr30_h1 
+11:49:38 end exp1_a01_s5_h2dr30 exit 0
+11:49:45 start exp1_a01_s4_h2dr30_h1 
+11:52:30 end exp1_a01_s3_h2dr30_h1 exit 0
+11:52:35 start exp1_a01_s5_h2dr30_h1 
+12:36:14 end exp1_a01_s4_h2dr30_h1 exit 0
+12:36:26 start exp1_a01_s0_fast20m_eps02_h1 
+12:38:59 end exp1_a01_s5_h2dr30_h1 exit 0
+12:39:16 start exp1_a01_s1_fast20m_eps02_h1 

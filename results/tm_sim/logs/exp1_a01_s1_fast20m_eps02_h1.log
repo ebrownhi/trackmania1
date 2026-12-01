@@ -1,0 +1,8 @@
+[exp1_a01_s1_fast20m_eps02_h1] 1,000,000 steps    137s  greedy     96 m (0.04) stuck     race None  train ret -44.1
+[exp1_a01_s1_fast20m_eps02_h1] 2,000,000 steps    274s  greedy    646 m (0.29) stuck     race None  train ret -33.3
+[exp1_a01_s1_fast20m_eps02_h1] 3,000,000 steps    410s  greedy   1851 m (0.84) stuck     race None  train ret -34.4
+[exp1_a01_s1_fast20m_eps02_h1] 4,000,000 steps    549s  greedy   1727 m (0.78) off_track race None  train ret -36.4
+[exp1_a01_s1_fast20m_eps02_h1] 5,000,000 steps    704s  greedy   1626 m (0.73) stuck     race None  train ret -33.5
+[exp1_a01_s1_fast20m_eps02_h1] 6,000,000 steps    879s  greedy   2213 m (1.00) finish    race 48.85  train ret -31.8
+[exp1_a01_s1_fast20m_eps02_h1] 7,000,000 steps   1057s  greedy    920 m (0.42) stuck     race None  train ret -35.1
+[exp1_a01_s1_fast20m_eps02_h1] 8,000,000 steps   1241s  greedy    737 m (0.33) stuck     race None  train ret -39.7

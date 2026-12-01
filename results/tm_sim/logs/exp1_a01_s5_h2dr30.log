@@ -1,0 +1,21 @@
+[exp1_a01_s5_h2dr30] 1,000,000 steps    147s  greedy    104 m (0.05) stuck     race None  train ret -39.0
+[exp1_a01_s5_h2dr30] 2,000,000 steps    299s  greedy    104 m (0.05) stuck     race None  train ret -39.2
+[exp1_a01_s5_h2dr30] 3,000,000 steps    443s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 4,000,000 steps    574s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 5,000,000 steps    711s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 6,000,000 steps    846s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 7,000,000 steps    981s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 8,000,000 steps   1119s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 9,000,000 steps   1257s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 10,000,000 steps   1394s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 11,000,000 steps   1534s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 12,000,000 steps   1678s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 13,000,000 steps   1817s  greedy      0 m (0.00) off_track race None  train ret -34.2
+[exp1_a01_s5_h2dr30] 14,000,000 steps   1952s  greedy      0 m (0.00) off_track race None  train ret -34.2
+[exp1_a01_s5_h2dr30] 15,000,000 steps   2090s  greedy      0 m (0.00) off_track race None  train ret -34.2
+[exp1_a01_s5_h2dr30] 16,000,000 steps   2229s  greedy      0 m (0.00) off_track race None  train ret -34.2
+[exp1_a01_s5_h2dr30] 17,000,000 steps   2367s  greedy      0 m (0.00) off_track race None  train ret -34.2
+[exp1_a01_s5_h2dr30] 18,000,000 steps   2505s  greedy      0 m (0.00) off_track race None  train ret -34.2
+[exp1_a01_s5_h2dr30] 19,000,000 steps   2641s  greedy      0 m (0.00) off_track race None  train ret -34.3
+[exp1_a01_s5_h2dr30] 20,000,000 steps   2779s  greedy      0 m (0.00) off_track race None  train ret -34.2
+[exp1_a01_s5_h2dr30] final {'last': {'greedy': {'progress_m': 0.0, 'progress': 0.0, 'finished': False, 'termination': 'off_track', 'ticks': 452, 'race_s': None, 'return': -34.18794250488281, 'policy_steps': 91, 'action_changes': 8}, 'sampled_finish_rate': 0.0, 'sampled_mean_progress': 0.0}, 'best': {'greedy': {'progress_m': 103.68537139892578, 'progress': 0.046853972984142504, 'finished': False, 'termination': 'stuck', 'ticks': 1369, 'race_s': None, 'return': -36.37529754638672, 'policy_steps': 274, 'action_changes': 17}, 'sampled_finish_rate': 0.0, 'sampled_mean_progress': 0.016917019796878544}}
