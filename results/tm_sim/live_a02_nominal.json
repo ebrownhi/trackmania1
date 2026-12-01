@@ -1,0 +1,507 @@
+{
+  "args": {
+    "models": [
+      "results/tm_sim/exp1_a02_s0_fast20m_eps02_best.zip",
+      "results/tm_sim/exp1_a02_s1_fast20m_eps02_best.zip",
+      "results/tm_sim/exp1_a02_s2_fast20m_eps02_best.zip"
+    ],
+    "track": "a02",
+    "name": "a02_nominal",
+    "delays_ms": [
+      0
+    ],
+    "episodes": 10,
+    "port": 8479
+  },
+  "budget_ticks": 3406,
+  "results": {
+    "exp1_a02_s0_fast20m_eps02_best.zip": {
+      "0": [
+        {
+          "finished": true,
+          "race_s": 15.9,
+          "termination": "finish",
+          "progress": 0.9952091373214081,
+          "ticks": 1591,
+          "late_ticks": 794,
+          "wall_s": 15.93738186400003,
+          "delay_ticks_mean": 1.0977917981072556,
+          "delay_ticks_max": 5,
+          "delay_ticks_hist": {
+            "1": 292,
+            "2": 21,
+            "3": 3,
+            "5": 1
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 15.96,
+          "termination": "finish",
+          "progress": 0.9954689321193614,
+          "ticks": 1597,
+          "late_ticks": 535,
+          "wall_s": 15.963310993999926,
+          "delay_ticks_mean": 1.046875,
+          "delay_ticks_max": 2,
+          "delay_ticks_hist": {
+            "1": 305,
+            "2": 15
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 15.96,
+          "termination": "finish",
+          "progress": 0.9956856428462413,
+          "ticks": 1597,
+          "late_ticks": 1423,
+          "wall_s": 16.18353644299998,
+          "delay_ticks_mean": 1.18125,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 270,
+            "2": 42,
+            "3": 8
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 16.03,
+          "termination": "finish",
+          "progress": 0.995036657662502,
+          "ticks": 1604,
+          "late_ticks": 767,
+          "wall_s": 16.06260816400004,
+          "delay_ticks_mean": 1.0778816199376946,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 297,
+            "2": 23,
+            "3": 1
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 16.03,
+          "termination": "finish",
+          "progress": 0.9952038324607435,
+          "ticks": 1604,
+          "late_ticks": 1253,
+          "wall_s": 16.18698701599999,
+          "delay_ticks_mean": 1.0778816199376946,
+          "delay_ticks_max": 2,
+          "delay_ticks_hist": {
+            "1": 296,
+            "2": 25
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 16.08,
+          "termination": "finish",
+          "progress": 0.9951982408508537,
+          "ticks": 1609,
+          "late_ticks": 821,
+          "wall_s": 16.133638792999932,
+          "delay_ticks_mean": 1.0838509316770186,
+          "delay_ticks_max": 2,
+          "delay_ticks_hist": {
+            "1": 295,
+            "2": 27
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.826361945911784,
+          "ticks": 2047,
+          "late_ticks": 1632,
+          "wall_s": 20.65631363,
+          "delay_ticks_mean": 1.1219512195121952,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 366,
+            "2": 38,
+            "3": 6
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 17.17,
+          "termination": "finish",
+          "progress": 0.9948666153720095,
+          "ticks": 1718,
+          "late_ticks": 944,
+          "wall_s": 17.26511498299999,
+          "delay_ticks_mean": 1.0755813953488371,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 322,
+            "2": 18,
+            "3": 4
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 15.97,
+          "termination": "finish",
+          "progress": 0.9956931700134005,
+          "ticks": 1598,
+          "late_ticks": 969,
+          "wall_s": 16.037680990000013,
+          "delay_ticks_mean": 1.059375,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 303,
+            "2": 15,
+            "3": 2
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 16.12,
+          "termination": "finish",
+          "progress": 0.9949713505264823,
+          "ticks": 1613,
+          "late_ticks": 1540,
+          "wall_s": 16.35179748799999,
+          "delay_ticks_mean": 1.105263157894737,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 292,
+            "2": 28,
+            "3": 3
+          }
+        }
+      ]
+    },
+    "exp1_a02_s1_fast20m_eps02_best.zip": {
+      "0": [
+        {
+          "finished": true,
+          "race_s": 16.1,
+          "termination": "finish",
+          "progress": 0.9960818585880425,
+          "ticks": 1611,
+          "late_ticks": 1101,
+          "wall_s": 16.238759636000054,
+          "delay_ticks_mean": 1.0559006211180124,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 306,
+            "2": 14,
+            "3": 2
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 15.99,
+          "termination": "finish",
+          "progress": 0.9966521311094879,
+          "ticks": 1600,
+          "late_ticks": 632,
+          "wall_s": 16.001134449999995,
+          "delay_ticks_mean": 1.075,
+          "delay_ticks_max": 4,
+          "delay_ticks_hist": {
+            "1": 299,
+            "2": 19,
+            "3": 1,
+            "4": 1
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 16.02,
+          "termination": "finish",
+          "progress": 0.995925221823824,
+          "ticks": 1603,
+          "late_ticks": 1491,
+          "wall_s": 16.52681372400002,
+          "delay_ticks_mean": 1.1651090342679127,
+          "delay_ticks_max": 4,
+          "delay_ticks_hist": {
+            "1": 276,
+            "2": 38,
+            "3": 6,
+            "4": 1
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 15.95,
+          "termination": "finish",
+          "progress": 0.9951063377242048,
+          "ticks": 1596,
+          "late_ticks": 490,
+          "wall_s": 15.999730107000005,
+          "delay_ticks_mean": 1.0376175548589341,
+          "delay_ticks_max": 2,
+          "delay_ticks_hist": {
+            "1": 307,
+            "2": 12
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 16.1,
+          "termination": "finish",
+          "progress": 0.9959897403994746,
+          "ticks": 1611,
+          "late_ticks": 1287,
+          "wall_s": 16.368025174999957,
+          "delay_ticks_mean": 1.0838509316770186,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 298,
+            "2": 21,
+            "3": 3
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 15.99,
+          "termination": "finish",
+          "progress": 0.9959787005543077,
+          "ticks": 1600,
+          "late_ticks": 763,
+          "wall_s": 16.01925698599996,
+          "delay_ticks_mean": 1.084375,
+          "delay_ticks_max": 4,
+          "delay_ticks_hist": {
+            "1": 297,
+            "2": 20,
+            "3": 2,
+            "4": 1
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 15.96,
+          "termination": "finish",
+          "progress": 0.9957090845953943,
+          "ticks": 1597,
+          "late_ticks": 1438,
+          "wall_s": 16.446639037999944,
+          "delay_ticks_mean": 1.1128526645768024,
+          "delay_ticks_max": 2,
+          "delay_ticks_hist": {
+            "1": 283,
+            "2": 36
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 16.01,
+          "termination": "finish",
+          "progress": 0.9965977921313288,
+          "ticks": 1602,
+          "late_ticks": 1357,
+          "wall_s": 16.092259068999965,
+          "delay_ticks_mean": 1.161993769470405,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 275,
+            "2": 40,
+            "3": 6
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 16.11,
+          "termination": "finish",
+          "progress": 0.9964380011256341,
+          "ticks": 1612,
+          "late_ticks": 1472,
+          "wall_s": 16.607879248000017,
+          "delay_ticks_mean": 1.105263157894737,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 291,
+            "2": 30,
+            "3": 2
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 15.91,
+          "termination": "finish",
+          "progress": 0.9964482524104319,
+          "ticks": 1592,
+          "late_ticks": 874,
+          "wall_s": 15.942532258000028,
+          "delay_ticks_mean": 1.0470219435736676,
+          "delay_ticks_max": 2,
+          "delay_ticks_hist": {
+            "1": 304,
+            "2": 15
+          }
+        }
+      ]
+    },
+    "exp1_a02_s2_fast20m_eps02_best.zip": {
+      "0": [
+        {
+          "finished": true,
+          "race_s": 19.65,
+          "termination": "finish",
+          "progress": 0.9949198073532681,
+          "ticks": 1966,
+          "late_ticks": 1686,
+          "wall_s": 19.97590245699996,
+          "delay_ticks_mean": 1.089058524173028,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 359,
+            "2": 33,
+            "3": 1
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 19.68,
+          "termination": "finish",
+          "progress": 0.9949975880805803,
+          "ticks": 1969,
+          "late_ticks": 1228,
+          "wall_s": 20.003696977999994,
+          "delay_ticks_mean": 1.0558375634517767,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 374,
+            "2": 18,
+            "3": 2
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 19.7,
+          "termination": "finish",
+          "progress": 0.9947336354188628,
+          "ticks": 1971,
+          "late_ticks": 1889,
+          "wall_s": 20.05862767899987,
+          "delay_ticks_mean": 1.0812182741116751,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 364,
+            "2": 28,
+            "3": 2
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 19.77,
+          "termination": "finish",
+          "progress": 0.9942974181601582,
+          "ticks": 1978,
+          "late_ticks": 1862,
+          "wall_s": 20.208976680999967,
+          "delay_ticks_mean": 1.0909090909090908,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 364,
+            "2": 28,
+            "3": 4
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 20.25,
+          "termination": "finish",
+          "progress": 0.9943546246305685,
+          "ticks": 2026,
+          "late_ticks": 1376,
+          "wall_s": 20.491768073999992,
+          "delay_ticks_mean": 1.05679012345679,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 383,
+            "2": 21,
+            "3": 1
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 19.68,
+          "termination": "finish",
+          "progress": 0.995338317847322,
+          "ticks": 1969,
+          "late_ticks": 1355,
+          "wall_s": 19.92939688499996,
+          "delay_ticks_mean": 1.1040609137055837,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 357,
+            "2": 33,
+            "3": 4
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 20.05,
+          "termination": "finish",
+          "progress": 0.994434054165925,
+          "ticks": 2006,
+          "late_ticks": 1995,
+          "wall_s": 20.518645013999958,
+          "delay_ticks_mean": 1.0972568578553616,
+          "delay_ticks_max": 3,
+          "delay_ticks_hist": {
+            "1": 363,
+            "2": 37,
+            "3": 1
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 19.79,
+          "termination": "finish",
+          "progress": 0.9949261158362206,
+          "ticks": 1980,
+          "late_ticks": 1480,
+          "wall_s": 20.061433826999973,
+          "delay_ticks_mean": 1.053030303030303,
+          "delay_ticks_max": 2,
+          "delay_ticks_hist": {
+            "1": 375,
+            "2": 21
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 19.62,
+          "termination": "finish",
+          "progress": 0.9949722107741577,
+          "ticks": 1963,
+          "late_ticks": 1507,
+          "wall_s": 19.925562895999974,
+          "delay_ticks_mean": 1.0763358778625953,
+          "delay_ticks_max": 2,
+          "delay_ticks_hist": {
+            "1": 363,
+            "2": 30
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 19.92,
+          "termination": "finish",
+          "progress": 0.9947845334063206,
+          "ticks": 1993,
+          "late_ticks": 1949,
+          "wall_s": 20.39433747000021,
+          "delay_ticks_mean": 1.0601503759398496,
+          "delay_ticks_max": 4,
+          "delay_ticks_hist": {
+            "1": 377,
+            "2": 21,
+            "4": 1
+          }
+        }
+      ]
+    }
+  }
+}

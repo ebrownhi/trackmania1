@@ -10,8 +10,9 @@ We study quadrotor racing transfer from L2F to a gym-pybullet-drones target wrap
 On the ground side, PPO policies trained in TMNF-C, an open re-implementation of the TrackMania Nations Forever
 physics, raced the live game through TMInterface, which is our Trackmania target.
 - The same policy finished in 15.84 s in TMNF-C, in 15.85 s in the paused live game and in 15.90 s in real time.
-  The measured live action delay is about 10 ms. Live finish rates over sampled episodes and seeds are reported
-  below.
+  The measured live action delay is about 10 ms.
+- Over sampled real-time episodes, the live finish rate and race time match TMNF-C's in every tested cell: two
+  tracks, 0–300 ms of injected delay. At 0 ms, nominal policies finish 0.93–0.97 live.
 - Under simulated action delay, nominal Trackmania policies keep 0.84 of their finish rate at 100 ms.
 - Latency randomization holds 0.87–1.00 up to 300 ms, against 0.17 for nominal policies, at a 6% race-time cost at
   zero delay.
@@ -223,7 +224,9 @@ finish. Latency DR stays at 27.4–28.9 s at every delay.
 - **Latency randomization** (d ~ U{0..30} ticks per training episode; the policy sees the commanded history, not d):
   - It exceeds nominal from 150 ms on, with non-overlapping intervals.
   - At 0 ms it is 6% slower (28.25 vs 26.61 s) and finishes 0.92 vs 0.98 (intervals overlap).
-  - Both arms use the checkpoint with the best greedy time at 0 ms. <!-- TM-CKPT-CHECK -->
+  - Both arms use the checkpoint with the best greedy time at 0 ms. With each run's final 20M checkpoint instead,
+    DR vs nominal at 300 ms is 0.77 [0.67, 0.86] vs 0.11 [0.00, 0.23], so the conclusion does not depend on the
+    choice. <!-- TM-CKPT-CHECK -->
 - **Other interface gaps** (8 episodes per policy, one policy per seed): observation delay up to 100 ms, observation
   dropout up to 30% (with zero-order hold) and 20% input loss each cost at most 0.21 of finish rate.
 
@@ -250,7 +253,25 @@ For comparison, the drone's L2F → PyBullet gap (Exp 1) is 0.83 m after 1 s.
 The paused run isolates the physics gap: the runs take lines up to 2.7 m apart and still finish 10 ms apart.
 
 <!-- TM-LIVE-RATES -->
-**Live finish rates and live delay ladder:** [round 4, running].
+**Live finish rates and live delay ladder.** The live game was run in real time with sampled episodes, 3 seeds × 10
+episodes per cell. Delay was injected on top of the live loop's own, and the delay of every decision was measured.
+Failure rules are the source's (race budget, stuck rule). The source columns are TM Exp 3.
+
+| Arm | Delay (measured) | Live finish [95% CI] | Source finish [95% CI] | Live race time (s) | Source race time (s) |
+| --- | --- | --- | --- | --- | --- |
+| A02 nominal | 11 ms | 0.97 [0.87, 1.00] | 1.00 [1.00, 1.00] | 17.36 | 17.23 |
+| A01 nominal | 10 ms | 0.93 [0.77, 1.00] | 0.98 [0.92, 1.00] | 26.68 | 26.61 |
+| A01 nominal | 150 ms | 0.80 [0.57, 1.00] | 0.67 [0.46, 0.92] | 33.87 | 32.35 |
+| A01 nominal | 300 ms | 0.20 [0.00, 0.43] | 0.17 [0.00, 0.32] | 46.46 | 46.15 |
+| A01 latency DR | 10 ms | 0.90 [0.73, 1.00] | 0.92 [0.77, 1.00] | 27.77 | 28.25 |
+| A01 latency DR | 150 ms | 0.90 [0.70, 1.00] | 0.99 [0.96, 1.00] | 27.30 | 27.41 |
+| A01 latency DR | 300 ms | 0.83 [0.63, 1.00] | 0.87 [0.76, 0.97] | 29.75 | 28.87 |
+
+- Every live interval overlaps the source's, so TMNF-C with a simulated delay predicts the live game on these
+  tracks. On this laptop the ARM physics gap is too small to change a finish rate or race time.
+- Latency DR's advantage holds in the real target: 0.83 vs 0.20 at 300 ms.
+- The live loop runs in WSL and fell behind wall clock while other jobs used the CPU. The game is stepped tick by
+  tick and delays are counted in game ticks, so neither the physics nor the delays are affected.
 <!-- /TM-LIVE-RATES -->
 
 ## Cross-domain synthesis
@@ -281,8 +302,8 @@ car's 0–300 ms range does not learn to fly at all. Read with the delay-margin 
 
 | Hypothesis | Drone | Trackmania | Verdict on the cross-domain phrasing |
 | --- | --- | --- | --- |
-| H1: nominal PPO "transfers almost losslessly in TM (small latency loss) and degrades sharply on Drone" | Mixed: held-out completion improves in the target while strict clearance falls 0.65 → 0.49/0.37 (Exp 30) | Live game at ~10 ms delay: no measurable loss (one policy; rates in round 4). Simulated 100 ms: 0.84 | **Supported at the live game's small delay; not at large delays.** The drone half is mixed, not "sharp" |
-| H2: "dynamics DR improves Drone and leaves TM unchanged; latency DR improves both" | Latency DR unresolved at 20–30 ms target delays (Exp 31); extends the delay limit only from ~100 to ~120 ms (Exp 4c). Corrected full DR fails at the fixed budget | Latency DR: 0.87 vs 0.17 at 300 ms, 6% slower at 0 ms. Dynamics DR not testable (Δf ≡ 0 by design) | **Latency DR helps where the trained delays are stabilizable and exceed what the nominal policy tolerates**: clearly on Trackmania, marginally on the drone. The dynamics-DR half is untested on Trackmania |
+| H1: nominal PPO "transfers almost losslessly in TM (small latency loss) and degrades sharply on Drone" | Mixed: held-out completion improves in the target while strict clearance falls 0.65 → 0.49/0.37 (Exp 30) | Live game at ~10 ms delay: finish 0.93–0.97 vs 0.98–1.00 in the source, race times within 0.15 s (3 seeds per track). Simulated or injected 100–300 ms: 0.84 → 0.17–0.20 on A01 | **Supported at the live game's small delay; not at large delays.** The drone half is mixed, not "sharp" |
+| H2: "dynamics DR improves Drone and leaves TM unchanged; latency DR improves both" | Latency DR unresolved at 20–30 ms target delays (Exp 31); extends the delay limit only from ~100 to ~120 ms (Exp 4c). Corrected full DR fails at the fixed budget | Latency DR: 0.87 vs 0.17 at 300 ms in the source and 0.83 vs 0.20 in the live game; 6% slower at 0 ms. Dynamics DR not testable (Δf ≡ 0 by design) | **Latency DR helps where the trained delays are stabilizable and exceed what the nominal policy tolerates**: clearly on Trackmania, marginally on the drone. The dynamics-DR half is untested on Trackmania |
 | H3: recurrent students improve sensor-limited transfer "by a similar fraction in both domains" | Supported (Exp 21, 23, 32) | Not run | **Untested** on Trackmania; future work |
 | H4: residual fine-tuning closes more drone gap than DR, and "its TM dynamics residual is near zero" | Supported with per-condition adaptation (Exp 30, 32) | Measured physics gap on the ARM live target: zero for 2–3 s, ≤ 9 cm without contact over 12 s, 37 m after a wall contact. No residual trained | **Near zero in free driving, not after contact**, on the ARM target. With intended x86 physics, zero by construction |
 

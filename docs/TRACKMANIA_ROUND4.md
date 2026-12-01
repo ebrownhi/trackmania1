@@ -1,0 +1,121 @@
+# Trackmania Round 4: Live Rates, Live Delay Ladder, Theory Fix and Report Merge
+
+As of 2026-12-01. This reports the items of `docs/TRACKMANIA_NEXT_STEPS_ROUND4.md`. Round 3 results are in
+`docs/TRACKMANIA_ROUND3.md`; the report is `docs/FINAL_REPORT_DRAFT.md`.
+
+## Summary for the group
+
+- **TMNF-C predicts the live game.**
+  - Seven cells: 2 tracks, nominal and latency-DR policies, 0/150/300 ms of delay, 3 seeds × 10 sampled real-time
+    episodes each.
+  - The live finish rate and race time agree with the source's in every cell; the intervals overlap everywhere.
+  - At 0 ms, race times agree to within 0.5 s: A01 26.68 s live vs 26.61 s in TMNF-C, A02 17.36 s vs 17.23 s.
+- **H2 holds in the real target.** At 300 ms of delay injected into the live game, the latency-DR policies finish
+  0.83 [0.63, 1.00] and the nominal ones 0.20 [0.00, 0.43]. TMNF-C gives 0.87 vs 0.17.
+- **The checkpoint choice does not drive the H2 result.** With final 20M checkpoints instead of the best ones, DR
+  still beats nominal at 300 ms: 0.77 [0.67, 0.86] vs 0.11 [0.00, 0.23].
+- **The car-vs-quadrotor delay contrast now has a stated basis.** In the scalar model
+  `x_{t+1} = a·x_t − g·u_{t−d}`:
+  - a stable or integrating plant (`a ≤ 1.01`) can be stabilized at every delay checked (up to 60 ticks) by lowering
+    the gain;
+  - an unstable plant has a hard limit of about 1/ln a ticks (18 at a = 1.05, 9 at 1.1, 4 at 1.2).
+- **The report is merged.** `FINAL_REPORT_DRAFT.md` covers both platforms, with a cross-domain verdict table and the
+  common delay grid as its headline figure.
+
+## Items 2 and 3: live finish rates and the live delay ladder
+
+`tm_sim/live_eval.py` runs in real time:
+
+- The game advances at 100 Hz; the policy computes in a worker thread on the newest observation every 5 ticks.
+- Its keys apply once the injected delay has elapsed since the observed state.
+- Episodes are sampled, as in TM Exp 3, and the race is restarted between episodes.
+- Failure rules are TM Exp 3's: the race budget (A01 88.5 s, A02 34.1 s), or 500 ticks below 1 mm of progress per
+  tick.
+
+The delay of every decision is measured: about 10 ms with nothing injected (the policy's own tick), exactly 150 and
+300 ms with injection. Summary: `tm_sim/summarize_live.py` → `results/tm_sim/live_summary.json`.
+
+| Arm | Delay (measured) | Live finish [95% CI] | Source finish [95% CI] | Live race time (s) | Source race time (s) |
+| --- | --- | --- | --- | --- | --- |
+| A02 nominal | 11 ms | 0.97 [0.87, 1.00] | 1.00 [1.00, 1.00] | 17.36 [16.01, 19.79] | 17.23 [16.09, 19.42] |
+| A01 nominal | 10 ms | 0.93 [0.77, 1.00] | 0.98 [0.92, 1.00] | 26.68 [25.19, 29.17] | 26.61 [25.15, 29.19] |
+| A01 nominal | 150 ms | 0.80 [0.57, 1.00] | 0.67 [0.46, 0.92] | 33.87 [30.57, 35.69] | 32.35 [30.23, 33.50] |
+| A01 nominal | 300 ms | 0.20 [0.00, 0.43] | 0.17 [0.00, 0.32] | 46.46 [41.57, 50.30] | 46.15 [40.33, 50.86] |
+| A01 latency DR | 10 ms | 0.90 [0.73, 1.00] | 0.92 [0.77, 1.00] | 27.77 [27.11, 28.35] | 28.25 [27.67, 28.82] |
+| A01 latency DR | 150 ms | 0.90 [0.70, 1.00] | 0.99 [0.96, 1.00] | 27.30 [26.82, 27.89] | 27.41 [26.88, 27.95] |
+| A01 latency DR | 300 ms | 0.83 [0.63, 1.00] | 0.87 [0.76, 0.97] | 29.75 [28.63, 31.03] | 28.87 [28.11, 29.88] |
+
+Source cells use 30 episodes per seed and live cells 10, so the live intervals are wider.
+
+- **H1 in the real target.** At the live game's own delay, nominal policies finish 0.93–0.97, against 0.98–1.00 in
+  TMNF-C; the intervals overlap. Race times match to within 0.15 s.
+- **H2 in the real target.**
+  - At 150 and 300 ms the latency-DR policies hold 0.83–0.90 and race at constant pace (27–30 s).
+  - The nominal policies fall to 0.20 at 300 ms and slow to 46 s.
+- **Source predicts target under delay.** Every live cell's interval overlaps the source's.
+  - This is the Trackmania analogue of drone Exp 25 (source predictivity), with a positive answer here.
+  - On this laptop, the ARM physics gap is too small to change a finish rate or race time under delay.
+
+**Conditions.** The live loop ran in WSL while trainings used the CPU, so most ticks started behind wall clock. The
+game is still stepped one tick at a time, and delays are counted in game ticks, so the physics and the delays are
+as stated.
+
+The laptop slept once during the A01 session and the game connection dropped. `live_eval.py --resume` re-ran the
+cells that had not completed; finished cells are saved as a whole, so no partial cell is mixed in.
+
+## Item 7: checkpoint-selection check
+
+TM Exp 3 on each run's final 20M checkpoint instead of the best greedy checkpoint at 0 ms (A01, 3 seeds × 30
+episodes):
+
+| Finish rate [95% CI] | 0 ms | 300 ms |
+| --- | --- | --- |
+| Nominal, best checkpoint | 0.98 [0.92, 1.00] | 0.17 [0.00, 0.32] |
+| Nominal, final checkpoint | 0.96 [0.88, 1.00] | 0.11 [0.00, 0.23] |
+| Latency DR, best checkpoint | 0.92 [0.77, 1.00] | 0.87 [0.76, 0.97] |
+| Latency DR, final checkpoint | 0.91 [0.81, 0.98] | 0.77 [0.67, 0.86] |
+
+The conclusion does not change. The DR gain at 300 ms is 0.66 with final checkpoints and 0.70 with best ones.
+
+## Item 4: delay margin and open-loop stability
+
+`theory_sim/delay_margin_open_loop_pole.py` sweeps the gain for `x_{t+1} = a·x_t − g·u_{t−d}` with `u = x`, whose
+characteristic polynomial is `z^{d+1} − a·z^d + g`. It records the largest delay any gain stabilizes.
+
+| a | 0.90–1.01 | 1.02 | 1.05 | 1.10 | 1.20 | 1.50 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Largest stabilizable delay (ticks) | ≥ 60 (all checked) | 49 | 18 | 9 | 4 | 1 |
+
+At a = 1 this is Prop 2.1: every delay is stabilizable, with g < g_crit(d). For a > 1 the limit is roughly 1/ln a,
+the discrete form of "delay below the unstable time constant". The report now states the platform contrast as
+consistent with this model, with the scope stated: it is a scalar model with memoryless proportional feedback.
+Controllers with prediction can exceed the limit: Exp 4b's Smith predictor flies at every tested delay.
+
+## Item 6: drone side of the common grid with CIs
+
+<!-- R4-EXP4C -->[pending: Exp 4c at 30 episodes per seed and cell]<!-- /R4-EXP4C -->
+
+## Item 5: history ablation with six seeds and a nominal arm
+
+<!-- R4-ABLATION -->[pending: seeds 3–5 of both latency-DR arms and the nominal a_{t-1}-only arm]<!-- /R4-ABLATION -->
+
+## Item 1: report merge
+
+`FINAL_REPORT_DRAFT.md` now has:
+- an updated abstract;
+- the delay-margin paragraph in *Theory and hypotheses*;
+- a *Trackmania results* section (setup, metrics, source and live results, the ARM physics gap);
+- a *Cross-domain synthesis* with the common-grid figure (`results/report_evidence/delay_grid_drone_vs_trackmania.png`,
+  from `tm_sim/analysis/plot_delay_grid.py`) and one verdict per hypothesis on the proposal's cross-domain phrasing;
+- Trackmania limitations and reproduction notes.
+
+`FINAL_REPORT_TRACKMANIA_DRAFT.md` is now a pointer. `WORK_WRITEUP.md` and `TRACKMANIA_VS_DRONE.md` are updated.
+
+## Housekeeping status
+
+- `codex/report-audit-repairs` is merged into this branch.
+- Merging this branch into `main` and copying the trained weights off the laptop need the owner's go-ahead.
+- Operational:
+  - The laptop slept overnight twice during runs. A temporary keep-awake request (no settings changed) covered the
+    last runs; closing the lid still sleeps the laptop.
+  - Long WSL jobs must run in a held `wsl.exe` session.

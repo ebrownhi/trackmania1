@@ -181,18 +181,32 @@ def main():
     p.add_argument("--delays-ms", type=int, nargs="+", default=[0], help="injected on top of the measured live delay")
     p.add_argument("--episodes", type=int, default=10)
     p.add_argument("--port", type=int, default=8479)
+    p.add_argument("--resume", action="store_true",
+                   help="keep the (policy, delay) cells already saved in live_<name>.json and run only the others "
+                        "(a cell is saved once all its episodes are done)")
     args = p.parse_args()
     setup_torch()
     from stable_baselines3 import PPO
 
+    import json
+
+    out_path = os.path.join(common.OUT, f"live_{args.name}.json")
+    out = json.load(open(out_path))["results"] if args.resume and os.path.exists(out_path) else {}
+    todo = [(m, d) for m in args.models for d in args.delays_ms if str(d) not in out.get(os.path.basename(m), {})]
+    if not todo:
+        print("nothing to do")
+        return
     session = LiveSession(args.track, args.port)
-    out, t0 = {}, time.time()
+    t0 = time.time()
     try:
         for path in args.models:
+            key = os.path.basename(path)
+            delays = [d for m, d in todo if m == path]
+            if not delays:
+                continue
             model = PPO.load(path, device="cpu")
             hist = (model.observation_space.shape[0] - 61) // 12
-            key = os.path.basename(path)
-            for d_ms in args.delays_ms:
+            for d_ms in delays:
                 rows = []
                 for ep in range(args.episodes):
                     session.restart()
