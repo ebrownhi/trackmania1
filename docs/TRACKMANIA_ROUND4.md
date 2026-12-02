@@ -93,7 +93,33 @@ Controllers with prediction can exceed the limit: Exp 4b's Smith predictor flies
 
 ## Item 6: drone side of the common grid with CIs
 
-<!-- R4-EXP4C -->[pending: Exp 4c at 30 episodes per seed and cell]<!-- /R4-EXP4C -->
+<!-- R4-EXP4C -->
+Run on the Mac (`EXP4C_EPS=30 EXP4C_WORKERS=12`, about 40 min), `results/real_sim/exp4c_delay_grid_vs_tm_30eps.json`.
+The students are retrained by DAgger in each run, so the 30-episode cells differ from the 6-episode run by more than
+sampling noise. Source (L2F):
+
+| Finish rate [95% CI] | 0 ms | 40 ms | 60 ms | 80 ms | 100 ms | 120 ms | 140 ms | 160 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Drone, trained at d = 0 | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.71 [0.54, 0.87] | 0.02 [0.00, 0.08] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Drone, latency DR 0–160 ms | 1.00 [1.00, 1.00] | 0.96 [0.86, 1.00] | 0.81 [0.68, 0.93] | 0.79 [0.63, 0.93] | 0.64 [0.40, 0.89] | 0.39 [0.20, 0.58] | 0.14 [0.06, 0.24] | 0.08 [0.01, 0.18] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Drone, latency DR 0–160 ms, a_{t-1} only | 1.00 [1.00, 1.00] | 0.81 [0.56, 1.00] | 0.33 [0.21, 0.46] | 0.14 [0.01, 0.34] | 0.03 [0.00, 0.08] | 0.01 [0.00, 0.04] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Drone, latency DR 0–300 ms | 0.12 [0.02, 0.24] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+
+Target (PyBullet):
+
+| Finish rate [95% CI] | 0 ms | 40 ms | 60 ms | 80 ms | 100 ms | 120 ms | 140 ms | 160 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Drone, trained at d = 0 | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Drone, latency DR 0–160 ms | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.33 [0.00, 0.61] | 0.00 [0.00, 0.00] |
+| Drone, latency DR 0–160 ms, a_{t-1} only | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.81 [0.47, 1.00] | 0.71 [0.49, 1.00] | 0.43 [0.04, 0.92] | 0.01 [0.00, 0.04] | 0.00 [0.00, 0.00] |
+| Drone, latency DR 0–300 ms | 0.99 [0.96, 1.00] | 0.84 [0.70, 1.00] | 0.72 [0.48, 0.93] | 0.57 [0.28, 0.88] | 0.37 [0.17, 0.61] | 0.19 [0.07, 0.33] | 0.07 [0.01, 0.13] | 0.01 [0.00, 0.04] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+
+- In the source the nominal student collapses between 100 and 120 ms (0.71, 0.02) and the latency-DR student by
+  140–160 ms (0.14, 0.08); both are 0 at 200 ms. The target is more forgiving: 120 and 160 ms respectively.
+- The 0–300 ms student finishes 0.12 at 0 ms in the source, so the earlier "does not learn to fly" holds there, but
+  it flies at small delays in the target (0.99 at 0 ms, 0.37 at 100 ms).
+- Buffer vs a_{t-1} under latency DR: 0.79 vs 0.14 at 80 ms in the source (6-episode run: 0.94 vs 0.22).
+<!-- /R4-EXP4C -->
 
 ## Item 5: history ablation with six seeds and a nominal arm
 

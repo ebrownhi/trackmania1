@@ -18,7 +18,7 @@ physics, raced the live game through TMInterface, which is our Trackmania target
   zero delay.
 
 The clearest cross-domain result comes from evaluating both platforms on one delay grid. The car tolerates about
-twice the untrained delay and learns to tolerate 300 ms. The quadrotor's limit is 100–140 ms whether or not it is
+twice the untrained delay and learns to tolerate 300 ms. The quadrotor collapses between 100 and 160 ms whether or not it is
 trained for delay. This is consistent with a stabilizability bound: under memoryless feedback, an open-loop-unstable
 plant has a maximum stabilizable delay, and a stable one does not.
 
@@ -278,32 +278,36 @@ Failure rules are the source's (race budget, stuck rule). The source columns are
 
 **Common delay grid.** Exp 4c re-evaluates the drone students on the Trackmania delay grid (both platforms use 10 ms
 ticks). The like-for-like drone policy is the student trained at d = 0 with an action buffer, like the nominal
-Trackmania policies. Finish rate (drone: 1 − crash rate) in each platform's source simulator:
+Trackmania policies. Finish rate (drone: 1 − crash rate) in each platform's source simulator, mean [95% two-level bootstrap CI], 3 seeds × 30 episodes per cell on both platforms:
 
 <!-- GRID-TABLE -->
-| | 0 ms | 80 ms | 100 ms | 120 ms | 140–160 ms | 200 ms | 300 ms |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Drone, trained at d = 0 | 1.00 | 0.89 | 0.33 | 0.00 | 0.00 | 0.00 | 0.00 |
-| Drone, latency DR 0–160 ms | 1.00 | 0.94 | 0.61 | 0.28 | 0.00 | 0.00 | 0.00 |
-| Drone, latency DR 0–300 ms | 0.06 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| Trackmania A01, trained at d = 0 | 0.98 | | 0.84 | | 0.67 (150) | 0.56 | 0.17 |
-| Trackmania A01, latency DR 0–300 ms | 0.92 | | 1.00 | | 0.99 (150) | 0.96 | 0.87 |
+| | 0 ms | 80 ms | 100 ms | 120 ms | 140 ms | 160 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Drone, trained at d = 0 | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.71 [0.54, 0.87] | 0.02 [0.00, 0.08] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Drone, latency DR 0–160 ms | 1.00 [1.00, 1.00] | 0.79 [0.63, 0.93] | 0.64 [0.40, 0.89] | 0.39 [0.20, 0.58] | 0.14 [0.06, 0.24] | 0.08 [0.01, 0.18] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Drone, latency DR 0–160 ms, a_{t-1} only | 1.00 [1.00, 1.00] | 0.14 [0.01, 0.34] | 0.03 [0.00, 0.08] | 0.01 [0.00, 0.04] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Drone, latency DR 0–300 ms | 0.12 [0.02, 0.24] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Trackmania A01, trained at d = 0 | 0.98 [0.92, 1.00] | | 0.84 [0.67, 0.98] | | 0.67 [0.46, 0.92] (150 ms) | | 0.56 [0.29, 0.86] | 0.17 [0.00, 0.32] |
+| Trackmania A01, latency DR 0–300 ms | 0.92 [0.77, 1.00] | | 1.00 [1.00, 1.00] | | 0.99 [0.96, 1.00] (150 ms) | | 0.96 [0.88, 1.00] | 0.87 [0.76, 0.97] |
 <!-- /GRID-TABLE -->
 
 ![Finish rate vs action delay on both platforms](../results/report_evidence/delay_grid_drone_vs_trackmania.png)
 
 The drone students are DAgger students of a geometric expert, not PPO policies. The drone student trained on the
-car's 0–300 ms range does not learn to fly at all. Read with the delay-margin analysis in *Theory and hypotheses*:
+car's 0–300 ms range finishes only 0.12 even at 0 ms in its source (0.99 at 0 ms in the PyBullet target, falling to
+0.37 at 100 ms). The drone students were retrained for this 30-episode run, so cells differ from the earlier
+6-episode run by more than sampling noise (e.g. trained at d = 0, 100 ms: 0.71 here vs 0.33). With latency DR, the
+16-step buffer beats a_{t-1} only (0.79 vs 0.14 at 80 ms), the drone analogue of the Trackmania history ablation. Read with the delay-margin analysis in *Theory and hypotheses*:
 - the car behaves like a stable plant that trades speed for delay;
-- the quadrotor behaves like an unstable plant with a delay limit of about 100–140 ms that training does not
-  remove.
+- the quadrotor behaves like an unstable plant whose finish rate collapses between 100 and 160 ms whether or not
+  it trains for delay.
 
 **The proposal's cross-domain hypotheses:**
 
 | Hypothesis | Drone | Trackmania | Verdict on the cross-domain phrasing |
 | --- | --- | --- | --- |
 | H1: nominal PPO "transfers almost losslessly in TM (small latency loss) and degrades sharply on Drone" | Mixed: held-out completion improves in the target while strict clearance falls 0.65 → 0.49/0.37 (Exp 30) | Live game at ~10 ms delay: finish 0.93–0.97 vs 0.98–1.00 in the source, race times within 0.15 s (3 seeds per track). Simulated or injected 100–300 ms: 0.84 → 0.17–0.20 on A01 | **Supported at the live game's small delay; not at large delays.** The drone half is mixed, not "sharp" |
-| H2: "dynamics DR improves Drone and leaves TM unchanged; latency DR improves both" | Latency DR unresolved at 20–30 ms target delays (Exp 31); extends the delay limit only from ~100 to ~120 ms (Exp 4c). Corrected full DR fails at the fixed budget | Latency DR: 0.87 vs 0.17 at 300 ms in the source and 0.83 vs 0.20 in the live game; 6% slower at 0 ms. Dynamics DR not testable (Δf ≡ 0 by design) | **Latency DR helps where the trained delays are stabilizable and exceed what the nominal policy tolerates**: clearly on Trackmania, marginally on the drone. The dynamics-DR half is untested on Trackmania |
+| H2: "dynamics DR improves Drone and leaves TM unchanged; latency DR improves both" | Latency DR unresolved at 20–30 ms target delays (Exp 31); extends the source delay limit only from ~100 to ~140 ms (Exp 4c: 0.39 vs 0.02 at 120 ms, 0.14 vs 0.00 at 140 ms). Corrected full DR fails at the fixed budget | Latency DR: 0.87 vs 0.17 at 300 ms in the source and 0.83 vs 0.20 in the live game; 6% slower at 0 ms. Dynamics DR not testable (Δf ≡ 0 by design) | **Latency DR helps where the trained delays are stabilizable and exceed what the nominal policy tolerates**: clearly on Trackmania, marginally on the drone. The dynamics-DR half is untested on Trackmania |
 | H3: recurrent students improve sensor-limited transfer "by a similar fraction in both domains" | Supported (Exp 21, 23, 32) | Not run | **Untested** on Trackmania; future work |
 | H4: residual fine-tuning closes more drone gap than DR, and "its TM dynamics residual is near zero" | Supported with per-condition adaptation (Exp 30, 32) | Measured physics gap on the ARM live target: zero for 2–3 s, ≤ 9 cm without contact over 12 s, 37 m after a wall contact. No residual trained | **Near zero in free driving, not after contact**, on the ARM target. With intended x86 physics, zero by construction |
 
