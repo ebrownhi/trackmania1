@@ -1,0 +1,273 @@
+{
+  "Latency DR, 8-step history": {
+    "seeds": [
+      {
+        "seed": 0,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 3,
+        "best_greedy_race_s": 25.84,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "100": 1.0,
+          "0": 1.0,
+          "150": 1.0,
+          "200": 1.0,
+          "300": 0.8333333333333334
+        }
+      },
+      {
+        "seed": 1,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 11,
+        "best_greedy_race_s": 25.88,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 0.7666666666666667,
+          "100": 1.0,
+          "150": 0.9666666666666667,
+          "200": 0.9,
+          "300": 0.8
+        }
+      },
+      {
+        "seed": 2,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 2,
+        "best_greedy_race_s": 26.49,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 1.0,
+          "100": 1.0,
+          "150": 1.0,
+          "200": 0.9666666666666667,
+          "300": 0.9666666666666667
+        }
+      },
+      {
+        "seed": 3,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 4,
+        "best_greedy_race_s": 25.35,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 0.8,
+          "100": 0.7333333333333333,
+          "150": 0.9666666666666667,
+          "200": 0.8333333333333334,
+          "300": 0.8666666666666667
+        }
+      },
+      {
+        "seed": 4,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 7,
+        "best_greedy_race_s": 24.99,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 0.9333333333333333,
+          "100": 1.0,
+          "150": 0.9,
+          "200": 0.8666666666666667,
+          "300": 0.6666666666666666
+        }
+      },
+      {
+        "seed": 5,
+        "status": "done",
+        "learned": false,
+        "first_finish_M": null,
+        "best_greedy_race_s": null,
+        "max_progress": 0.046853972984142504,
+        "exp3_finish": {
+          "0": 0.0,
+          "100": 0.0,
+          "150": 0.0,
+          "200": 0.0,
+          "300": 0.0
+        }
+      }
+    ],
+    "learned": 5,
+    "trained": 6
+  },
+  "Latency DR, a_{t-1} only": {
+    "seeds": [
+      {
+        "seed": 0,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 6,
+        "best_greedy_race_s": 25.22,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "100": 1.0,
+          "0": 0.9666666666666667,
+          "150": 1.0,
+          "200": 1.0,
+          "300": 0.8666666666666667
+        }
+      },
+      {
+        "seed": 1,
+        "status": "done",
+        "learned": false,
+        "first_finish_M": null,
+        "best_greedy_race_s": null,
+        "max_progress": 0.0643758345991144,
+        "exp3_finish": {
+          "0": 0.0,
+          "100": 0.0,
+          "150": 0.0,
+          "200": 0.0,
+          "300": 0.0
+        }
+      },
+      {
+        "seed": 2,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 12,
+        "best_greedy_race_s": 44.47,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 0.23333333333333334,
+          "100": 0.1,
+          "150": 0.0,
+          "200": 0.03333333333333333,
+          "300": 0.0
+        }
+      },
+      {
+        "seed": 3,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 1,
+        "best_greedy_race_s": 33.86,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 0.0,
+          "100": 0.0,
+          "150": 0.0,
+          "200": 0.0,
+          "300": 0.0
+        }
+      },
+      {
+        "seed": 4,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 20,
+        "best_greedy_race_s": 25.15,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 0.7333333333333333,
+          "100": 0.7333333333333333,
+          "150": 0.43333333333333335,
+          "200": 0.43333333333333335,
+          "300": 0.2
+        }
+      },
+      {
+        "seed": 5,
+        "status": "done",
+        "learned": false,
+        "first_finish_M": null,
+        "best_greedy_race_s": null,
+        "max_progress": 0.8474341786485606,
+        "exp3_finish": {
+          "0": 0.0,
+          "100": 0.0,
+          "150": 0.0,
+          "200": 0.0,
+          "300": 0.0
+        }
+      }
+    ],
+    "learned": 4,
+    "trained": 6
+  },
+  "Nominal (d = 0), 8-step history": {
+    "seeds": [
+      {
+        "seed": 0,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 9,
+        "best_greedy_race_s": 25.15,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 0.9333333333333333,
+          "100": 0.6666666666666666,
+          "150": 0.5,
+          "200": 0.3,
+          "300": 0.2
+        }
+      },
+      {
+        "seed": 1,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 7,
+        "best_greedy_race_s": 27.2,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 1.0,
+          "100": 0.9666666666666667,
+          "150": 0.9333333333333333,
+          "200": 0.8666666666666667,
+          "300": 0.3
+        }
+      },
+      {
+        "seed": 2,
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 1,
+        "best_greedy_race_s": 24.85,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 1.0,
+          "100": 0.9,
+          "150": 0.5666666666666667,
+          "200": 0.5,
+          "300": 0.0
+        }
+      }
+    ],
+    "learned": 3,
+    "trained": 3
+  },
+  "Nominal (d = 0), a_{t-1} only": {
+    "seeds": [
+      {
+        "seed": 0,
+        "status": "running (17M)",
+        "learned": true,
+        "first_finish_M": 1,
+        "best_greedy_race_s": 26.1,
+        "max_progress": 1.0,
+        "exp3_finish": {}
+      },
+      {
+        "seed": 1,
+        "status": "running (15M)",
+        "learned": true,
+        "first_finish_M": 6,
+        "best_greedy_race_s": 29.32,
+        "max_progress": 1.0,
+        "exp3_finish": {}
+      },
+      {
+        "seed": 2,
+        "status": "not trained"
+      }
+    ],
+    "learned": 0,
+    "trained": 0
+  }
+}

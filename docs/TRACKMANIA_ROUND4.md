@@ -11,7 +11,8 @@ As of 2026-12-01. This reports the items of `docs/TRACKMANIA_NEXT_STEPS_ROUND4.m
   - The live finish rate and race time agree with the source's in every cell; the intervals overlap everywhere.
   - At 0 ms, race times agree to within 0.5 s: A01 26.68 s live vs 26.61 s in TMNF-C, A02 17.36 s vs 17.23 s.
 - **H2 holds in the real target.** At 300 ms of delay injected into the live game, the latency-DR policies finish
-  0.83 [0.63, 1.00] and the nominal ones 0.20 [0.00, 0.43]. TMNF-C gives 0.87 vs 0.17.
+  0.83 [0.63, 1.00] and the nominal ones 0.20 [0.00, 0.43]. TMNF-C gives 0.87 vs 0.17 for these same seeds (0–2).
+  Over six DR seeds the source number is 0.69 [0.40, 0.89]: one seed never learned the track (item 5).
 - **The checkpoint choice does not drive the H2 result.** With final 20M checkpoints instead of the best ones, DR
   still beats nominal at 300 ms: 0.77 [0.67, 0.86] vs 0.11 [0.00, 0.23].
 - **The car-vs-quadrotor delay contrast now has a stated basis.** In the scalar model
@@ -65,7 +66,7 @@ cells that had not completed; finished cells are saved as a whole, so no partial
 
 ## Item 7: checkpoint-selection check
 
-TM Exp 3 on each run's final 20M checkpoint instead of the best greedy checkpoint at 0 ms (A01, 3 seeds × 30
+TM Exp 3 on each run's final 20M checkpoint instead of the best greedy checkpoint at 0 ms (A01, seeds 0–2 × 30
 episodes):
 
 | Finish rate [95% CI] | 0 ms | 300 ms |
@@ -123,7 +124,40 @@ Target (PyBullet):
 
 ## Item 5: history ablation with six seeds and a nominal arm
 
-<!-- R4-ABLATION -->[pending: seeds 3–5 of both latency-DR arms and the nominal a_{t-1}-only arm]<!-- /R4-ABLATION -->
+<!-- R4-ABLATION -->
+TM Exp 3 on all six A01 latency-DR seeds of both arms, 30 sampled episodes per seed and delay
+(`tm_sim/runs/requests_item1.sh`). Per-seed table: `tm_sim/summarize_ablation.py` →
+`results/tm_sim/logs/summarize_ablation.txt`. Every seed is reported, including failures.
+
+| Finish rate [95% CI] | 0 ms | 100 ms | 150 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- |
+| Nominal, 8-step history (3 seeds) | 0.98 [0.92, 1.00] | 0.84 [0.67, 0.98] | 0.67 [0.46, 0.92] | 0.56 [0.29, 0.86] | 0.17 [0.00, 0.32] |
+| Latency DR, 8-step history (6 seeds) | 0.75 [0.43, 0.97] | 0.79 [0.47, 1.00] | 0.81 [0.47, 0.99] | 0.76 [0.44, 0.96] | 0.69 [0.40, 0.89] |
+| Latency DR, a_{t-1} only (6 seeds) | 0.32 [0.03, 0.64] | 0.31 [0.01, 0.65] | 0.24 [0.00, 0.57] | 0.24 [0.00, 0.57] | 0.18 [0.00, 0.47] |
+
+| Seed | DR, history: learned / best greedy | 0 / 150 / 300 ms | DR, a_{t-1}: learned / best greedy | 0 / 150 / 300 ms |
+| --- | --- | --- | --- | --- |
+| s0 | yes / 25.84 s | 1.00 / 1.00 / 0.83 | yes / 25.22 s | 0.97 / 1.00 / 0.87 |
+| s1 | yes / 25.88 s | 0.77 / 0.97 / 0.80 | no | 0 / 0 / 0 |
+| s2 | yes / 26.49 s | 1.00 / 1.00 / 0.97 | marginal / 44.47 s | 0.23 / 0.00 / 0.00 |
+| s3 | yes / 25.35 s | 0.80 / 0.97 / 0.87 | marginal / 33.86 s | 0 / 0 / 0 |
+| s4 | yes / 24.99 s | 0.93 / 0.90 / 0.67 | yes / 25.15 s | 0.73 / 0.43 / 0.20 |
+| s5 | no | 0 / 0 / 0 | no | 0 / 0 / 0 |
+
+- **Learning failure** (the seed's best greedy evaluation in training never finished):
+  - history: 1 of 6;
+  - a_{t-1} only: 2 of 6, or 4 of 6 counting the two marginal seeds whose sampled runs barely finish.
+  - Seeds that finish at least half their sampled runs at 0 ms: 5 of 6 with the history vs 2 of 6 without.
+- **The six-seed latency-DR headline is lower than the three-seed one.** At 300 ms it is 0.69 [0.40, 0.89] vs
+  nominal 0.17, still separated, down from 0.87 with seeds 0–2. The five seeds that learned average 0.83. At
+  150–200 ms the six-seed intervals now overlap nominal's.
+- **Reading:** the history's effect is mainly on learning reliably under randomized delay. Seeds that learn robustly
+  without it (s0) are as delay-robust as the history policies. Six seeds per arm make this suggestive, not
+  established.
+- **Nominal (d = 0), a_{t-1} only** (`_fast20m_eps02_h1`): seeds 0 and 1 had both finished the track by 15–17M
+  decisions; seed 2 and the Exp 3 evaluation are running. This arm separates "history helps learning" from "history
+  helps learning under delay".
+<!-- /R4-ABLATION -->
 
 ## Item 1: report merge
 

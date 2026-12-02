@@ -14,8 +14,9 @@ physics, raced the live game through TMInterface, which is our Trackmania target
 - Over sampled real-time episodes, the live finish rate and race time match TMNF-C's in every tested cell: two
   tracks, 0–300 ms of injected delay. At 0 ms, nominal policies finish 0.93–0.97 live.
 - Under simulated action delay, nominal Trackmania policies keep 0.84 of their finish rate at 100 ms.
-- Latency randomization holds 0.87–1.00 up to 300 ms, against 0.17 for nominal policies, at a 6% race-time cost at
-  zero delay.
+- Latency randomization: over six training seeds it finishes 0.69 at 300 ms, against 0.17 for nominal policies.
+  One of the six seeds never learned the track; the five that did average 0.83. In the live game, three seeds
+  finish 0.83 vs 0.20 nominal. The race-time cost at zero delay is about 5%.
 
 The clearest cross-domain result comes from evaluating both platforms on one delay grid. The car tolerates about
 twice the untrained delay and learns to tolerate 300 ms. The quadrotor collapses between 100 and 160 ms whether or not it is
@@ -211,29 +212,49 @@ mean [95% CI]:
 | --- | --- | --- | --- | --- | --- |
 | A01 nominal | 0.98 [0.92, 1.00] | 0.84 [0.67, 0.98] | 0.67 [0.46, 0.92] | 0.56 [0.29, 0.86] | 0.17 [0.00, 0.32] |
 | A02 nominal | 1.00 [1.00, 1.00] | 0.84 [0.56, 1.00] | 0.76 [0.43, 0.98] | 0.72 [0.53, 0.92] | 0.73 [0.60, 0.87] |
-| A01 latency DR (0–300 ms) | 0.92 [0.77, 1.00] | 1.00 [1.00, 1.00] | 0.99 [0.96, 1.00] | 0.96 [0.88, 1.00] | 0.87 [0.76, 0.97] |
+| A01 latency DR (0–300 ms), 6 seeds | 0.75 [0.43, 0.97] | 0.79 [0.47, 1.00] | 0.81 [0.47, 0.99] | 0.76 [0.44, 0.96] | 0.69 [0.40, 0.89] |
+| — the 5 seeds that learned the track | 0.90 | 0.95 | 0.97 | 0.91 | 0.83 |
 <!-- /TM-SOURCE-TABLE -->
 
+Nominal arms have 3 seeds; the latency-DR arm has 6. The DR seed that never learned the track (s5) finishes 0.00 in
+every cell and is included in the six-seed row. The "learned" row is given for context and has no interval.
+
 Race time of finished runs on A01: nominal rises from 26.6 s at 0 ms to 46.2 s at 300 ms, where only 0.17 of runs
-finish. Latency DR stays at 27.4–28.9 s at every delay.
+finish. Latency DR stays at 27.1–29.3 s at every delay.
 
 - **Nominal policies:**
   - They lose 0.16 of finish rate at 100 ms on both tracks, mostly from one seed per track (0.67 and 0.53; the other
     seeds 0.90–1.00).
   - The tracks are indistinguishable up to 200 ms and separate at 300 ms.
 - **Latency randomization** (d ~ U{0..30} ticks per training episode; the policy sees the commanded history, not d):
-  - It exceeds nominal from 150 ms on, with non-overlapping intervals.
-  - At 0 ms it is 6% slower (28.25 vs 26.61 s) and finishes 0.92 vs 0.98 (intervals overlap).
-  - Both arms use the checkpoint with the best greedy time at 0 ms. With each run's final 20M checkpoint instead,
-    DR vs nominal at 300 ms is 0.77 [0.67, 0.86] vs 0.11 [0.00, 0.23], so the conclusion does not depend on the
-    choice. <!-- TM-CKPT-CHECK -->
+  - Over six seeds it exceeds nominal at 300 ms with non-overlapping intervals (0.69 [0.40, 0.89] vs
+    0.17 [0.00, 0.32]). At 150–200 ms the means favour DR but the intervals overlap. With three seeds (s0–s2) the
+    intervals separated from 150 ms; seeds 3–5 include the failed seed and two weaker ones.
+  - At 0 ms it is about 5% slower (27.87 vs 26.61 s). Its finish rate there (0.75 over six seeds, 0.90 over the
+    seeds that learned) is below nominal's 0.98: part of the cost is the failed seed.
+  - Both arms use the checkpoint with the best greedy time at 0 ms. With each run's final 20M checkpoint instead
+    (seeds 0–2), DR vs nominal at 300 ms is 0.77 [0.67, 0.86] vs 0.11 [0.00, 0.23], so the conclusion does not
+    depend on the choice. <!-- TM-CKPT-CHECK -->
 - **Other interface gaps** (8 episodes per policy, one policy per seed): observation delay up to 100 ms, observation
   dropout up to 30% (with zero-order hold) and 20% input loss each cost at most 0.21 of finish rate.
 
 **Action history (Theorem 2.2 ablation).** <!-- TM-ABLATION -->
-With only a_{t-1} in the observation, one of three latency-DR seeds learned the track. That seed is as robust as the
-history policies: 0.87 at 300 ms. The other two finish 0.00–0.23 at every delay. With the 8-step history all three
-seeds learned. <!-- /TM-ABLATION -->
+Six latency-DR seeds per arm; learning failure (the seed's best greedy evaluation in training never finished) is
+the primary number.
+
+| A01 latency DR arm | Seeds whose best greedy run finishes | Seeds that finish ≥ 0.5 of sampled runs at 0 ms | Finish at 300 ms, 6 seeds [95% CI] |
+| --- | --- | --- | --- |
+| 8-step history | 5 of 6 | 5 of 6 | 0.69 [0.40, 0.89] |
+| a_{t-1} only | 4 of 6 | 2 of 6 | 0.18 [0.00, 0.47] |
+
+- With only a_{t-1}, two of the "learned" seeds are marginal: s3 finishes its best greedy run in 33.9 s but never
+  a sampled run; s2 finishes at most 0.23.
+- The robustly learned a_{t-1} seed (s0) is as delay-robust as the history policies (0.87 at 300 ms); s4 reaches
+  0.20.
+- The history's main effect is on learning reliably under randomized delay. Six seeds per arm; the difference in
+  robust learning (5 vs 2 of 6) is suggestive, not established.
+- Nominal training (d = 0) with a_{t-1} only: [running; separates "history helps learning" from "history helps
+  learning under delay"]. <!-- /TM-ABLATION -->
 
 **The ARM physics gap (Δf).** The game's own reference drives on this laptop were replayed through TMNF-C open loop.
 - Positions are bit-identical for the first 2–3 s.
@@ -255,7 +276,8 @@ The paused run isolates the physics gap: the runs take lines up to 2.7 m apart a
 <!-- TM-LIVE-RATES -->
 **Live finish rates and live delay ladder.** The live game was run in real time with sampled episodes, 3 seeds × 10
 episodes per cell. Delay was injected on top of the live loop's own, and the delay of every decision was measured.
-Failure rules are the source's (race budget, stuck rule). The source columns are TM Exp 3.
+Failure rules are the source's (race budget, stuck rule). The source columns are TM Exp 3 on the same policies:
+seeds 0–2 of each arm. The live runs predate latency-DR seeds 3–5.
 
 | Arm | Delay (measured) | Live finish [95% CI] | Source finish [95% CI] | Live race time (s) | Source race time (s) |
 | --- | --- | --- | --- | --- | --- |
@@ -278,7 +300,7 @@ Failure rules are the source's (race budget, stuck rule). The source columns are
 
 **Common delay grid.** Exp 4c re-evaluates the drone students on the Trackmania delay grid (both platforms use 10 ms
 ticks). The like-for-like drone policy is the student trained at d = 0 with an action buffer, like the nominal
-Trackmania policies. Finish rate (drone: 1 − crash rate) in each platform's source simulator, mean [95% two-level bootstrap CI], 3 seeds × 30 episodes per cell on both platforms:
+Trackmania policies. Finish rate (drone: 1 − crash rate) in each platform's source simulator, mean [95% two-level bootstrap CI], 30 episodes per seed and cell; 3 seeds per arm, except 6 for the Trackmania latency-DR arm:
 
 <!-- GRID-TABLE -->
 | | 0 ms | 80 ms | 100 ms | 120 ms | 140 ms | 160 ms | 200 ms | 300 ms |
@@ -288,7 +310,7 @@ Trackmania policies. Finish rate (drone: 1 − crash rate) in each platform's so
 | Drone, latency DR 0–160 ms, a_{t-1} only | 1.00 [1.00, 1.00] | 0.14 [0.01, 0.34] | 0.03 [0.00, 0.08] | 0.01 [0.00, 0.04] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | Drone, latency DR 0–300 ms | 0.12 [0.02, 0.24] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | Trackmania A01, trained at d = 0 | 0.98 [0.92, 1.00] | | 0.84 [0.67, 0.98] | | 0.67 [0.46, 0.92] (150 ms) | | 0.56 [0.29, 0.86] | 0.17 [0.00, 0.32] |
-| Trackmania A01, latency DR 0–300 ms | 0.92 [0.77, 1.00] | | 1.00 [1.00, 1.00] | | 0.99 [0.96, 1.00] (150 ms) | | 0.96 [0.88, 1.00] | 0.87 [0.76, 0.97] |
+| Trackmania A01, latency DR 0–300 ms (6 seeds) | 0.75 [0.43, 0.97] | | 0.79 [0.47, 1.00] | | 0.81 [0.47, 0.99] (150 ms) | | 0.76 [0.44, 0.96] | 0.69 [0.40, 0.89] |
 <!-- /GRID-TABLE -->
 
 ![Finish rate vs action delay on both platforms](../results/report_evidence/delay_grid_drone_vs_trackmania.png)
@@ -307,7 +329,7 @@ car's 0–300 ms range finishes only 0.12 even at 0 ms in its source (0.99 at 0 
 | Hypothesis | Drone | Trackmania | Verdict on the cross-domain phrasing |
 | --- | --- | --- | --- |
 | H1: nominal PPO "transfers almost losslessly in TM (small latency loss) and degrades sharply on Drone" | Mixed: held-out completion improves in the target while strict clearance falls 0.65 → 0.49/0.37 (Exp 30) | Live game at ~10 ms delay: finish 0.93–0.97 vs 0.98–1.00 in the source, race times within 0.15 s (3 seeds per track). Simulated or injected 100–300 ms: 0.84 → 0.17–0.20 on A01 | **Supported at the live game's small delay; not at large delays.** The drone half is mixed, not "sharp" |
-| H2: "dynamics DR improves Drone and leaves TM unchanged; latency DR improves both" | Latency DR unresolved at 20–30 ms target delays (Exp 31); extends the source delay limit only from ~100 to ~140 ms (Exp 4c: 0.39 vs 0.02 at 120 ms, 0.14 vs 0.00 at 140 ms). Corrected full DR fails at the fixed budget | Latency DR: 0.87 vs 0.17 at 300 ms in the source and 0.83 vs 0.20 in the live game; 6% slower at 0 ms. Dynamics DR not testable (Δf ≡ 0 by design) | **Latency DR helps where the trained delays are stabilizable and exceed what the nominal policy tolerates**: clearly on Trackmania, marginally on the drone. The dynamics-DR half is untested on Trackmania |
+| H2: "dynamics DR improves Drone and leaves TM unchanged; latency DR improves both" | Latency DR unresolved at 20–30 ms target delays (Exp 31); extends the source delay limit only from ~100 to ~140 ms (Exp 4c: 0.39 vs 0.02 at 120 ms, 0.14 vs 0.00 at 140 ms). Corrected full DR fails at the fixed budget | Latency DR at 300 ms: 0.69 vs 0.17 in the source (6 vs 3 seeds; one DR seed never learned) and 0.83 vs 0.20 in the live game (3 seeds each); about 5% slower at 0 ms. Dynamics DR not testable (Δf ≡ 0 by design) | **Latency DR helps where the trained delays are stabilizable and exceed what the nominal policy tolerates**: clearly on Trackmania, marginally on the drone. The dynamics-DR half is untested on Trackmania |
 | H3: recurrent students improve sensor-limited transfer "by a similar fraction in both domains" | Supported (Exp 21, 23, 32) | Not run | **Untested** on Trackmania; future work |
 | H4: residual fine-tuning closes more drone gap than DR, and "its TM dynamics residual is near zero" | Supported with per-condition adaptation (Exp 30, 32) | Measured physics gap on the ARM live target: zero for 2–3 s, ≤ 9 cm without contact over 12 s, 37 m after a wall contact. No residual trained | **Near zero in free driving, not after contact**, on the ARM target. With intended x86 physics, zero by construction |
 

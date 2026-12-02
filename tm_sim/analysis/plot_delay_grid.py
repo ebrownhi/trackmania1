@@ -54,7 +54,7 @@ def panel(ax, series, title, styles, label_at=None):
         ax.fill_between(x, lo, hi, color=color, alpha=0.14, linewidth=0)
         ax.plot(x, y, color=color, ls=ls, lw=2, marker="o", ms=6, mec=SURFACE, mew=1.5, label=label)
         lx, ly, ha = (label_at or {}).get(label, (x[-1] + 8, y[-1], "left"))
-        ax.text(lx, ly, label, ha=ha, va="center", fontsize=8.5, color=INK)
+        ax.text(lx, ly, label, ha=ha, va="center", fontsize=8.5, color=INK, bbox=dict(boxstyle="square,pad=0.15", fc=SURFACE, ec="none", alpha=0.85))
     ax.set_title(title, loc="left", fontsize=11, color=INK)
     ax.set_xlim(-10, 420)
     ax.set_ylim(-0.03, 1.05)
@@ -80,9 +80,9 @@ def main():
               "latency DR 0–300 ms": (ORANGE, "--")}
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True, facecolor=SURFACE)
     panel(axes[0], drone, f"Drone (L2F source; 3 seeds × {eps} episodes)", styles,
-          label_at={"trained at 0 ms": (88, 0.30, "right"), "latency DR 0–160 ms": (130, 0.29, "left"),
-                    "latency DR 0–300 ms": (165, 0.07, "left")})
-    panel(axes[1], tm, "Trackmania A01 (TMNF-C source; 3 seeds × 30 episodes)",
+          label_at={"trained at 0 ms": (108, 0.86, "left"), "latency DR 0–160 ms": (150, 0.31, "left"),
+                    "latency DR 0–300 ms": (4, 0.27, "left")})
+    panel(axes[1], tm, "Trackmania A01 (TMNF-C source; 30 episodes per seed;\nnominal 3 seeds, latency DR 6 seeds)",
           {**styles, "latency DR 0–300 ms": (ORANGE, "-")})
     axes[0].set_ylabel("Finish rate", color=MUTED)
     handles, labels = axes[0].get_legend_handles_labels()

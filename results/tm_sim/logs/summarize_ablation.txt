@@ -1,0 +1,27 @@
+| Arm | Seeds learned (best greedy run finishes) |
+| --- | --- |
+| Latency DR, 8-step history | 5 of 6 |
+| Latency DR, a_{t-1} only | 4 of 6 |
+| Nominal (d = 0), 8-step history | 3 of 3 |
+| Nominal (d = 0), a_{t-1} only | 0 of 0 |
+
+| Arm | Seed | Learned | Best greedy (s) | 0 ms | 100 ms | 150 ms | 200 ms | 300 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Latency DR, 8-step history | s0 | yes | 25.84 | 1.00 | 1.00 | 1.00 | 1.00 | 0.83 |
+| Latency DR, 8-step history | s1 | yes | 25.88 | 0.77 | 1.00 | 0.97 | 0.90 | 0.80 |
+| Latency DR, 8-step history | s2 | yes | 26.49 | 1.00 | 1.00 | 1.00 | 0.97 | 0.97 |
+| Latency DR, 8-step history | s3 | yes | 25.35 | 0.80 | 0.73 | 0.97 | 0.83 | 0.87 |
+| Latency DR, 8-step history | s4 | yes | 24.99 | 0.93 | 1.00 | 0.90 | 0.87 | 0.67 |
+| Latency DR, 8-step history | s5 | no | – | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Latency DR, a_{t-1} only | s0 | yes | 25.22 | 0.97 | 1.00 | 1.00 | 1.00 | 0.87 |
+| Latency DR, a_{t-1} only | s1 | no | – | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Latency DR, a_{t-1} only | s2 | yes | 44.47 | 0.23 | 0.10 | 0.00 | 0.03 | 0.00 |
+| Latency DR, a_{t-1} only | s3 | yes | 33.86 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Latency DR, a_{t-1} only | s4 | yes | 25.15 | 0.73 | 0.73 | 0.43 | 0.43 | 0.20 |
+| Latency DR, a_{t-1} only | s5 | no | – | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Nominal (d = 0), 8-step history | s0 | yes | 25.15 | 0.93 | 0.67 | 0.50 | 0.30 | 0.20 |
+| Nominal (d = 0), 8-step history | s1 | yes | 27.2 | 1.00 | 0.97 | 0.93 | 0.87 | 0.30 |
+| Nominal (d = 0), 8-step history | s2 | yes | 24.85 | 1.00 | 0.90 | 0.57 | 0.50 | 0.00 |
+| Nominal (d = 0), a_{t-1} only | s0 | yes (running (17M)) | 26.1 |  |  |  |  |  |
+| Nominal (d = 0), a_{t-1} only | s1 | yes (running (15M)) | 29.32 |  |  |  |  |  |
+| Nominal (d = 0), a_{t-1} only | s2 | not trained | |  |  |  |  |  |
