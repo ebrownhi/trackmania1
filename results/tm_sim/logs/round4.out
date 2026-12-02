@@ -15,3 +15,11 @@ round4 start Mon Nov 30 15:39:26 EST 2026
 12:36:26 start exp1_a01_s0_fast20m_eps02_h1 
 12:38:59 end exp1_a01_s5_h2dr30_h1 exit 0
 12:39:16 start exp1_a01_s1_fast20m_eps02_h1 
+23:36:59 end exp1_a01_s0_fast20m_eps02_h1 exit 0
+23:37:24 start exp1_a01_s2_fast20m_eps02_h1 
+23:38:43 end exp1_a01_s1_fast20m_eps02_h1 exit 0
+00:01:51 end exp1_a01_s2_fast20m_eps02_h1 exit 0
+00:01:51 exp3 --name
+00:03:54 exp3 --name
+00:06:15 exp3 --name
+round4 all done Wed Dec  2 00:07:31 EST 2026

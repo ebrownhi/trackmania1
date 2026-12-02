@@ -253,8 +253,12 @@ the primary number.
   0.20.
 - The history's main effect is on learning reliably under randomized delay. Six seeds per arm; the difference in
   robust learning (5 vs 2 of 6) is suggestive, not established.
-- Nominal training (d = 0) with a_{t-1} only: [running; separates "history helps learning" from "history helps
-  learning under delay"]. <!-- /TM-ABLATION -->
+- **Control arm: nominal training (d = 0) with a_{t-1} only.**
+  - All three seeds learned.
+  - Delay robustness is the same as with the history: 0.94 / 0.82 / 0.69 / 0.47 / 0.19 at 0 / 100 / 150 / 200 /
+    300 ms, against 0.98 / 0.84 / 0.67 / 0.56 / 0.17.
+  - So the history helps learning *under randomized delay*, where in-flight keys make an a_{t-1}-only observation
+    non-Markov (Theorem 2.2). It does not help learning in general. <!-- /TM-ABLATION -->
 
 **The ARM physics gap (Δf).** The game's own reference drives on this laptop were replayed through TMNF-C open loop.
 - Positions are bit-identical for the first 2–3 s.

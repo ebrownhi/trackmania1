@@ -154,9 +154,15 @@ TM Exp 3 on all six A01 latency-DR seeds of both arms, 30 sampled episodes per s
 - **Reading:** the history's effect is mainly on learning reliably under randomized delay. Seeds that learn robustly
   without it (s0) are as delay-robust as the history policies. Six seeds per arm make this suggestive, not
   established.
-- **Nominal (d = 0), a_{t-1} only** (`_fast20m_eps02_h1`): seeds 0 and 1 had both finished the track by 15–17M
-  decisions; seed 2 and the Exp 3 evaluation are running. This arm separates "history helps learning" from "history
-  helps learning under delay".
+- **Nominal training (d = 0), a_{t-1} only** (`_fast20m_eps02_h1`, 3 seeds):
+  - all three learned (best greedy 25.06 / 24.85 / 35.69 s; 0 ms sampled finish 1.00 / 0.97 / 0.87);
+  - finish rate 0.94 [0.86, 1.00] / 0.82 / 0.69 / 0.47 / 0.19 [0.00, 0.42] at 0 / 100 / 150 / 200 / 300 ms;
+  - nominal with the 8-step history: 0.98 / 0.84 / 0.67 / 0.56 / 0.17.
+- **This separates the two readings.** Without delay in training, a_{t-1} alone learns as reliably as the history,
+  and the result is equally (non-)robust to delay. With randomized delay in training, the history matters for
+  learning: 5 of 6 seeds learn robustly with it, 2 of 6 without. So the history helps learning *under delay*, not
+  learning in general. This matches Theorem 2.2: under delay, the observation with only a_{t-1} is not Markov,
+  because the keys still in flight are unobservable. With d = 0 nothing is in flight.
 <!-- /R4-ABLATION -->
 
 ## Item 1: report merge

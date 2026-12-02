@@ -246,28 +246,51 @@
     "seeds": [
       {
         "seed": 0,
-        "status": "running (17M)",
+        "status": "done",
         "learned": true,
         "first_finish_M": 1,
-        "best_greedy_race_s": 26.1,
+        "best_greedy_race_s": 25.06,
         "max_progress": 1.0,
-        "exp3_finish": {}
+        "exp3_finish": {
+          "0": 1.0,
+          "100": 0.8,
+          "150": 0.8,
+          "200": 0.5,
+          "300": 0.43333333333333335
+        }
       },
       {
         "seed": 1,
-        "status": "running (15M)",
+        "status": "done",
         "learned": true,
         "first_finish_M": 6,
-        "best_greedy_race_s": 29.32,
+        "best_greedy_race_s": 24.85,
         "max_progress": 1.0,
-        "exp3_finish": {}
+        "exp3_finish": {
+          "0": 0.9666666666666667,
+          "100": 0.8,
+          "150": 0.5333333333333333,
+          "200": 0.5333333333333333,
+          "300": 0.13333333333333333
+        }
       },
       {
         "seed": 2,
-        "status": "not trained"
+        "status": "done",
+        "learned": true,
+        "first_finish_M": 11,
+        "best_greedy_race_s": 35.69,
+        "max_progress": 1.0,
+        "exp3_finish": {
+          "0": 0.8666666666666667,
+          "100": 0.8666666666666667,
+          "150": 0.7333333333333333,
+          "200": 0.36666666666666664,
+          "300": 0.0
+        }
       }
     ],
-    "learned": 0,
-    "trained": 0
+    "learned": 3,
+    "trained": 3
   }
 }

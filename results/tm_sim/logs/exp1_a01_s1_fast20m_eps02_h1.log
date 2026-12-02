@@ -6,3 +6,13 @@
 [exp1_a01_s1_fast20m_eps02_h1] 6,000,000 steps    879s  greedy   2213 m (1.00) finish    race 48.85  train ret -31.8
 [exp1_a01_s1_fast20m_eps02_h1] 7,000,000 steps   1057s  greedy    920 m (0.42) stuck     race None  train ret -35.1
 [exp1_a01_s1_fast20m_eps02_h1] 8,000,000 steps   1241s  greedy    737 m (0.33) stuck     race None  train ret -39.7
+[exp1_a01_s1_fast20m_eps02_h1] 9,000,000 steps  38554s  greedy   1735 m (0.78) off_track race None  train ret -34.0
+[exp1_a01_s1_fast20m_eps02_h1] 10,000,000 steps  38668s  greedy    745 m (0.34) stuck     race None  train ret 2.9
+[exp1_a01_s1_fast20m_eps02_h1] 11,000,000 steps  38773s  greedy   1899 m (0.86) stuck     race None  train ret 17.5
+[exp1_a01_s1_fast20m_eps02_h1] 12,000,000 steps  38862s  greedy   2213 m (1.00) finish    race 29.85  train ret 16.1
+[exp1_a01_s1_fast20m_eps02_h1] 13,000,000 steps  38948s  greedy   1920 m (0.87) stuck     race None  train ret 17.0
+[exp1_a01_s1_fast20m_eps02_h1] 14,000,000 steps  39034s  greedy   2213 m (1.00) finish    race 41.71  train ret 18.2
+[exp1_a01_s1_fast20m_eps02_h1] 15,000,000 steps  39122s  greedy   2213 m (1.00) finish    race 29.32  train ret 20.9
+[exp1_a01_s1_fast20m_eps02_h1] 16,000,000 steps  39208s  greedy   2213 m (1.00) finish    race 29.82  train ret 19.5
+[exp1_a01_s1_fast20m_eps02_h1] 17,000,000 steps  39286s  greedy   2213 m (1.00) finish    race 26.63  train ret 23.5
+[note] later log lines were lost when this file was replaced during a git rebase on 2026-12-01; the full curve and final summary are in results/tm_sim/exp1_a01_s1_fast20m_eps02_h1.json
