@@ -20,3 +20,8 @@ the game window in front, while recording `ffmpeg -f lavfi -i "ddagrab=framerate
 
 GIF versions (same clips, 12 fps, 640 px wide; side by side 960 px) sit next to each MP4 with a `.gif` extension.
 Made with ffmpeg `palettegen`/`paletteuse` (192 colours, Bayer dither).
+
+`a01_nominal_300ms_straightaway_15s.{mp4,gif}`: no caption, 15 s loop (GIF 720 px, 12 fps). Same nominal seed 2 at
++300 ms, a later episode (round-4 episode 3, stuck at 78% of the route), race time 0:42.2-0:57.2: skids and swerves
+toward the left edge, runs the long straightaway up to 284 km/h, clips the right wall at 0:51, wobbles into the loop
+crooked, flies off and backflips onto the grass.
