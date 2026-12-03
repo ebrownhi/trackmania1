@@ -17,3 +17,6 @@ DR: finished in 30.44, 26.80, 27.54 s). Nominal s2 failed all 10 round-4 live ep
 
 Reproduce: `bash tm_sim/runs/live_round4.sh a01 --name video --episodes 3 --delays-ms 300 --models <zip(s)>`, with
 the game window in front, while recording `ffmpeg -f lavfi -i "ddagrab=framerate=30,hwdownload,format=bgra"`.
+
+GIF versions (same clips, 12 fps, 640 px wide; side by side 960 px) sit next to each MP4 with a `.gif` extension.
+Made with ffmpeg `palettegen`/`paletteuse` (192 colours, Bayer dither).
