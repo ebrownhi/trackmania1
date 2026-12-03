@@ -1,0 +1,111 @@
+{
+  "args": {
+    "models": [
+      "results/tm_sim/exp1_a01_s2_fast20m_eps02_best.zip",
+      "results/tm_sim/exp1_a01_s2_h2dr30_best.zip"
+    ],
+    "track": "a01",
+    "name": "video_a01_s2_300ms_take2",
+    "delays_ms": [
+      300
+    ],
+    "episodes": 3,
+    "port": 8479,
+    "resume": false
+  },
+  "budget_ticks": 8852,
+  "results": {
+    "exp1_a01_s2_fast20m_eps02_best.zip": {
+      "300": [
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.14851987735971453,
+          "ticks": 2861,
+          "late_ticks": 661,
+          "wall_s": 28.602558203,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 567
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.05654695152330611,
+          "ticks": 1054,
+          "late_ticks": 639,
+          "wall_s": 10.540698034999991,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 205
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7772203977126799,
+          "ticks": 5948,
+          "late_ticks": 1493,
+          "wall_s": 59.47123228600003,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1184
+          }
+        }
+      ]
+    },
+    "exp1_a01_s2_h2dr30_best.zip": {
+      "300": [
+        {
+          "finished": true,
+          "race_s": 30.44,
+          "termination": "finish",
+          "progress": 0.9984519372407944,
+          "ticks": 3045,
+          "late_ticks": 674,
+          "wall_s": 30.44503125999995,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 603
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 26.8,
+          "termination": "finish",
+          "progress": 0.999423006825068,
+          "ticks": 2681,
+          "late_ticks": 871,
+          "wall_s": 26.802306464000026,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 531
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 27.54,
+          "termination": "finish",
+          "progress": 0.9978773711882044,
+          "ticks": 2755,
+          "late_ticks": 1463,
+          "wall_s": 27.54357882299996,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 545
+          }
+        }
+      ]
+    }
+  }
+}
