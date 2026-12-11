@@ -11,11 +11,9 @@
     "track": "a01",
     "name": "a01_nominal_dr",
     "delays_ms": [
-      0,
-      150,
       300
     ],
-    "episodes": 10,
+    "episodes": 30,
     "port": 8479,
     "resume": true
   },
@@ -468,6 +466,286 @@
           "delay_ticks_hist": {
             "30": 652
           }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8075257230838752,
+          "ticks": 4292,
+          "late_ticks": 4216,
+          "wall_s": 43.82564252200001,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 853
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8326441776865376,
+          "ticks": 3665,
+          "late_ticks": 2129,
+          "wall_s": 37.13371392900001,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 727
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 48.47,
+          "termination": "finish",
+          "progress": 1.0,
+          "ticks": 4848,
+          "late_ticks": 4726,
+          "wall_s": 49.574271616000004,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 964
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.274527422731457,
+          "ticks": 2367,
+          "late_ticks": 2275,
+          "wall_s": 24.16967294799997,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 468
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7819530656320359,
+          "ticks": 3840,
+          "late_ticks": 3815,
+          "wall_s": 39.51040046600002,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 762
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7766859343406038,
+          "ticks": 3830,
+          "late_ticks": 3816,
+          "wall_s": 38.907793346999995,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 760
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.2747309148750826,
+          "ticks": 2728,
+          "late_ticks": 2642,
+          "wall_s": 28.143484957,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 540
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7773293424087115,
+          "ticks": 3995,
+          "late_ticks": 3560,
+          "wall_s": 40.73909734499995,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 793
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7766855482075039,
+          "ticks": 3834,
+          "late_ticks": 3611,
+          "wall_s": 39.22651772499995,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 761
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 47.78,
+          "termination": "finish",
+          "progress": 0.997983612952537,
+          "ticks": 4779,
+          "late_ticks": 4312,
+          "wall_s": 48.84199952300003,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 950
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7772758905553168,
+          "ticks": 3794,
+          "late_ticks": 3663,
+          "wall_s": 38.86047350800004,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 753
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.28680681385913337,
+          "ticks": 2654,
+          "late_ticks": 2269,
+          "wall_s": 27.040903042999958,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 525
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.21287527448547214,
+          "ticks": 1495,
+          "late_ticks": 1316,
+          "wall_s": 15.284757678999995,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 293
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 43.12,
+          "termination": "finish",
+          "progress": 1.0,
+          "ticks": 4313,
+          "late_ticks": 4101,
+          "wall_s": 44.16163179199998,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 857
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7847733817934051,
+          "ticks": 4123,
+          "late_ticks": 3969,
+          "wall_s": 42.45772129900001,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 819
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7784214923007267,
+          "ticks": 3990,
+          "late_ticks": 3815,
+          "wall_s": 40.87072337899997,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 792
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7767287951146882,
+          "ticks": 3348,
+          "late_ticks": 3002,
+          "wall_s": 34.653235214000006,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 664
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.2892043694380285,
+          "ticks": 2224,
+          "late_ticks": 2104,
+          "wall_s": 22.995680385000014,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 439
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.2931830021561672,
+          "ticks": 2614,
+          "late_ticks": 2298,
+          "wall_s": 26.73398599099994,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 517
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7853578769828486,
+          "ticks": 3739,
+          "late_ticks": 3591,
+          "wall_s": 38.633998932000054,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 742
+          }
         }
       ]
     },
@@ -909,6 +1187,286 @@
           "delay_ticks_hist": {
             "30": 1027
           }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7787622823422878,
+          "ticks": 4486,
+          "late_ticks": 4288,
+          "wall_s": 45.782825278999894,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 892
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 45.31,
+          "termination": "finish",
+          "progress": 0.9999560911503589,
+          "ticks": 4532,
+          "late_ticks": 4285,
+          "wall_s": 46.687991057999966,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 901
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8324900554178225,
+          "ticks": 4525,
+          "late_ticks": 4248,
+          "wall_s": 46.65471622200005,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 899
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.978784302961354,
+          "ticks": 5535,
+          "late_ticks": 5525,
+          "wall_s": 57.11276147300009,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1101
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.2708433544066392,
+          "ticks": 2408,
+          "late_ticks": 2230,
+          "wall_s": 24.75032437799996,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 476
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8326464944851367,
+          "ticks": 4886,
+          "late_ticks": 4784,
+          "wall_s": 50.423087658999975,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 972
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.34562666202718556,
+          "ticks": 3099,
+          "late_ticks": 3033,
+          "wall_s": 31.969998867000186,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 614
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.5303765393471835,
+          "ticks": 3531,
+          "late_ticks": 3413,
+          "wall_s": 36.401872968999896,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 701
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7845193613755694,
+          "ticks": 4266,
+          "late_ticks": 4178,
+          "wall_s": 43.980163421999805,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 848
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8039347955789304,
+          "ticks": 4442,
+          "late_ticks": 4419,
+          "wall_s": 45.86572447599997,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 883
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.05830467076526726,
+          "ticks": 2064,
+          "late_ticks": 1785,
+          "wall_s": 21.106700348999993,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 407
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 45.28,
+          "termination": "finish",
+          "progress": 0.9978534309360131,
+          "ticks": 4529,
+          "late_ticks": 4135,
+          "wall_s": 46.68644137199999,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 900
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7768552812858276,
+          "ticks": 3937,
+          "late_ticks": 3854,
+          "wall_s": 40.61442359600005,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 782
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.527340760916093,
+          "ticks": 4032,
+          "late_ticks": 3962,
+          "wall_s": 41.62262392699995,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 801
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 43.15,
+          "termination": "finish",
+          "progress": 0.9983390760518928,
+          "ticks": 4316,
+          "late_ticks": 3978,
+          "wall_s": 44.41395965100014,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 858
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7844390456907987,
+          "ticks": 3874,
+          "late_ticks": 3830,
+          "wall_s": 40.03914411699998,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 769
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.32580915294312857,
+          "ticks": 3388,
+          "late_ticks": 3289,
+          "wall_s": 34.898536482999816,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 672
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.26047126772571577,
+          "ticks": 2751,
+          "late_ticks": 2396,
+          "wall_s": 28.221707702000003,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 545
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 49.97,
+          "termination": "finish",
+          "progress": 0.9980559853278248,
+          "ticks": 4998,
+          "late_ticks": 4928,
+          "wall_s": 51.59176990800006,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 994
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.05802625500980116,
+          "ticks": 1111,
+          "late_ticks": 839,
+          "wall_s": 11.333690960999775,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 217
+          }
         }
       ]
     },
@@ -1348,6 +1906,286 @@
           "delay_ticks_max": 30,
           "delay_ticks_hist": {
             "30": 1207
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8325668959046945,
+          "ticks": 5478,
+          "late_ticks": 5144,
+          "wall_s": 56.46206509699982,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1090
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 57.75,
+          "termination": "finish",
+          "progress": 0.9999651376972699,
+          "ticks": 5776,
+          "late_ticks": 5763,
+          "wall_s": 59.68268508400001,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1150
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7825678446888826,
+          "ticks": 5873,
+          "late_ticks": 5756,
+          "wall_s": 60.32153846799997,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1169
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8326092050600646,
+          "ticks": 6465,
+          "late_ticks": 6462,
+          "wall_s": 66.81115094799998,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1287
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8325906706712715,
+          "ticks": 5894,
+          "late_ticks": 5607,
+          "wall_s": 60.71952110400002,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1173
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8326370066432545,
+          "ticks": 6616,
+          "late_ticks": 6463,
+          "wall_s": 68.11628342500012,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1318
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.776974596413684,
+          "ticks": 5796,
+          "late_ticks": 5633,
+          "wall_s": 59.674329023000155,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1154
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7763747110621175,
+          "ticks": 5607,
+          "late_ticks": 5373,
+          "wall_s": 57.73784965599998,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1116
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8326813016259954,
+          "ticks": 6348,
+          "late_ticks": 6228,
+          "wall_s": 65.433470553,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1264
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7765423479893278,
+          "ticks": 6075,
+          "late_ticks": 5995,
+          "wall_s": 62.62458553700026,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1209
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7771297667579559,
+          "ticks": 5789,
+          "late_ticks": 5730,
+          "wall_s": 59.700814332999926,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1152
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7768197018787693,
+          "ticks": 5421,
+          "late_ticks": 5145,
+          "wall_s": 55.81555726799979,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1079
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8325437279187029,
+          "ticks": 6890,
+          "late_ticks": 6860,
+          "wall_s": 71.07063187099993,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1372
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7762413848189235,
+          "ticks": 5240,
+          "late_ticks": 5064,
+          "wall_s": 53.9640234389999,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1042
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8342323982881286,
+          "ticks": 5918,
+          "late_ticks": 5868,
+          "wall_s": 61.01994761299966,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1178
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.06038659701119742,
+          "ticks": 1156,
+          "late_ticks": 838,
+          "wall_s": 11.765471646999686,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 226
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8326201271106035,
+          "ticks": 5832,
+          "late_ticks": 5827,
+          "wall_s": 60.185117515,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1161
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7773595711142434,
+          "ticks": 5629,
+          "late_ticks": 5440,
+          "wall_s": 57.97550103499998,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1120
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.05986601374501447,
+          "ticks": 1229,
+          "late_ticks": 1153,
+          "wall_s": 12.623978363999868,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 240
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7772424624612433,
+          "ticks": 6099,
+          "late_ticks": 6021,
+          "wall_s": 62.8436014050003,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1214
           }
         }
       ]
@@ -1796,6 +2634,286 @@
           "delay_ticks_hist": {
             "30": 589
           }
+        },
+        {
+          "finished": true,
+          "race_s": 27.87,
+          "termination": "finish",
+          "progress": 1.0,
+          "ticks": 2788,
+          "late_ticks": 2728,
+          "wall_s": 28.708885785999883,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 552
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 27.32,
+          "termination": "finish",
+          "progress": 0.999057393941373,
+          "ticks": 2733,
+          "late_ticks": 2677,
+          "wall_s": 28.168655605000367,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 541
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 28.14,
+          "termination": "finish",
+          "progress": 0.998949607644641,
+          "ticks": 2815,
+          "late_ticks": 2652,
+          "wall_s": 28.948564452000028,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 557
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 27.18,
+          "termination": "finish",
+          "progress": 0.9999814656112068,
+          "ticks": 2719,
+          "late_ticks": 2510,
+          "wall_s": 27.879586610999922,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 538
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 28.89,
+          "termination": "finish",
+          "progress": 0.9992550940885008,
+          "ticks": 2890,
+          "late_ticks": 2771,
+          "wall_s": 29.71809013000029,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 572
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 31.71,
+          "termination": "finish",
+          "progress": 0.9992147155986298,
+          "ticks": 3172,
+          "late_ticks": 2941,
+          "wall_s": 31.961600536000333,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 629
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.968741422328996,
+          "ticks": 3534,
+          "late_ticks": 3289,
+          "wall_s": 36.212486850000005,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 701
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 27.74,
+          "termination": "finish",
+          "progress": 0.9988778972118101,
+          "ticks": 2775,
+          "late_ticks": 2730,
+          "wall_s": 28.511003295000137,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 549
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 31.12,
+          "termination": "finish",
+          "progress": 0.9989250054499929,
+          "ticks": 3113,
+          "late_ticks": 2764,
+          "wall_s": 31.909327467000367,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 617
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 30.32,
+          "termination": "finish",
+          "progress": 0.9986119066678788,
+          "ticks": 3033,
+          "late_ticks": 2896,
+          "wall_s": 31.277583807000156,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 601
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 26.94,
+          "termination": "finish",
+          "progress": 0.9986005433223686,
+          "ticks": 2695,
+          "late_ticks": 2443,
+          "wall_s": 27.712252948999776,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 533
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 30.64,
+          "termination": "finish",
+          "progress": 0.9987783851957893,
+          "ticks": 3065,
+          "late_ticks": 2925,
+          "wall_s": 31.463432930999716,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 607
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 27.97,
+          "termination": "finish",
+          "progress": 1.0,
+          "ticks": 2798,
+          "late_ticks": 2537,
+          "wall_s": 28.66178529300032,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 554
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 28.17,
+          "termination": "finish",
+          "progress": 0.9987456190441727,
+          "ticks": 2818,
+          "late_ticks": 2547,
+          "wall_s": 28.873264684000333,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 558
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 29.5,
+          "termination": "finish",
+          "progress": 0.9988417110241662,
+          "ticks": 2951,
+          "late_ticks": 2766,
+          "wall_s": 30.259020186999805,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 585
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 27.45,
+          "termination": "finish",
+          "progress": 0.99937060304723,
+          "ticks": 2746,
+          "late_ticks": 2701,
+          "wall_s": 28.226506334999613,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 544
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 27.69,
+          "termination": "finish",
+          "progress": 0.9991059363882124,
+          "ticks": 2770,
+          "late_ticks": 2739,
+          "wall_s": 28.46599771299998,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 548
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 29.11,
+          "termination": "finish",
+          "progress": 0.9985500150481585,
+          "ticks": 2912,
+          "late_ticks": 2744,
+          "wall_s": 29.853988475999813,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 577
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 29.93,
+          "termination": "finish",
+          "progress": 0.9987722070661916,
+          "ticks": 2994,
+          "late_ticks": 2534,
+          "wall_s": 30.60766522499989,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 593
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 32.07,
+          "termination": "finish",
+          "progress": 0.9987018205182745,
+          "ticks": 3208,
+          "late_ticks": 3138,
+          "wall_s": 32.9436454050001,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 636
+          }
         }
       ]
     },
@@ -2240,6 +3358,286 @@
           "delay_ticks_hist": {
             "30": 554
           }
+        },
+        {
+          "finished": true,
+          "race_s": 30.46,
+          "termination": "finish",
+          "progress": 0.9990399627900081,
+          "ticks": 3047,
+          "late_ticks": 3039,
+          "wall_s": 31.329718663999756,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 604
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 31.21,
+          "termination": "finish",
+          "progress": 0.9988527433984479,
+          "ticks": 3122,
+          "late_ticks": 2987,
+          "wall_s": 32.03024921899987,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 619
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8620271965677843,
+          "ticks": 3178,
+          "late_ticks": 2916,
+          "wall_s": 32.590246793999995,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 630
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 29.03,
+          "termination": "finish",
+          "progress": 0.9988473375350498,
+          "ticks": 2904,
+          "late_ticks": 2568,
+          "wall_s": 29.749614628000018,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 575
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 30.13,
+          "termination": "finish",
+          "progress": 0.999061034624886,
+          "ticks": 3014,
+          "late_ticks": 2929,
+          "wall_s": 30.981071404999966,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 597
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 31.06,
+          "termination": "finish",
+          "progress": 0.9988708364922698,
+          "ticks": 3107,
+          "late_ticks": 3025,
+          "wall_s": 31.925656834000165,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 616
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.7774057416006122,
+          "ticks": 2764,
+          "late_ticks": 2548,
+          "wall_s": 28.284856251999827,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 547
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "budget",
+          "progress": 0.9822424006799473,
+          "ticks": 8852,
+          "late_ticks": 8578,
+          "wall_s": 90.76136001299983,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1765
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 30.45,
+          "termination": "finish",
+          "progress": 0.9985664532858383,
+          "ticks": 3046,
+          "late_ticks": 3043,
+          "wall_s": 31.332501848999982,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 604
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8276567722450175,
+          "ticks": 2954,
+          "late_ticks": 2851,
+          "wall_s": 30.316702925999834,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 585
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 30.46,
+          "termination": "finish",
+          "progress": 0.9987030340794455,
+          "ticks": 3047,
+          "late_ticks": 3013,
+          "wall_s": 31.291445978999946,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 604
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8570541883747018,
+          "ticks": 2967,
+          "late_ticks": 2709,
+          "wall_s": 30.38984233300016,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 588
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 30.65,
+          "termination": "finish",
+          "progress": 0.9987652566703942,
+          "ticks": 3066,
+          "late_ticks": 3002,
+          "wall_s": 31.483954025999992,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 608
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 31.59,
+          "termination": "finish",
+          "progress": 0.9981051897171211,
+          "ticks": 3160,
+          "late_ticks": 3047,
+          "wall_s": 32.37775300899966,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 626
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.98096882339287,
+          "ticks": 3312,
+          "late_ticks": 3179,
+          "wall_s": 33.96957850799981,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 657
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 30.58,
+          "termination": "finish",
+          "progress": 0.9988579286143603,
+          "ticks": 3059,
+          "late_ticks": 2792,
+          "wall_s": 31.299727148999864,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 606
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 31.22,
+          "termination": "finish",
+          "progress": 0.9988763526794107,
+          "ticks": 3123,
+          "late_ticks": 2989,
+          "wall_s": 32.02650197000003,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 619
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 30.29,
+          "termination": "finish",
+          "progress": 0.9989258880399354,
+          "ticks": 3030,
+          "late_ticks": 2831,
+          "wall_s": 31.03856929199992,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 600
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.819649640476987,
+          "ticks": 3236,
+          "late_ticks": 3187,
+          "wall_s": 33.205061478000516,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 642
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 26.7,
+          "termination": "finish",
+          "progress": 0.998899630989145,
+          "ticks": 2671,
+          "late_ticks": 2585,
+          "wall_s": 27.359858532000544,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 529
+          }
         }
       ]
     },
@@ -2683,6 +4081,286 @@
           "delay_ticks_max": 30,
           "delay_ticks_hist": {
             "30": 595
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.8592742330514047,
+          "ticks": 3020,
+          "late_ticks": 2882,
+          "wall_s": 30.950441241999215,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 598
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 28.06,
+          "termination": "finish",
+          "progress": 0.9984680445072456,
+          "ticks": 2807,
+          "late_ticks": 2377,
+          "wall_s": 28.674150961000123,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 556
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 35.98,
+          "termination": "finish",
+          "progress": 0.9985137185367717,
+          "ticks": 3599,
+          "late_ticks": 3506,
+          "wall_s": 36.91716520099999,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 714
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 32.04,
+          "termination": "finish",
+          "progress": 0.9985403065587907,
+          "ticks": 3205,
+          "late_ticks": 2914,
+          "wall_s": 32.78092758799994,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 635
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 28.33,
+          "termination": "finish",
+          "progress": 0.9992636993404406,
+          "ticks": 2834,
+          "late_ticks": 2421,
+          "wall_s": 28.931060720999994,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 561
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 28.23,
+          "termination": "finish",
+          "progress": 0.999029151063212,
+          "ticks": 2824,
+          "late_ticks": 2791,
+          "wall_s": 28.99601491500016,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 559
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 26.2,
+          "termination": "finish",
+          "progress": 0.9980222262625228,
+          "ticks": 2621,
+          "late_ticks": 2219,
+          "wall_s": 26.74170629299988,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 519
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 30.24,
+          "termination": "finish",
+          "progress": 0.9983271610876685,
+          "ticks": 3025,
+          "late_ticks": 2918,
+          "wall_s": 31.025318883000182,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 599
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.9418845413488975,
+          "ticks": 3730,
+          "late_ticks": 3703,
+          "wall_s": 38.21772264500032,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 740
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 29.73,
+          "termination": "finish",
+          "progress": 0.9980340309030042,
+          "ticks": 2974,
+          "late_ticks": 2421,
+          "wall_s": 30.32613457499974,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 589
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 27.52,
+          "termination": "finish",
+          "progress": 0.9980075532047282,
+          "ticks": 2753,
+          "late_ticks": 2709,
+          "wall_s": 28.23045099399951,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 545
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "stuck",
+          "progress": 0.980974780874982,
+          "ticks": 4003,
+          "late_ticks": 3832,
+          "wall_s": 40.98215704500035,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 795
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 30.83,
+          "termination": "finish",
+          "progress": 0.9986208428910469,
+          "ticks": 3084,
+          "late_ticks": 2982,
+          "wall_s": 31.601175811000758,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 611
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 29.2,
+          "termination": "finish",
+          "progress": 0.9983841984627049,
+          "ticks": 2921,
+          "late_ticks": 2583,
+          "wall_s": 29.845609889000116,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 579
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 29.91,
+          "termination": "finish",
+          "progress": 0.9987417577131742,
+          "ticks": 2992,
+          "late_ticks": 2863,
+          "wall_s": 30.65850456499993,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 593
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 29.06,
+          "termination": "finish",
+          "progress": 1.0,
+          "ticks": 2907,
+          "late_ticks": 2471,
+          "wall_s": 29.66255564200037,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 576
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 31.55,
+          "termination": "finish",
+          "progress": 0.9993311071473017,
+          "ticks": 3156,
+          "late_ticks": 2793,
+          "wall_s": 32.1113605620003,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 626
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 27.9,
+          "termination": "finish",
+          "progress": 0.9994233377962964,
+          "ticks": 2791,
+          "late_ticks": 2399,
+          "wall_s": 28.455508922000263,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 553
+          }
+        },
+        {
+          "finished": true,
+          "race_s": 29.75,
+          "termination": "finish",
+          "progress": 0.9994341495230925,
+          "ticks": 2976,
+          "late_ticks": 2563,
+          "wall_s": 30.345431704000475,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 590
+          }
+        },
+        {
+          "finished": false,
+          "race_s": null,
+          "termination": "budget",
+          "progress": 0.9828481883517545,
+          "ticks": 8852,
+          "late_ticks": 8794,
+          "wall_s": 90.7029023999994,
+          "delay_ticks_mean": 30.0,
+          "delay_ticks_max": 30,
+          "delay_ticks_hist": {
+            "30": 1765
           }
         }
       ]

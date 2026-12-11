@@ -182,8 +182,8 @@ def main():
     p.add_argument("--episodes", type=int, default=10)
     p.add_argument("--port", type=int, default=8479)
     p.add_argument("--resume", action="store_true",
-                   help="keep the (policy, delay) cells already saved in live_<name>.json and run only the others "
-                        "(a cell is saved once all its episodes are done)")
+                   help="keep episodes already saved in live_<name>.json and append only missing episodes up to "
+                        "--episodes (saved after every episode so interruptions lose no work)")
     args = p.parse_args()
     setup_torch()
     from stable_baselines3 import PPO
@@ -192,7 +192,10 @@ def main():
 
     out_path = os.path.join(common.OUT, f"live_{args.name}.json")
     out = json.load(open(out_path))["results"] if args.resume and os.path.exists(out_path) else {}
-    todo = [(m, d) for m in args.models for d in args.delays_ms if str(d) not in out.get(os.path.basename(m), {})]
+    todo = [
+        (m, d) for m in args.models for d in args.delays_ms
+        if len(out.get(os.path.basename(m), {}).get(str(d), [])) < args.episodes
+    ]
     if not todo:
         print("nothing to do")
         return
@@ -207,17 +210,17 @@ def main():
             model = PPO.load(path, device="cpu")
             hist = (model.observation_space.shape[0] - 61) // 12
             for d_ms in delays:
-                rows = []
-                for ep in range(args.episodes):
+                rows = list(out.get(key, {}).get(str(d_ms), []))
+                for ep in range(len(rows), args.episodes):
                     session.restart()
                     r = session.episode(model, hist, d_ms // 10, seed=20_000 + ep)
                     rows.append(r)
+                    out.setdefault(key, {})[str(d_ms)] = rows
+                    save_json(f"live_{args.name}.json", {"args": vars(args), "budget_ticks": session.budget_ticks,
+                                                         "results": out})
                     print(f"{key:<40} {d_ms:>4} ms ep {ep}: {r['termination']:<6} race {r['race_s']} "
                           f"prog {r['progress']:.2f} delay {r['delay_ticks_mean']:.2f} (max {r['delay_ticks_max']}) "
                           f"late {r['late_ticks']}  [{time.time() - t0:.0f}s]", flush=True)
-                out.setdefault(key, {})[str(d_ms)] = rows
-                save_json(f"live_{args.name}.json", {"args": vars(args), "budget_ticks": session.budget_ticks,
-                                                     "results": out})
     finally:
         session.close()
 

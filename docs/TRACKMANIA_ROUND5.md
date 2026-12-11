@@ -4,9 +4,9 @@ As of 2026-12-11. Reports the items of `docs/TRACKMANIA_REQUESTS_ROUND5.md`.
 
 ## Summary
 
-- **A01 blind-distance ratio (`R5-BLIND`):** Measured `v_route = 83.57 m/s` (`v_time = 83.66 m/s`, p10/p90 `35.34 / 124.31 m/s`), road-surface-only width `W = 32.25 m` median (`min 20.50 m`, `max 109.00 m`; `42.50 m` median with flat edge kerbs), and intrinsic lag `d0 = 35 ms` (10 ms first-tick state response + 25 ms ZOH half-hold of the 50 ms action hold). At `150 / 300 ms` injected delay, A01's blind ratio is **`0.48 / 0.87`** using median road-only `W` (`0.75 / 1.37` at min `W`, or `0.36 / 0.66` with kerbs) — higher than draft 2's guess (`0.29 / 0.59`) and close to F1TENTH's `0.56` at 150 ms.
-- **A01 time-varying jitter (`R5-JITTER`):** Under per-decision uniform in-order jitter (`[0, 150]` and `[0, 300] ms`, realized mean `84 / 190 ms` after in-order clamping), constant-per-episode latency DR (8-step history, 6 seeds) loses its advantage over nominal: **`0.52 [0.28, 0.73]`** vs nominal **`0.61 [0.46, 0.78]`** at `[0, 150] ms`, and **`0.30 [0.16, 0.42]`** vs nominal **`0.31 [0.21, 0.42]`** at `[0, 300] ms` (vs `0.81 / 0.69` under constant `150 / 300 ms`). Even restricting to the 5 DR seeds that learned, finish rate drops from `0.97 / 0.83` (constant) to `0.63 / 0.36` (jitter).
-- **Live +300 ms follow-up (`R5-LIVE`):** *pending.*
+- **A01 blind-distance ratio (`R5-BLIND`):** Measured `v_route = 83.57 m/s` (`v_time = 83.66 m/s`, p10/p90 `35.34 / 124.31 m/s`), road-surface-only width `W = 32.25 m` median (`min 20.50 m`, `max 109.00 m`; `42.50 m` median with flat edge kerbs), and intrinsic lag `d0 = 35 ms` (10 ms first-tick state effect + 25 ms ZOH half-hold of the 50 ms action hold). At `150 / 300 ms` injected delay, A01's blind ratio is **`0.48 / 0.87`** using median road-only `W` (`0.75 / 1.37` at min `W`, or `0.36 / 0.66` with kerbs) — higher than draft 2's guess (`0.29 / 0.59`) and close to F1TENTH's `0.56` at 150 ms.
+- **A01 time-varying jitter (`R5-JITTER`):** Under per-decision uniform in-order jitter (`[0, 150]` and `[0, 300] ms`, realized mean `84 / 190 ms` after in-order clamping), constant-per-episode latency DR (8-step history, 6 seeds) loses its advantage over nominal: **`0.52 [0.28, 0.73]`** vs nominal **`0.61 [0.46, 0.78]`** at `[0, 150] ms`, and **`0.30 [0.16, 0.42]`** vs nominal **`0.31 [0.21, 0.42]`** at `[0, 300] ms` (vs `0.81 / 0.69` under constant `150 / 300 ms`; 5 learned DR seeds fall from `0.97 / 0.83` to `0.63 / 0.36`).
+- **Live +300 ms follow-up (`R5-LIVE`):** Appended 20 more real-time episodes per seed (30 per seed, 90 per arm total, exact `300.0 ms` measured delay). The live +300 ms finish intervals tighten from `[0.00, 0.43]` to **`0.16 [0.03, 0.28]`** (nominal, `47.11 s`) and from `[0.63, 1.00]` to **`0.81 [0.68, 0.91]`** (latency DR, `29.62 s`), closely matching TMNF-C (`0.17` and `0.87`).
 
 ---
 
@@ -127,3 +127,29 @@ Implemented as `delay_uniform_min_ticks` / `delay_uniform_max_ticks` in `code/tm
 - **Key finding:** Training with per-episode constant latency DR (`d ~ U{0..300 ms}` held fixed within each episode) does **not** transfer to large per-decision jitter. Every learned 8-step-history DR seed degrades sharply under jitter (mean over the 5 learned seeds falls from `0.97 → 0.63` at `[0, 150] ms` and `0.83 → 0.36` at `[0, 300] ms`, matching nominal's `0.61 / 0.31`), and their lap time slows by `4.4–5.4 s`.
 - **Mechanism:** Under in-order jitter, the effective hold duration of each command fluctuates unpredictably (older delayed commands are superseded whenever a newer draw catches up, while long draws stretch the previous command's hold), breaking the fixed-slot delay compensation learned over constant-delay episodes. Notably, the single robustly learned `a_{t-1}`-only seed (`s0`), which cannot index a multi-step action buffer by fixed delay, holds **0.73** at `[0, 300] ms` jitter (above every 8-step-history DR seed), though 4 of 6 `a_{t-1}`-only seeds never robustly learned the track.
 <!-- /R5-JITTER -->
+
+---
+
+## Request 3: Live-game +300 ms follow-up (30 episodes per seed)
+
+<!-- R5-LIVE -->
+Updated `tm_sim/live_eval.py --resume` to append missing episodes `10..29` (seeds `20_010..20_029`, saving after every episode) while preserving the original 10 episodes (`0..9`) and the `0` and `150 ms` cells in `results/tm_sim/live_a01_nominal_dr.json`. Re-ran `tm_sim/summarize_live.py` → `results/tm_sim/live_summary.json` (logs: `results/tm_sim/logs/live_r5_300ms.log`, `results/tm_sim/logs/summarize_live_r5.txt`). Measured delay was exactly `300.0 ms` on every decision.
+
+| Arm (A01, seeds 0–2, 8-step history) | Episodes (live / src) | Previous live `+300 ms` (10 eps/seed) | Updated live `+300 ms` (30 eps/seed) | Source `+300 ms` (30 eps/seed) | Live race time (s) | Source race time (s) |
+| --- | --- | --- | --- | --- | --- | --- |
+| A01 nominal | 90 / 90 | 0.20 [0.00, 0.43] | **0.16 [0.03, 0.28]** | 0.17 [0.00, 0.32] | 47.11 [44.42, 57.75] | 46.15 [40.34, 50.90] |
+| A01 latency DR (hist 8) | 90 / 90 | 0.83 [0.63, 1.00] | **0.81 [0.68, 0.91]** | 0.87 [0.76, 0.97] | 29.62 [29.00, 30.40] | 28.87 [28.12, 29.86] |
+
+Per-seed live `+300 ms` finish rate (30 episodes per seed, vs source TMNF-C):
+
+| Arm | Seed | Live finish (30 eps) | Source finish (30 eps) |
+| --- | --- | --- | --- |
+| A01 nominal | s0 | 0.20 (6 / 30) | 0.20 |
+| A01 nominal | s1 | 0.23 (7 / 30) | 0.30 |
+| A01 nominal | s2 | 0.03 (1 / 30) | 0.00 |
+| A01 latency DR (hist 8) | s0 | 0.87 (26 / 30) | 0.83 |
+| A01 latency DR (hist 8) | s1 | 0.70 (21 / 30) | 0.80 |
+| A01 latency DR (hist 8) | s2 | 0.87 (26 / 30) | 0.97 |
+
+- Tripling the live sample size at `+300 ms` cuts the 95% CI widths roughly in half (`0.43 → 0.25` for nominal, `0.37 → 0.23` for latency DR) while preserving tight live-to-source agreement (`0.16` vs `0.17` nominal; `0.81` vs `0.87` latency DR).
+<!-- /R5-LIVE -->
