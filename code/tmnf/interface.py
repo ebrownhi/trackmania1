@@ -6,15 +6,19 @@ that wrapper perturbs discrete action indices with Gaussian noise, fills its FIF
 counts delay and jitter in wrapper steps, and applies jitter per tick rather than per command.
 
 Timing model (all in 10 ms ticks; the policy acts every `hold_ticks`):
-  - command k is issued at tick t_k = k * hold_ticks and takes effect at t_k + action_delay_ticks + slip_k,
-    slip_k ~ jitter (0 or 1..jitter_max_ticks with probability jitter_prob);
-  - at each tick the plant applies the most recently issued command that has taken effect (ZOH); before
-    the first command takes effect it applies the env's neutral action;
-  - a command is lost with probability input_drop_prob (the previous command stays in effect);
-  - the policy observes the state from obs_delay_ticks ticks ago; with probability obs_dropout_prob the
+  - Fixed + optional small-slip mode (default): command k issued at tick t_k = k * hold_ticks takes effect
+    at t_k + action_delay_ticks + slip_k, slip_k ~ jitter (0 or 1..jitter_max_ticks with probability
+    jitter_prob).
+  - Time-varying in-order uniform delay mode (`delay_uniform_min_ticks` / `delay_uniform_max_ticks`): each
+    decision k redraws d_k ~ Uniform{min..max} ticks and applies in order at
+    t_eff(k) = max(t_k + d_k, t_eff(k-1)).
+  - At each tick the plant applies the most recently issued command that has taken effect (ZOH); before
+    the first command takes effect it applies the env's neutral action.
+  - A command is lost with probability input_drop_prob (the previous command stays in effect).
+  - The policy observes the state from obs_delay_ticks ticks ago; with probability obs_dropout_prob the
     observation packet is lost and the previous delivered observation is repeated (Lemma 1.1: ZOH, never
-    zeros);
-  - analog steer gets Gaussian noise steer_noise_std; discrete indices are never perturbed.
+    zeros).
+  - Analog steer gets Gaussian noise steer_noise_std; discrete indices are never perturbed.
 With every gap at zero this is exact lockstep, so the TMNF-C source uses the same wrapper (identical
 hold semantics) and the paused/lockstep sanity rung is `InterfaceGapConfig(hold_ticks=..)`.
 """
@@ -34,6 +38,8 @@ class InterfaceGapConfig:
     action_delay_ticks: int = 0
     jitter_prob: float = 0.0
     jitter_max_ticks: int = 1
+    delay_uniform_min_ticks: int | None = None
+    delay_uniform_max_ticks: int | None = None
     input_drop_prob: float = 0.0
     obs_delay_ticks: int = 0
     obs_dropout_prob: float = 0.0
@@ -45,6 +51,14 @@ class InterfaceGapConfig:
         for name in ("jitter_prob", "input_drop_prob", "obs_dropout_prob"):
             if not 0.0 <= getattr(self, name) <= 1.0:
                 raise ValueError(f"{name} must be a probability")
+        umin, umax = self.delay_uniform_min_ticks, self.delay_uniform_max_ticks
+        if (umin is None) != (umax is None):
+            raise ValueError("delay_uniform_min_ticks and delay_uniform_max_ticks must both be set or both None")
+        if umin is not None:
+            if umin < 0 or umax < umin:
+                raise ValueError("require 0 <= delay_uniform_min_ticks <= delay_uniform_max_ticks")
+            if self.action_delay_ticks != 0 or self.jitter_prob != 0.0:
+                raise ValueError("uniform per-decision delay cannot be combined with action_delay_ticks or jitter_prob")
 
     @property
     def ms_per_action(self) -> int:
@@ -75,6 +89,7 @@ class InterfaceGapWrapper(gym.Wrapper):
         self.tick = 0
         self.commands_issued = 0
         self.pending: deque[tuple[int, object]] = deque()  # (effective tick, action), issue order
+        self._last_effective_tick = -1
         self.active = self.neutral_action
         horizon = self.cfg.obs_delay_ticks + 1
         self.obs_history: deque[np.ndarray] = deque([obs] * horizon, maxlen=horizon)
@@ -98,9 +113,18 @@ class InterfaceGapWrapper(gym.Wrapper):
     def step(self, action):
         cfg = self.cfg
         dropped = self.rng.random() < cfg.input_drop_prob
-        slip = int(self.rng.integers(1, cfg.jitter_max_ticks + 1)) if self.rng.random() < cfg.jitter_prob else 0
-        if not dropped:
-            self.pending.append((self.tick + cfg.action_delay_ticks + slip, self._perturb(action)))
+        if cfg.delay_uniform_min_ticks is not None:
+            drawn = int(self.rng.integers(cfg.delay_uniform_min_ticks, cfg.delay_uniform_max_ticks + 1))
+            effective = max(self.tick + drawn, self._last_effective_tick)
+            slip = effective - self.tick  # realized delay in ticks (after in-order clamping)
+            if not dropped:
+                self._last_effective_tick = effective
+                self.pending.append((effective, self._perturb(action)))
+        else:
+            slip = int(self.rng.integers(1, cfg.jitter_max_ticks + 1)) if self.rng.random() < cfg.jitter_prob else 0
+            effective = self.tick + cfg.action_delay_ticks + slip
+            if not dropped:
+                self.pending.append((effective, self._perturb(action)))
         self.commands_issued += 1
 
         total_reward, applied, terminated, truncated, info = 0.0, [], False, False, {}
@@ -127,6 +151,7 @@ class InterfaceGapWrapper(gym.Wrapper):
             applied_actions=applied,
             command_dropped=dropped,
             command_slip_ticks=slip,
+            command_effective_tick=effective,
             ticks=self.tick,
         )
         return self.delivered.copy(), total_reward, terminated, truncated, info

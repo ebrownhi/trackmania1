@@ -1,0 +1,41 @@
+### Finish rate [95% CI] (jitter vs constant-delay reference)
+
+| Arm | Jitter [0, 150] ms | Const 150 ms (ref) | Jitter [0, 300] ms | Const 300 ms (ref) |
+| --- | --- | --- | --- | --- |
+| Nominal, 8-step history (3 seeds) | 0.61 [0.46, 0.78] | 0.67 [0.46, 0.92] | 0.31 [0.21, 0.42] | 0.17 [0.00, 0.32] |
+| Latency DR, 8-step history (6 seeds) | 0.52 [0.28, 0.73] | 0.81 [0.47, 0.99] | 0.30 [0.16, 0.42] | 0.69 [0.40, 0.89] |
+| Latency DR, a_{t-1} only (6 seeds) | 0.23 [0.00, 0.50] | 0.24 [0.00, 0.57] | 0.16 [0.00, 0.41] | 0.18 [0.00, 0.47] |
+
+### Mean finished race time (s) [95% CI] (jitter vs constant-delay reference)
+
+| Arm | Jitter [0, 150] ms | Const 150 ms (ref) | Jitter [0, 300] ms | Const 300 ms (ref) |
+| --- | --- | --- | --- | --- |
+| Nominal, 8-step history (3 seeds) | 31.87 [29.62, 33.69] | 32.35 [30.25, 33.49] | 38.22 [36.24, 40.23] | 46.15 [40.29, 50.86] |
+| Latency DR, 8-step history (6 seeds) | 31.48 [29.85, 33.49] | 27.06 [26.45, 27.62] | 34.74 [32.94, 37.61] | 29.31 [28.52, 30.12] |
+| Latency DR, a_{t-1} only (6 seeds) | 31.90 [27.98, 36.97] | 29.43 [26.93, 35.61] | 33.12 [29.88, 50.20] | 30.44 [27.87, 44.39] |
+
+### Per-seed finish rate (every seed, including failures)
+
+| Arm | Seed | Jitter [0, 150] ms | Const 150 ms | Jitter [0, 300] ms | Const 300 ms |
+| --- | --- | --- | --- | --- | --- |
+| Nominal, 8-step history (3 seeds) | s0 | 0.57 | 0.50 | 0.30 | 0.20 |
+| Nominal, 8-step history (3 seeds) | s1 | 0.77 | 0.93 | 0.37 | 0.30 |
+| Nominal, 8-step history (3 seeds) | s2 | 0.50 | 0.57 | 0.27 | 0.00 |
+| Latency DR, 8-step history (6 seeds) | s0 | 0.77 | 1.00 | 0.43 | 0.83 |
+| Latency DR, 8-step history (6 seeds) | s1 | 0.67 | 0.97 | 0.40 | 0.80 |
+| Latency DR, 8-step history (6 seeds) | s2 | 0.70 | 1.00 | 0.33 | 0.97 |
+| Latency DR, 8-step history (6 seeds) | s3 | 0.33 | 0.97 | 0.27 | 0.87 |
+| Latency DR, 8-step history (6 seeds) | s4 | 0.67 | 0.90 | 0.37 | 0.67 |
+| Latency DR, 8-step history (6 seeds) | s5 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Latency DR, a_{t-1} only (6 seeds) | s0 | 0.77 | 1.00 | 0.73 | 0.87 |
+| Latency DR, a_{t-1} only (6 seeds) | s1 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Latency DR, a_{t-1} only (6 seeds) | s2 | 0.00 | 0.00 | 0.03 | 0.00 |
+| Latency DR, a_{t-1} only (6 seeds) | s3 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Latency DR, a_{t-1} only (6 seeds) | s4 | 0.60 | 0.43 | 0.20 | 0.20 |
+| Latency DR, a_{t-1} only (6 seeds) | s5 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+### Realized mean delay after in-order clamping
+
+- Nominal, 8-step history (3 seeds): [0, 150] ms -> mean 83.6 ms; [0, 300] ms -> mean 189.5 ms
+- Latency DR, 8-step history (6 seeds): [0, 150] ms -> mean 83.8 ms; [0, 300] ms -> mean 189.6 ms
+- Latency DR, a_{t-1} only (6 seeds): [0, 150] ms -> mean 83.8 ms; [0, 300] ms -> mean 189.8 ms

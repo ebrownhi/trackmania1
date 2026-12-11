@@ -4,8 +4,8 @@ As of 2026-12-11. Reports the items of `docs/TRACKMANIA_REQUESTS_ROUND5.md`.
 
 ## Summary
 
-- **A01 blind-distance ratio (`R5-BLIND`):** Measured `v_route = 83.57 m/s` (`v_time = 83.66 m/s`, p10/p90 `35.34 / 124.31 m/s`), road-surface-only width `W = 32.25 m` median (`min 20.50 m`, `max 109.00 m`; `42.50 m` median with flat edge kerbs), and intrinsic lag `d0 = 35 ms` (10 ms first-tick state response + 25 ms ZOH half-hold of the 50 ms action hold). At `150 / 300 ms` injected delay, A01's blind ratio is **`0.48 / 0.87`** using median road-only `W` (`0.75 / 1.37` at min `W`, or `0.36 / 0.66` with kerbs) — noticeably higher than the draft-2 guess (`0.29 / 0.59`) and close to F1TENTH's `0.56` at 150 ms.
-- **A01 time-varying jitter (`R5-JITTER`):** *pending (next commit).*
+- **A01 blind-distance ratio (`R5-BLIND`):** Measured `v_route = 83.57 m/s` (`v_time = 83.66 m/s`, p10/p90 `35.34 / 124.31 m/s`), road-surface-only width `W = 32.25 m` median (`min 20.50 m`, `max 109.00 m`; `42.50 m` median with flat edge kerbs), and intrinsic lag `d0 = 35 ms` (10 ms first-tick state response + 25 ms ZOH half-hold of the 50 ms action hold). At `150 / 300 ms` injected delay, A01's blind ratio is **`0.48 / 0.87`** using median road-only `W` (`0.75 / 1.37` at min `W`, or `0.36 / 0.66` with kerbs) — higher than draft 2's guess (`0.29 / 0.59`) and close to F1TENTH's `0.56` at 150 ms.
+- **A01 time-varying jitter (`R5-JITTER`):** Under per-decision uniform in-order jitter (`[0, 150]` and `[0, 300] ms`, realized mean `84 / 190 ms` after in-order clamping), constant-per-episode latency DR (8-step history, 6 seeds) loses its advantage over nominal: **`0.52 [0.28, 0.73]`** vs nominal **`0.61 [0.46, 0.78]`** at `[0, 150] ms`, and **`0.30 [0.16, 0.42]`** vs nominal **`0.31 [0.21, 0.42]`** at `[0, 300] ms` (vs `0.81 / 0.69` under constant `150 / 300 ms`). Even restricting to the 5 DR seeds that learned, finish rate drops from `0.97 / 0.83` (constant) to `0.63 / 0.36` (jitter).
 - **Live +300 ms follow-up (`R5-LIVE`):** *pending.*
 
 ---
@@ -78,3 +78,52 @@ Using `d0 = 35 ms`, A01 nominal `v_route = 83.57 m/s`, and primary road-surface-
 - Compared with draft 2's guesses (`v ≈ 55 m/s`, `W ≈ 28 m`, `d0 = 0` → `0.29` at 150 ms, `0.59` at 300 ms), the measured A01 car is ~1.5× faster (`83.6 m/s`) on a slightly wider road (`32.25 m` asphalt / `42.50 m` with kerbs) with `d0 = 35 ms`, shifting A01's 150 ms blind ratio up to **0.48** (road-only) — closer to F1TENTH's **0.56** at 150 ms (and `0.87` at 300 ms vs F1TENTH's `1.06`).
 - A02's open-dirt median width (`92.25 m`) and lower speed (`49.8 m/s`) keep its median-width blind ratio at only **0.18** even at 300 ms (matching why A02 nominal policies still finish `0.73` at 300 ms while A01 nominal collapses to `0.17`).
 <!-- /R5-BLIND -->
+
+---
+
+## Request 2: Time-varying delay (jitter) on A01
+
+<!-- R5-JITTER -->
+Implemented as `delay_uniform_min_ticks` / `delay_uniform_max_ticks` in `code/tmnf/interface.py` (unit-tested in `tests/test_r5_jitter.py`, 3 passed alongside 14 in `tests/test_tmnf_env.py`) and invoked via `tm_sim/exp3_delay_cells.py --jitter-max-ms 150 300` → `results/tm_sim/r5_jitter_a01.json` (logs: `results/tm_sim/logs/r5_jitter_a01.log`, `results/tm_sim/logs/summarize_r5_jitter.txt`).
+
+**Delay model:** For every 50 ms policy decision $k$ issued at tick $t_k = 5k$, draw $d_k \sim \mathrm{Uniform}\{0, \dots, D_{\max}\}$ in 10 ms ticks ($D_{\max} = 15$ for `[0, 150] ms`, $30$ for `[0, 300] ms`) and apply in order at $t_{\mathrm{eff}}(k) = \max(t_k + d_k, t_{\mathrm{eff}}(k-1))$. Because in-order clamping prevents faster draws from overtaking slower preceding commands, the realized per-decision delay averages **83.8 ms** for `[0, 150] ms` (vs 75 ms unclamped) and **189.6 ms** for `[0, 300] ms` (vs 150 ms unclamped). 30 sampled episodes per seed per cell (`stuck_progress_epsilon=0.001`), 95% two-level bootstrap CIs over seeds and episodes. Constant-delay reference rows are from `R4-ABLATION` (`results/tm_sim/exp3_summary.json`).
+
+### Finish rate [95% CI]
+
+| Arm | Jitter `[0, 150]` ms | Const `150` ms (ref) | Jitter `[0, 300]` ms | Const `300` ms (ref) |
+| --- | --- | --- | --- | --- |
+| Nominal, 8-step history (3 seeds) | **0.61 [0.46, 0.78]** | 0.67 [0.46, 0.92] | **0.31 [0.21, 0.42]** | 0.17 [0.00, 0.32] |
+| Latency DR, 8-step history (6 seeds) | **0.52 [0.28, 0.73]** | 0.81 [0.47, 0.99] | **0.30 [0.16, 0.42]** | 0.69 [0.40, 0.89] |
+| Latency DR, `a_{t-1}` only (6 seeds) | **0.23 [0.00, 0.50]** | 0.24 [0.00, 0.57] | **0.16 [0.00, 0.41]** | 0.18 [0.00, 0.47] |
+
+### Mean finished race time (s) [95% CI]
+
+| Arm | Jitter `[0, 150]` ms | Const `150` ms (ref) | Jitter `[0, 300]` ms | Const `300` ms (ref) |
+| --- | --- | --- | --- | --- |
+| Nominal, 8-step history (3 seeds) | 31.87 [29.62, 33.69] | 32.35 [30.25, 33.49] | 38.22 [36.24, 40.23] | 46.15 [40.29, 50.86] |
+| Latency DR, 8-step history (6 seeds) | 31.48 [29.85, 33.49] | 27.06 [26.45, 27.62] | 34.74 [32.94, 37.61] | 29.31 [28.52, 30.12] |
+| Latency DR, `a_{t-1}` only (6 seeds) | 31.90 [27.98, 36.97] | 29.43 [26.93, 35.61] | 33.12 [29.88, 50.20] | 30.44 [27.87, 44.39] |
+
+### Per-seed finish rate (every seed, including failures)
+
+| Arm | Seed | Jitter `[0, 150]` ms | Const `150` ms | Jitter `[0, 300]` ms | Const `300` ms |
+| --- | --- | --- | --- | --- | --- |
+| Nominal, 8-step history | s0 | 0.57 | 0.50 | 0.30 | 0.20 |
+| Nominal, 8-step history | s1 | 0.77 | 0.93 | 0.37 | 0.30 |
+| Nominal, 8-step history | s2 | 0.50 | 0.57 | 0.27 | 0.00 |
+| Latency DR, 8-step history | s0 | 0.77 | 1.00 | 0.43 | 0.83 |
+| Latency DR, 8-step history | s1 | 0.67 | 0.97 | 0.40 | 0.80 |
+| Latency DR, 8-step history | s2 | 0.70 | 1.00 | 0.33 | 0.97 |
+| Latency DR, 8-step history | s3 | 0.33 | 0.97 | 0.27 | 0.87 |
+| Latency DR, 8-step history | s4 | 0.67 | 0.90 | 0.37 | 0.67 |
+| Latency DR, 8-step history | s5 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Latency DR, `a_{t-1}` only | s0 | 0.77 | 1.00 | 0.73 | 0.87 |
+| Latency DR, `a_{t-1}` only | s1 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Latency DR, `a_{t-1}` only | s2 | 0.00 | 0.00 | 0.03 | 0.00 |
+| Latency DR, `a_{t-1}` only | s3 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Latency DR, `a_{t-1}` only | s4 | 0.60 | 0.43 | 0.20 | 0.20 |
+| Latency DR, `a_{t-1}` only | s5 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+- **Key finding:** Training with per-episode constant latency DR (`d ~ U{0..300 ms}` held fixed within each episode) does **not** transfer to large per-decision jitter. Every learned 8-step-history DR seed degrades sharply under jitter (mean over the 5 learned seeds falls from `0.97 → 0.63` at `[0, 150] ms` and `0.83 → 0.36` at `[0, 300] ms`, matching nominal's `0.61 / 0.31`), and their lap time slows by `4.4–5.4 s`.
+- **Mechanism:** Under in-order jitter, the effective hold duration of each command fluctuates unpredictably (older delayed commands are superseded whenever a newer draw catches up, while long draws stretch the previous command's hold), breaking the fixed-slot delay compensation learned over constant-delay episodes. Notably, the single robustly learned `a_{t-1}`-only seed (`s0`), which cannot index a multi-step action buffer by fixed delay, holds **0.73** at `[0, 300] ms` jitter (above every 8-step-history DR seed), though 4 of 6 `a_{t-1}`-only seeds never robustly learned the track.
+<!-- /R5-JITTER -->
