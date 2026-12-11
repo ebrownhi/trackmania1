@@ -1,0 +1,44 @@
+=== Request 1: intrinsic lag ===
+  first vel/ang tick=1 (10 ms), first pos tick=2 (20 ms), hold=50 ms -> d0=35.0 ms
+=== Request 1: road width (A01, A02) ===
+  A01: road_only med=32.25 min=20.50 max=109.00 m | road+kerb med=42.50 min=25.00 max=117.50 m (ground=168, air=54)
+  A02: road_only med=92.25 min=16.00 max=160.00 m | road+kerb med=93.50 min=20.50 max=160.00 m (ground=75, air=11)
+=== Request 1: speed (A01 nominal 0ms, A01 DR 300ms, A02 nominal 0ms) ===
+  exp1_a01_s0_fast20m_eps02_best.zip           0ms fin=28/30 v_route=87.18 v_time=87.57
+  exp1_a01_s1_fast20m_eps02_best.zip           0ms fin=30/30 v_route=75.77 v_time=76.16
+  exp1_a01_s2_fast20m_eps02_best.zip           0ms fin=30/30 v_route=88.01 v_time=88.68
+  exp1_a01_s0_h2dr30_best.zip                300ms fin=25/30 v_route=78.74 v_time=79.94
+  exp1_a01_s1_h2dr30_best.zip                300ms fin=24/30 v_route=74.21 v_time=75.60
+  exp1_a01_s2_h2dr30_best.zip                300ms fin=29/30 v_route=77.62 v_time=78.62
+  exp1_a01_s3_h2dr30_best.zip                300ms fin=26/30 v_route=74.01 v_time=75.12
+  exp1_a01_s4_h2dr30_best.zip                300ms fin=20/30 v_route=74.04 v_time=75.37
+  exp1_a01_s5_h2dr30_best.zip                300ms fin= 0/30 v_route=- v_time=-
+  exp1_a02_s0_fast20m_eps02_best.zip           0ms fin=30/30 v_route=52.73 v_time=52.64
+  exp1_a02_s1_fast20m_eps02_best.zip           0ms fin=30/30 v_route=52.85 v_time=52.64
+  exp1_a02_s2_fast20m_eps02_best.zip           0ms fin=30/30 v_route=43.82 v_time=44.42
+
+Wrote /home/ebrownhi/trackmania1/results/tm_sim/blind_ratio_a01.json in 71.6s
+
+=== Summary: A01 nominal 0 ms ===
+  v_route = 83.57 m/s (75.84136161354166, 87.99275380759946)
+  v_time  = 83.66 m/s (ep mean 84.09)
+  |v| p10/p90 = 35.34 / 124.31 m/s (max 139.47)
+
+=== Summary: A01 latency DR 300 ms (6 seeds, s5 failed) ===
+  v_route = 75.85 m/s (73.75786554015993, 77.85251495057669)
+  v_time  = 76.99 m/s (ep mean 77.33)
+  |v| p10/p90 = 31.91 / 115.78 m/s
+
+=== Summary: A02 nominal 0 ms ===
+  v_route = 49.80 m/s (43.85904055283197, 52.92731027497461)
+  v_time  = 49.55 m/s (ep mean 49.91)
+  |v| p10/p90 = 17.55 / 70.56 m/s
+
+=== Blind ratio (A01, d0 = 35 ms, W = road surface only) ===
+| d (ms) | d + d0 (ms) | blind dist (m) | ratio (median W) | ratio (min W) |
+| --- | --- | --- | --- | --- |
+| 0 | 35 | 2.93 | 0.091 | 0.143 |
+| 100 | 135 | 11.28 | 0.350 | 0.550 |
+| 150 | 185 | 15.46 | 0.479 | 0.754 |
+| 200 | 235 | 19.64 | 0.609 | 0.958 |
+| 300 | 335 | 28.00 | 0.868 | 1.366 |
